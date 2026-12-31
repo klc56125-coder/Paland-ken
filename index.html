@@ -269,6 +269,35 @@
     font-size: 24px; line-height: 1;
     display: flex; align-items: center; justify-content: center;
     z-index: 26;
+    transition: width 0.12s ease, border-radius 0.12s ease;
+  }
+  .touch-btn.ctx-btn.ctx-pill {
+    width: auto; min-width: 96px; height: 48px; padding: 0 16px;
+    border-radius: 999px; font-size: 13px; font-weight: 800; gap: 6px;
+    white-space: nowrap;
+  }
+  .touch-btn.ctx-btn.ctx-water {
+    background: rgba(2, 132, 199, 0.90);
+    border-color: rgba(186, 230, 253, 0.95);
+  }
+  .touch-btn.ctx-btn.ctx-sleep {
+    background: rgba(79, 70, 229, 0.90);
+    border-color: rgba(199, 210, 254, 0.95);
+  }
+  #btn-sit {
+    position: fixed;
+    left: 50%; transform: translateX(-50%);
+    bottom: max(82px, calc(var(--safe-b) + 74px));
+    z-index: 26; pointer-events: auto; cursor: pointer;
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 2px solid rgba(251, 191, 36, 0.85);
+    color: #fef3c7; font-size: 13px; font-weight: 800;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  }
+  #btn-sit.sitting {
+    background: rgba(180, 83, 9, 0.92);
+    border-color: #fde68a;
   }
   #hotbar {
     position: absolute; bottom: max(14px, calc(var(--safe-b) + 4px)); left: 50%; transform: translateX(-50%);
@@ -462,6 +491,8 @@
     .action-pad { right: max(20px, calc(var(--safe-r) + 8px)); bottom: max(16px, calc(var(--safe-b) + 6px)); grid-template-columns: repeat(2, 46px); gap: 6px; }
     .touch-btn { width: 46px; height: 46px; font-size: 10px; }
     .touch-btn.ctx-btn { width: 52px; height: 52px; font-size: 22px; right: max(20px, calc(var(--safe-r) + 8px)); bottom: max(92px, calc(var(--safe-b) + 82px)); }
+    .touch-btn.ctx-btn.ctx-pill { width: auto; min-width: 86px; height: 44px; padding: 0 13px; font-size: 12px; }
+    #btn-sit { bottom: max(76px, calc(var(--safe-b) + 68px)); padding: 6px 15px; font-size: 12px; }
   }
   body.force-landscape .hud-top { top: max(18px, calc(var(--safe-t) + 10px)); left: max(18px, calc(var(--safe-l) + 10px)); right: max(18px, calc(var(--safe-r) + 10px)); }
   body.force-landscape .hud-card { padding: 4px 7px; }
@@ -686,7 +717,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
   <div id="fps-badge" class="hidden" style="position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:30;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(10,16,26,0.78);color:#86efac;border:1px solid rgba(134,239,172,0.3);pointer-events:none;">60 FPS</div>
   <div id="toast"></div>
   <div id="scope-overlay" class="hidden"></div>
-  <div id="reticle"></div>
+  <div id="reticle" style="display:none !important;"></div>
   <div id="interact-prompt" class="hidden" style="display:none !important;"><span class="key-cap">E</span><span id="interact-label">Etkileşim</span></div>
 
   <!-- Touch controls -->
@@ -702,6 +733,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     </div>
   </div>
   <button id="btn-chop-tree" class="hidden" title="Ağacı Kes">🪓<span id="chop-label">0/12</span></button>
+  <button id="btn-sit" class="hidden" type="button">🪑 Otur</button>
   <div id="cook-bar-wrap" class="hidden">
     <div id="cook-bar-label">🔥 Pişiriliyor...</div>
     <div id="cook-bar-track"><div id="cook-bar-fill"></div></div>
@@ -2236,6 +2268,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.meteoriteIds = {};
       this.meteoriteMeshes = [];
       this.fountains = [];
+      this.seats = [];
+      this.isSitting = false;
       this._fountainStreams = [];
       this._loopBound = this.loop.bind(this);
       this.playerTents = [];
@@ -3041,6 +3075,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       stoolTop.position.set(0.38, 0.84, -0.5); group.add(stoolTop);
       const stoolLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.48, 6), this.mats.wood);
       stoolLeg.position.set(0.38, 0.60, -0.5); group.add(stoolLeg);
+      const _stoolW = toWorld(0.38, 0.84, -0.5);
+      this.seats.push({ x: _stoolW.x, z: _stoolW.z, name: 'Tabure' });
       const frame = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.60, 0.04), this.mats.wood);
       frame.position.set(0, 2.05, -d/2 + 0.21); group.add(frame);
       const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.46), new THREE.MeshBasicMaterial({ color: 0x3b5978 }));
@@ -3405,51 +3441,166 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       if (this.getInvQty('firewood') < 3 || this.getInvQty('cloth') < 1) return;
       this.removeItem('firewood', 3);
       this.removeItem('cloth', 1);
-      const dist = 3.2;
-      const tx = this.player.pos.x - Math.sin(this.player.yaw) * dist;
-      const tz = this.player.pos.z - Math.cos(this.player.yaw) * dist;
+      const dist = 4.2;
+      const rot = this.player.yaw;
+      const tx = this.player.pos.x - Math.sin(rot) * dist;
+      const tz = this.player.pos.z - Math.cos(rot) * dist;
       const ty = this.terrain.getMeshHeight(tx, tz);
 
       const tg = new THREE.Group();
       tg.position.set(tx, ty, tz);
-      tg.rotation.y = this.player.yaw;
+      tg.rotation.y = rot;
       this.scene.add(tg);
 
-      if (!this._tentMat) this._tentMat = new THREE.MeshStandardMaterial({ color: 0x3b4d3e, roughness: 0.92, side: THREE.DoubleSide });
-      const tw = 2.8, td = 3.0, th = 2.05;
-      const floor = new THREE.Mesh(new THREE.PlaneGeometry(tw, td), this.mats.kilim);
-      floor.rotation.x = -Math.PI / 2; floor.position.y = 0.04; tg.add(floor);
-      const slopeLen = Math.hypot(tw / 2, th);
-      const slopeAng = Math.atan2(th, tw / 2);
-      const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(slopeLen, td), this._tentMat);
-      leftWall.position.set(-tw / 4, th / 2, 0); leftWall.rotation.set(-Math.PI / 2, slopeAng, 0); tg.add(leftWall);
-      const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(slopeLen, td), this._tentMat);
-      rightWall.position.set(tw / 4, th / 2, 0); rightWall.rotation.set(-Math.PI / 2, -slopeAng, 0); tg.add(rightWall);
-      const backShape = new THREE.Shape();
-      backShape.moveTo(-tw / 2, 0); backShape.lineTo(0, th); backShape.lineTo(tw / 2, 0); backShape.closePath();
-      const backWall = new THREE.Mesh(new THREE.ShapeGeometry(backShape), this._tentMat);
-      backWall.position.set(0, 0, -td / 2); tg.add(backWall);
-      const ridge = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, td + 0.2, 6), this.mats.wood);
-      ridge.rotation.x = Math.PI / 2; ridge.position.set(0, th, 0); tg.add(ridge);
+      if (!this._tentMat) this._tentMat = new THREE.MeshStandardMaterial({ color: 0x3b4d3e, roughness: 0.94, side: THREE.DoubleSide });
+      if (!this._tentRoofMat) this._tentRoofMat = new THREE.MeshStandardMaterial({ color: 0x2f3e32, roughness: 0.96, side: THREE.DoubleSide });
+      if (!this._tentDoorMat) this._tentDoorMat = new THREE.MeshStandardMaterial({ color: 0x855834, roughness: 0.86, side: THREE.DoubleSide });
+
+      // Cabin-style rectangular tent with pitched triangular roof & completely sealed opaque walls!
+      const tw = 4.0, td = 4.2, wallH = 2.20, roofH = 1.15, th = wallH + roofH, wallT = 0.16;
+      const doorW = 1.24, doorH = 2.02;
+
+      // Solid floor base extending slightly into terrain so zero gaps ever appear on slopes
+      const floorBase = new THREE.Mesh(new THREE.BoxGeometry(tw + 0.24, 0.36, td + 0.24), this.mats.wood);
+      floorBase.position.y = -0.10; tg.add(floorBase);
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(tw - 0.1, td - 0.1), this.mats.kilim);
+      floor.rotation.x = -Math.PI / 2; floor.position.y = 0.09; tg.add(floor);
+
+      // Left & Right solid vertical opaque canvas walls
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, wallH, td + wallT), this._tentMat);
+      leftWall.position.set(-tw / 2, wallH / 2, 0); tg.add(leftWall);
+      const rightWall = new THREE.Mesh(new THREE.BoxGeometry(wallT, wallH, td + wallT), this._tentMat);
+      rightWall.position.set(tw / 2, wallH / 2, 0); tg.add(rightWall);
+
+      // 4 sturdy corner wooden poles
+      for (const cx of [-tw / 2, tw / 2]) {
+        for (const cz of [-td / 2, td / 2]) {
+          const cp = new THREE.Mesh(new THREE.BoxGeometry(0.14, wallH + 0.08, 0.14), this.mats.wood);
+          cp.position.set(cx, wallH / 2, cz); tg.add(cp);
+        }
+      }
+
+      // Back solid vertical wall WITH real small one-way window cutout (clear inside -> out, frosted outside -> in)
+      const tWinW = 0.80, tWinH = 0.62, tWinY = 1.44;
+      const bWingW = (tw - tWinW) / 2;
+      const bLeft = new THREE.Mesh(new THREE.BoxGeometry(bWingW, wallH, wallT), this._tentMat);
+      bLeft.position.set(-(tWinW / 2 + bWingW / 2), wallH / 2, -td / 2); tg.add(bLeft);
+      const bRight = new THREE.Mesh(new THREE.BoxGeometry(bWingW, wallH, wallT), this._tentMat);
+      bRight.position.set((tWinW / 2 + bWingW / 2), wallH / 2, -td / 2); tg.add(bRight);
+      const bSillH = tWinY - tWinH / 2;
+      const bSill = new THREE.Mesh(new THREE.BoxGeometry(tWinW + 0.04, bSillH, wallT), this._tentMat);
+      bSill.position.set(0, bSillH / 2, -td / 2); tg.add(bSill);
+      const bTopH = wallH - (tWinY + tWinH / 2);
+      const bTop = new THREE.Mesh(new THREE.BoxGeometry(tWinW + 0.04, bTopH, wallT), this._tentMat);
+      bTop.position.set(0, wallH - bTopH / 2, -td / 2); tg.add(bTop);
+
+      // Window wooden frame + cross mullion + one-way glass panes
+      const twg = new THREE.Group();
+      twg.position.set(0, tWinY, -td / 2);
+      const wfTop = new THREE.Mesh(new THREE.BoxGeometry(tWinW + 0.14, 0.07, wallT + 0.06), this.mats.wood);
+      wfTop.position.set(0, tWinH / 2, 0); twg.add(wfTop);
+      const wfBot = new THREE.Mesh(new THREE.BoxGeometry(tWinW + 0.16, 0.08, wallT + 0.08), this.mats.wood);
+      wfBot.position.set(0, -tWinH / 2, 0); twg.add(wfBot);
+      const wfL = new THREE.Mesh(new THREE.BoxGeometry(0.07, tWinH + 0.06, wallT + 0.06), this.mats.wood);
+      wfL.position.set(-tWinW / 2, 0, 0); twg.add(wfL);
+      const wfR = new THREE.Mesh(new THREE.BoxGeometry(0.07, tWinH + 0.06, wallT + 0.06), this.mats.wood);
+      wfR.position.set(tWinW / 2, 0, 0); twg.add(wfR);
+      twg.add(new THREE.Mesh(new THREE.BoxGeometry(0.03, tWinH, 0.04), this.mats.wood));
+      twg.add(new THREE.Mesh(new THREE.BoxGeometry(tWinW, 0.03, 0.04), this.mats.wood));
+      // Clear glass facing INSIDE tent (+Z local)
+      const tpIn = new THREE.Mesh(new THREE.PlaneGeometry(tWinW, tWinH), this.mats.glassInner);
+      tpIn.position.set(0, 0, 0.045); twg.add(tpIn);
+      // Frosted steamy glass facing OUTSIDE tent (-Z local)
+      const tpOut = new THREE.Mesh(new THREE.PlaneGeometry(tWinW, tWinH), this.mats.glassOuterFrost);
+      tpOut.rotation.y = Math.PI;
+      tpOut.position.set(0, 0, -0.045); twg.add(tpOut);
+      tg.add(twg);
+
+      // Front solid vertical wall wings + lintel around the centered doorway
+      const fwWing = (tw - doorW) / 2;
+      const fLeft = new THREE.Mesh(new THREE.BoxGeometry(fwWing, wallH, wallT), this._tentMat);
+      fLeft.position.set(-(doorW / 2 + fwWing / 2), wallH / 2, td / 2); tg.add(fLeft);
+      const fRight = new THREE.Mesh(new THREE.BoxGeometry(fwWing, wallH, wallT), this._tentMat);
+      fRight.position.set((doorW / 2 + fwWing / 2), wallH / 2, td / 2); tg.add(fRight);
+      const fLintelH = wallH - doorH;
+      const fLintel = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.06, fLintelH, wallT), this._tentMat);
+      fLintel.position.set(0, doorH + fLintelH / 2, td / 2); tg.add(fLintel);
+
+      // Sealed wooden doorway trim so the door stands out immediately from outside AND inside!
+      const dPostL = new THREE.Mesh(new THREE.BoxGeometry(0.11, doorH + 0.12, wallT + 0.10), this.mats.wood);
+      dPostL.position.set(-doorW / 2 - 0.04, doorH / 2, td / 2); tg.add(dPostL);
+      const dPostR = new THREE.Mesh(new THREE.BoxGeometry(0.11, doorH + 0.12, wallT + 0.10), this.mats.wood);
+      dPostR.position.set(doorW / 2 + 0.04, doorH / 2, td / 2); tg.add(dPostR);
+      const dTopBar = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.24, 0.11, wallT + 0.10), this.mats.wood);
+      dTopBar.position.set(0, doorH + 0.04, td / 2); tg.add(dTopBar);
+
+      // Sealed front & back triangular gable attic walls (zero gaps under the roof!)
+      const gableShape = new THREE.Shape();
+      gableShape.moveTo(-tw / 2 - 0.08, 0);
+      gableShape.lineTo(0, roofH + 0.04);
+      gableShape.lineTo(tw / 2 + 0.08, 0);
+      gableShape.closePath();
+      const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: wallT, bevelEnabled: false });
+      const gFront = new THREE.Mesh(gableGeo, this._tentMat);
+      gFront.position.set(0, wallH - 0.02, td / 2 - wallT / 2); tg.add(gFront);
+      const gBack = new THREE.Mesh(gableGeo, this._tentMat);
+      gBack.position.set(0, wallH - 0.02, -td / 2 - wallT / 2); tg.add(gBack);
+
+      // Overhanging triangular pitched roof (two solid thick slopes meeting cleanly at the ridge!)
+      const roofOver = 0.28;
+      const slopeLen = Math.hypot(tw / 2 + roofOver, roofH + 0.06);
+      const slopeAng = Math.atan2(roofH + 0.06, tw / 2 + roofOver);
+      const rLeft = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.14, td + 0.56), this._tentRoofMat);
+      rLeft.position.set(-(tw / 2 + roofOver) / 2, wallH + roofH / 2 + 0.02, 0);
+      rLeft.rotation.z = slopeAng;
+      tg.add(rLeft);
+      const rRight = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.14, td + 0.56), this._tentRoofMat);
+      rRight.position.set((tw / 2 + roofOver) / 2, wallH + roofH / 2 + 0.02, 0);
+      rRight.rotation.z = -slopeAng;
+      tg.add(rRight);
+      const ridge = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, td + 0.60), this.mats.wood);
+      ridge.position.set(0, th + 0.05, 0); tg.add(ridge);
+
+      // Thick solid OBB colliders for ALL tent walls + door (prevents clipping/peeking on all sides!)
+      const cr = Math.cos(rot), sr = Math.sin(rot);
+      const addTentCol = (lx, lz, cw, cd, maxH, layer = 'WALL') => {
+        const wx = tx + lx * cr + lz * sr;
+        const wz = tz - lx * sr + lz * cr;
+        return this.addOBBCollider(wx, wz, cw, cd, rot, ty - 2.0, ty + maxH, layer);
+      };
+      addTentCol(0, -td / 2, tw + 0.24, 0.44, th + 1.0, 'WALL');
+      addTentCol(-tw / 2, 0, 0.44, td + 0.24, th + 1.0, 'WALL');
+      addTentCol(tw / 2, 0, 0.44, td + 0.24, th + 1.0, 'WALL');
+      addTentCol(-(doorW / 2 + fwWing / 2), td / 2, fwWing + 0.10, 0.44, th + 1.0, 'WALL');
+      addTentCol((doorW / 2 + fwWing / 2), td / 2, fwWing + 0.10, 0.44, th + 1.0, 'WALL');
+      const tDoorCol = addTentCol(0, td / 2, doorW + 0.12, 0.42, th + 1.0, 'DOOR');
+
+      // Contrasting warm brown hinged tent door with brass handle on BOTH sides!
       const doorPivot = new THREE.Group();
-      doorPivot.position.set(-0.55, 0.0, td / 2);
-      const doorFlap = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.42, 0.04), this._tentMat);
-      doorFlap.position.set(0.55, 0.71, 0);
+      doorPivot.position.set(-doorW / 2, 0.02, td / 2 + 0.02);
+      const doorFlap = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, 0.08), this._tentDoorMat);
+      doorFlap.position.set(doorW / 2, doorH / 2, 0);
+      const dhOut = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.06), this.mats.brass);
+      dhOut.position.set(doorW * 0.36, 0.0, 0.07); doorFlap.add(dhOut);
+      const dhIn = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.06), this.mats.brass);
+      dhIn.position.set(doorW * 0.36, 0.0, -0.07); doorFlap.add(dhIn);
       doorPivot.add(doorFlap);
       tg.add(doorPivot);
-      const tDoorObj = { pivot: doorPivot, open: false, angle: 0, targetAngle: 0, openAngle: -Math.PI * 0.68, name: 'Çadır Kapısı', isTent: true };
+      const tDoorObj = { pivot: doorPivot, open: false, angle: 0, targetAngle: 0, openAngle: -Math.PI * 0.68, name: 'Çadır Kapısı', isTent: true, collider: tDoorCol };
       this.doors.push(tDoorObj);
       this.interactables.push({ mesh: doorFlap, type: 'door', data: tDoorObj, label: 'Çadır Kapısını Aç / Kapat' });
-      const bedMat = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.14, 1.7), this.mats.wood);
-      bedMat.position.set(-0.62, 0.10, -0.45); tg.add(bedMat);
+
+      // Spacious interior camp bed & indoor campfire
+      const bedMat = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.16, 1.9), this.mats.wood);
+      bedMat.position.set(-0.92, 0.10, -0.55); tg.add(bedMat);
       this.interactables.push({ mesh: bedMat, type: 'bed', data: { name: 'Kamp Çadırı' }, label: 'Çadırda Uyu' });
-      const tFireLogs = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.30, 0.14, 6), this.mats.bark);
-      tFireLogs.position.set(0.52, 0.10, 0.25); tg.add(tFireLogs);
-      const tf1 = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.38, 6), this.mats.flame);
-      tf1.position.set(0.52, 0.32, 0.25); tf1.visible = false; tg.add(tf1);
-      const tf2 = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.26, 5), this.mats.ember);
-      tf2.position.set(0.56, 0.26, 0.28); tf2.visible = false; tg.add(tf2);
-      const tfPos = new THREE.Vector3(0.52, 0.32, 0.25).applyAxisAngle(new THREE.Vector3(0, 1, 0), this.player.yaw).add(new THREE.Vector3(tx, ty, tz));
+      const tFireLogs = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.32, 0.14, 6), this.mats.bark);
+      tFireLogs.position.set(0.78, 0.10, 0.35); tg.add(tFireLogs);
+      const tf1 = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.42, 6), this.mats.flame);
+      tf1.position.set(0.78, 0.34, 0.35); tf1.visible = false; tg.add(tf1);
+      const tf2 = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.28, 5), this.mats.ember);
+      tf2.position.set(0.82, 0.28, 0.38); tf2.visible = false; tg.add(tf2);
+      const tfPos = new THREE.Vector3(0.78, 0.34, 0.35).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot).add(new THREE.Vector3(tx, ty, tz));
       const tStoveObj = {
         id: 'tentfire_' + Date.now(), name: 'Çadır İçi Ateş', mesh: tFireLogs,
         light: { intensity: 0, color: 0xff8c2a, range: 10 },
@@ -3473,6 +3624,9 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       const cushMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.88 });
       const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.36, 0.82), woodMat);
       sofaBase.position.set(0, 0.18, 0); sg.add(sofaBase);
+      group.updateMatrixWorld(true);
+      const _sofaW = new THREE.Vector3(-0.48, 0.45, 0.15).applyMatrix4(sg.matrixWorld);
+      this.seats.push({ x: _sofaW.x, z: _sofaW.z, name: 'Kanepe' });
       const seat = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.14, 0.74), cushMat);
       seat.position.set(0, 0.43, 0.02); sg.add(seat);
       const back = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.68, 0.14), cushMat);
@@ -4191,6 +4345,21 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       return false;
     }
 
+    toggleSit() {
+      if (this.mode !== 'playing' || this.activeModal || this.isSleeping) return;
+      this.isSitting = !this.isSitting;
+      const btn = document.getElementById('btn-sit');
+      if (btn) {
+        btn.textContent = this.isSitting ? '🧍 Kalk' : '🪑 Otur';
+        btn.classList.toggle('sitting', this.isSitting);
+      }
+      this.audio.playPickup();
+      if (this.isSitting) {
+        this.player.crouch = false;
+        this.toast('🪑 Oturdun. Dinleniyorsun (kalkmak için hareket et veya Kalk’a bas).');
+      }
+    }
+
     triggerInteract() {
       if (!this.focusedInteract || this.mode !== 'playing' || this.activeModal) return;
       const { type, data } = this.focusedInteract;
@@ -4776,6 +4945,10 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
       document.getElementById('interact-prompt').addEventListener('click', () => this.triggerInteract());
       document.getElementById('btn-ctx-interact').addEventListener('click', () => this.triggerInteract());
+      document.getElementById('btn-sit').addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.toggleSit();
+      });
 
       document.querySelectorAll('[data-close]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -5732,8 +5905,14 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       const len = Math.hypot(inX, inZ);
       if (len > 1) { inX /= len; inZ /= len; }
 
-      const wantSprint = (this.keys['ShiftLeft'] || this.keys['ShiftRight'] || this.touchSprint) && inZ < -0.1 && !this.player.crouch && this.player.stamina > 3;
-      const speed = this.player.crouch ? 2.4 : (wantSprint ? 7.0 : 4.2);
+      // Auto-stand if player pushes movement while sitting
+      if (this.isSitting && (Math.abs(inX) > 0.28 || Math.abs(inZ) > 0.28)) {
+        this.isSitting = false;
+        const _sb = document.getElementById('btn-sit');
+        if (_sb) { _sb.textContent = '🪑 Otur'; _sb.classList.remove('sitting'); }
+      }
+      const wantSprint = !this.isSitting && (this.keys['ShiftLeft'] || this.keys['ShiftRight'] || this.touchSprint) && inZ < -0.1 && !this.player.crouch && this.player.stamina > 3;
+      const speed = this.isSitting ? 0 : (this.player.crouch ? 2.4 : (wantSprint ? 7.0 : 4.2));
 
       const forward = this._tmpFwd.set(-Math.sin(this.player.yaw), 0, -Math.cos(this.player.yaw));
       const right = this._tmpRight.set(Math.cos(this.player.yaw), 0, -Math.sin(this.player.yaw));
@@ -5777,7 +5956,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
 
       // Exact rendered-triangle ground detection (ZERO sinking below snow!)
-      const targetH = this.player.crouch ? 1.15 : 1.72;
+      const targetH = this.isSitting ? 1.02 : (this.player.crouch ? 1.15 : 1.72);
       this.player.height = THREE.MathUtils.lerp(this.player.height, targetH, dt * 10);
       const px = this.player.pos.x, pz = this.player.pos.z;
       let groundY = this.terrain.getMeshHeight(px, pz);
@@ -5817,7 +5996,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       // Stamina & footsteps
       const horizSpeed = Math.hypot(this.player.vel.x, this.player.vel.z);
       if (wantSprint && horizSpeed > 2) this.player.stamina = Math.max(0, this.player.stamina - dt * 16);
-      else this.player.stamina = Math.min(100, this.player.stamina + dt * (horizSpeed > 0.5 ? 6 : 14));
+      else this.player.stamina = Math.min(100, this.player.stamina + dt * (this.isSitting ? 22 : (horizSpeed > 0.5 ? 6 : 14)));
 
       let bob = 0;
       if (this.player.grounded && horizSpeed > 0.7) {
@@ -6138,14 +6317,38 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           this._domCtx = document.getElementById('btn-ctx-interact');
         }
         if (found) {
-          this._domRet.classList.add('active');
           this._domPr.classList.add('hidden');
-          this._domCtx.classList.remove('hidden');
+          this._domCtx.classList.remove('hidden', 'ctx-pill', 'ctx-water', 'ctx-sleep');
+          if (found.type === 'bed') {
+            this._domCtx.textContent = '😴 Uyu';
+            this._domCtx.classList.add('ctx-pill', 'ctx-sleep');
+          } else if (found.type === 'fountain') {
+            this._domCtx.textContent = '💧 Su Al';
+            this._domCtx.classList.add('ctx-pill', 'ctx-water');
+          } else {
+            this._domCtx.textContent = '✋';
+          }
           this._domCtx.title = found.label;
         } else {
-          this._domRet.classList.remove('active');
           this._domPr.classList.add('hidden');
           this._domCtx.classList.add('hidden');
+        }
+      }
+      // Show center Otur/Kalk button when near a sofa/stool or inside a camping tent
+      if (!this._domSitBtn) this._domSitBtn = document.getElementById('btn-sit');
+      if (this._domSitBtn) {
+        let canSit = this.isSitting;
+        if (!canSit && this._indoorBuilding && this._indoorBuilding.name === 'Kamp Çadırı') canSit = true;
+        if (!canSit && this.seats && this.seats.length > 0) {
+          for (let si = 0; si < this.seats.length; si++) {
+            const s = this.seats[si];
+            const dx = s.x - px, dz = s.z - pz;
+            if (dx * dx + dz * dz < 6.25) { canSit = true; break; }
+          }
+        }
+        if (this._lastSitVis !== canSit) {
+          this._lastSitVis = canSit;
+          this._domSitBtn.classList.toggle('hidden', !canSit);
         }
       }
     }
