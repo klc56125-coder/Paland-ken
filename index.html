@@ -2261,6 +2261,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         waterTaken: 0,
         campsBuilt: 0,
         tentsBuilt: 0,
+        completedChecks: {},
         totalShots: 0,
         totalSleeps: 0
       };
@@ -3433,7 +3434,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       });
       this.closeAllModals();
       this.audio.playPickup();
-      this.quest.campsBuilt++; this.checkQuestProgress();
+      this.quest.campsBuilt++; this.checkQuestProgress(); this.saveGame(true);
       this.toast('🔥 Kamp ateşi yakıldı! Yanında ısınabilirsin.');
     }
 
@@ -3611,7 +3612,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.playerTents.push({ x: tx, z: tz, y: ty, rot: this.player.yaw, w: tw, d: td, h: th, name: 'Kamp Çadırı' });
       this.closeAllModals();
       this.audio.playCraft();
-      this.quest.tentsBuilt++; this.checkQuestProgress();
+      this.quest.tentsBuilt++; this.checkQuestProgress(); this.saveGame(true);
       this.toast('⛺ Kapılı çadır kuruldu! İçeride ısınıp ateş yakabilir ve uyuyabilirsin.');
     }
 
@@ -4040,25 +4041,51 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.openModal('modal-letter');
     }
 
-    evalCheck(chk) {
+    _checkKey(chk, chNum) {
+      return `${chNum}_${chk.key}_${chk.stove || chk.cabin || chk.target || ''}`;
+    }
+
+    evalCheck(chk, chNum = this.quest.chapter) {
       const q = this.quest;
+      if (!q.completedChecks) q.completedChecks = {};
+      const ck = this._checkKey(chk, chNum);
+      const alreadyDone = !!q.completedChecks[ck];
+      let liveDone = false;
+      let label = chk.label;
       if (chk.key === 'stove') {
         const s = this.stoves.find(x => x.id === 'stove_' + chk.stove || (x.name && x.name.includes(chk.stove)));
-        return { done: !!(s && s.lit), label: chk.label };
-      }
-      if (chk.key === 'met') return { done: q.meteorites >= chk.target, label: `${chk.label} [${Math.min(q.meteorites, chk.target)}/${chk.target}]` };
-      if (chk.key === 'water') return { done: q.waterTaken >= chk.target, label: `${chk.label} [${Math.min(q.waterTaken, chk.target)}/${chk.target}]` };
-      if (chk.key === 'sleep') return { done: q.totalSleeps >= chk.target, label: `${chk.label} [${Math.min(q.totalSleeps, chk.target)}/${chk.target}]` };
-      if (chk.key === 'camp') return { done: q.campsBuilt >= chk.target, label: `${chk.label} [${Math.min(q.campsBuilt, chk.target)}/${chk.target}]` };
-      if (chk.key === 'tent') return { done: q.tentsBuilt >= chk.target, label: `${chk.label} [${Math.min(q.tentsBuilt, chk.target)}/${chk.target}]` };
-      if (chk.key === 'shot') return { done: q.totalShots >= chk.target, label: `${chk.label} [${Math.min(q.totalShots, chk.target)}/${chk.target}]` };
-      if (chk.key === 'dist') return { done: q.totalDistM >= chk.target, label: `${chk.label} [${Math.min(Math.round(q.totalDistM), chk.target)}/${chk.target} m]` };
-      if (chk.key === 'reach') {
+        liveDone = !!(s && s.lit);
+      } else if (chk.key === 'met') {
+        liveDone = q.meteorites >= chk.target;
+        label = `${chk.label} [${Math.min(alreadyDone ? chk.target : q.meteorites, chk.target)}/${chk.target}]`;
+      } else if (chk.key === 'water') {
+        liveDone = q.waterTaken >= chk.target;
+        label = `${chk.label} [${Math.min(alreadyDone ? chk.target : q.waterTaken, chk.target)}/${chk.target}]`;
+      } else if (chk.key === 'sleep') {
+        liveDone = q.totalSleeps >= chk.target;
+        label = `${chk.label} [${Math.min(alreadyDone ? chk.target : q.totalSleeps, chk.target)}/${chk.target}]`;
+      } else if (chk.key === 'camp') {
+        liveDone = q.campsBuilt >= chk.target;
+        label = `${chk.label} [${Math.min(alreadyDone ? chk.target : q.campsBuilt, chk.target)}/${chk.target}]`;
+      } else if (chk.key === 'tent') {
+        liveDone = q.tentsBuilt >= chk.target;
+        label = `${chk.label} [${Math.min(alreadyDone ? chk.target : q.tentsBuilt, chk.target)}/${chk.target}]`;
+      } else if (chk.key === 'shot') {
+        liveDone = q.totalShots >= chk.target;
+        label = `${chk.label} [${Math.min(alreadyDone ? chk.target : q.totalShots, chk.target)}/${chk.target}]`;
+      } else if (chk.key === 'dist') {
+        liveDone = q.totalDistM >= chk.target;
+        label = `${chk.label} [${Math.min(alreadyDone ? chk.target : Math.round(q.totalDistM), chk.target)}/${chk.target} m]`;
+      } else if (chk.key === 'reach') {
         const b = this.buildings.find(x => x.name === chk.cabin);
         const d = b ? Math.round(Math.hypot(this.player.pos.x - b.x, this.player.pos.z - b.z)) : 9999;
-        return { done: d < 26, label: `${chk.label} (${d} m)` };
+        liveDone = d < 26;
+        label = alreadyDone ? chk.label : `${chk.label} (${d} m)`;
       }
-      return { done: false, label: chk.label };
+      if (liveDone && !alreadyDone) {
+        q.completedChecks[ck] = true;
+      }
+      return { done: alreadyDone || liveDone, label };
     }
 
     renderQuests() {
@@ -4094,7 +4121,12 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       if (!q.accepted || q.storyDone) return;
       const ch = STORY_CHAPTERS.find(c => c.ch === q.chapter);
       if (!ch) return;
-      const allDone = ch.checks.every(c => this.evalCheck(c).done);
+      if (!q.completedChecks) q.completedChecks = {};
+      const prevCount = Object.keys(q.completedChecks).length;
+      const allDone = ch.checks.every(c => this.evalCheck(c, ch.ch).done);
+      if (Object.keys(q.completedChecks).length > prevCount && !allDone) {
+        this.saveGame(true);
+      }
       if (allDone) {
         // Grant chapter rewards
         if (ch.reward) {
@@ -4537,6 +4569,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.openedContainers = d.openedContainers || {};
         this.collectedPickupIds = d.collectedPickupIds || {};
         if (d.quest) Object.assign(this.quest, d.quest);
+        if (!this.quest.completedChecks) this.quest.completedChecks = {};
         if (d.npcQuest) Object.assign(this.npcQuest, d.npcQuest);
         this.meteoriteIds = d.meteoriteIds || {};
         if (this.meteoriteMeshes) {
@@ -4630,6 +4663,18 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.player.fatigue = 5; this.player.coldExposure = 0; this.player.wetness = 0;
       this.timeHours = 9.25; this.dayCount = 1; this.weatherIndex = 2;
       this.openedContainers = {};
+      this.quest.completedChecks = {};
+      this.quest.accepted = false;
+      this.quest.storyDone = false;
+      this.quest.chapter = 1;
+      this.quest.unlockedChapter = 1;
+      this.quest.meteorites = 0;
+      this.quest.waterTaken = 0;
+      this.quest.totalSleeps = 0;
+      this.quest.campsBuilt = 0;
+      this.quest.tentsBuilt = 0;
+      this.quest.totalShots = 0;
+      this.quest.totalDistM = 0;
       this.initDefaultInventory();
       this.startPlay();
       this.openModal('modal-intro');
