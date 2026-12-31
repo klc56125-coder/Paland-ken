@@ -10,6 +10,22 @@ Doğu Anadolu / Erzurum atmosferinde geçen, tek dosyalı (`index.html`) **3D k�
 - **Gelişmiş köy iç mekânları:** `512×640` dokulu eski çiçekli duvar halıları, şark köşesi/sedir, `LatheGeometry` gaz lambaları ve büyük evlerde oda bölmeleri.
 - **Mobil yatay optimizasyon:** Kalıcı yatay mod desteği, tam ekran yakınlaştırılabilir harita, sıfır gecikmeli hotbar, balta ile ağaç kesme, dürbünlü tüfek ve mesafeye göre gizleme (culling).
 
+
+## Yeni Eklenen Özellikler & Yan Hikâye Görevleri
+- **Kurt Yapay Zekâsı (5 adet 3D kurt):** Gece/tipide sarı gözleri parlayan, uluma/hırıltı sesli kurt sürüleri; ateş ve silah sesinden kaçarlar.
+- **Islaklık & Kuruma Barı:** Yoğun kar, tipi ve donmuş göl buzunda ıslaklık artar ve üşümeyi hızlandırır; soba/kamp ateşi yanında hızla kurursunuz.
+- **Telsiz & Trafo Direği Onarımı (`16, -24`):** Onarılınca ışık yeşile döner, Murat Hoca'nın mesajı çalar ve erzak ödülü verir.
+- **8 Yan Hikâye Görevi (`🎯 Yan Görevler: 0/8`):**
+  1. Tipide Kayıp Öğrencinin Çantası (`-48, -36`)
+  2. Donmuş Gölün Altındaki Sandık (`46, 36`)
+  3. Donmuş Eski Çeşme (`-20, -2`)
+  4. Gece Nöbeti / 60 sn Kurt Sürüsü Savunması (`6, -12`)
+  5. Yaralı Dağcı Kemal & Gizli Erzak Zulası (`28, -8`)
+  6. Eski Çığın Kapattığı Geçit (`-4.2 ile 1.4, -38`)
+  7. Murat Hoca'nın Fotoğraf ve Günlük Sayfaları (5 nokta)
+  8. Terk Edilmiş Meteoroloji İstasyonu & Canlı Hava Tahmini (`40, -26`)
+- **Atmosfer:** Soğukta ağızdan çıkan nefes buharı ve berrak gecelerde kuzey gökyüzünde kutup ışığı (aurora).
+
 ## GitHub Pages ile Yayınlama
 1. Bu ZIP içeriğini GitHub deponuzun ana dizinine yükleyin (`index.html`, `README.md`, `LICENSE`, `.gitignore`).
 2. **Settings → Pages** bölümüne girin.
