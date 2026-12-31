@@ -510,7 +510,7 @@
 button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* Force letter & quests modals dead-center on all mobile landscape screens */
-#modal-letter, #modal-quests, #modal-intro {
+#modal-letter, #modal-quests, #modal-sidequests, #modal-intro {
   align-items: center !important;
   justify-content: center !important;
   background: rgba(5, 10, 18, 0.84) !important;
@@ -702,7 +702,6 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       <div id="nearest-loc-text" style="font-size:12px;font-weight:800;color:#f8fafc;letter-spacing:0.3px;text-shadow:0 1px 4px rgba(0,0,0,0.95);white-space:nowrap;">📍 Köy Evi · 18 m</div>
       <div id="blizzard-warn" class="hidden" style="margin-top:4px;padding:3px 9px;border-radius:6px;background:rgba(127,29,29,0.90);border:1px solid rgba(252,165,165,0.55);color:#fef2f2;font-size:10px;font-weight:800;letter-spacing:0.4px;text-shadow:0 1px 2px rgba(0,0,0,0.8);white-space:nowrap;">⚠️ Şiddetli Tipi! Sığınağa geç.</div>
       <div id="wolf-warn" class="hidden" style="margin-top:4px;padding:3px 9px;border-radius:6px;background:rgba(120,53,15,0.92);border:1px solid rgba(251,191,36,0.65);color:#fef3c7;font-size:10px;font-weight:800;letter-spacing:0.4px;text-shadow:0 1px 2px rgba(0,0,0,0.8);white-space:nowrap;">🐺 Kurt Yaklaşıyor! Ateşe geç veya ateş et.</div>
-      <div id="side-quest-pill" style="margin-top:4px;padding:2px 8px;border-radius:6px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.35);color:#e2e8f0;font-size:10px;font-weight:700;white-space:nowrap;">🎯 Yan Görevler: 0/8</div>
       <div id="forecast-pill" class="hidden" style="margin-top:4px;padding:2px 8px;border-radius:6px;background:rgba(14,116,144,0.82);border:1px solid rgba(103,232,249,0.55);color:#ecfeff;font-size:10px;font-weight:700;white-space:nowrap;">📡 Tahmin: —</div>
       <div id="event-timer-pill" class="hidden" style="margin-top:4px;padding:3px 9px;border-radius:6px;background:rgba(153,27,27,0.92);border:1px solid rgba(252,165,165,0.7);color:#fff;font-size:10px;font-weight:800;white-space:nowrap;">🔥 Gece Nöbeti: 60 sn</div>
     </div>
@@ -711,6 +710,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     <div class="hud-right-top">
       <div class="hud-actions-top">
         <button id="btn-hud-quests" class="icon-btn hidden" title="Görevler">📋</button>
+        <button id="btn-hud-sidequests" class="icon-btn" title="Yan Görevler" style="position:relative;">🎯<span id="sq-badge" style="position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 3px;border-radius:99px;background:#0ea5e9;color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.45);">0/9</span></button>
         <button id="btn-hud-inv" class="icon-btn" title="Çanta (I)">🎒</button>
         <button id="btn-hud-craft" class="icon-btn" title="Üretim (K)">🔨</button>
         <button id="btn-hud-pause" class="icon-btn" title="Ana Menü">☰</button>
@@ -1046,6 +1046,16 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
   </div>
 </div>
 
+<div id="modal-sidequests" class="modal-backdrop hidden" style="padding:12px;box-sizing:border-box;overflow:hidden;align-items:center;justify-content:center;">
+  <div class="modal-card" style="width:min(92vw,440px);max-height:calc(100dvh - 28px);height:auto;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box;padding:12px 14px;">
+    <div class="modal-header" style="flex:0 0 auto;margin-bottom:6px;">
+      <div class="modal-title" id="sidequest-modal-title" style="font-size:14px;">🎯 Yan Hikâye Görevleri (0/9)</div>
+      <button class="close-btn" data-close="modal-sidequests">×</button>
+    </div>
+    <div id="sidequest-list" style="flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:7px;padding:2px 4px 6px 0;"></div>
+  </div>
+</div>
+
 <div id="modal-finale" class="modal-backdrop hidden" style="align-items:center!important;justify-content:center!important;background:radial-gradient(circle at 50% 35%, rgba(180,83,9,0.55) 0%, rgba(12,26,46,0.96) 72%)!important;padding:14px!important;">
   <div class="parchment-card" style="text-align:center;border-color:#d97706;max-width:440px;">
     <div style="font-size:38px;margin-bottom:4px;">🌅🏆</div>
@@ -1065,7 +1075,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     <div class="modal-body">
       <p id="gameover-reason" style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">Hipotermi nedeniyle bilincini kaybettin.</p>
       <div style="font-size:12px;color:#94a3b8;margin-bottom:16px;" id="gameover-stats"></div>
-      <button id="btn-restart" class="menu-btn primary" style="justify-content:center;">🔄 Yeniden Başla</button>
+      <button id="btn-restart" class="menu-btn primary" style="justify-content:center;">🔄 Mevcut Görevden Devam Et</button>
       <button id="btn-go-menu" class="menu-btn" style="justify-content:center;">🏠 Ana Menü</button>
     </div>
   </div>
@@ -2341,6 +2351,17 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.checkSaveBadge();
       this.loadSettings();
       this.applySettings();
+      // Pre-compile gunVM/axeVM shaders once so selecting the weapon never causes a hitch!
+      if (this.gunVM && this.renderer) {
+        const _prevG = this.gunVM.visible;
+        const _prevA = this.axeVM ? this.axeVM.visible : false;
+        this.gunVM.visible = true;
+        if (this.axeVM) this.axeVM.visible = true;
+        this.gunVM.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+        try { this.renderer.compile(this.scene, this.camera); } catch (e) {}
+        this.gunVM.visible = _prevG;
+        if (this.axeVM) this.axeVM.visible = _prevA;
+      }
       requestAnimationFrame(this._loopBound);
     }
 
@@ -4588,6 +4609,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.addItem('firewood', 2);
         this.player.energy = Math.min(100, this.player.energy + 15);
         this.toast('📻 Telsiz onarıldı! Murat Hoca: "Sesim geliyor mu? Zirvede buluşalım!" (+Erzak)');
+        this.updateSideQuestHUD();
         this.saveGame(true);
       } else if (type === 'lost_bag') {
         if (this.sideMissions.bag) return;
@@ -4657,9 +4679,10 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         }
         this._nightWatchActive = true;
         this._nightWatchTimer = 60;
+        this.timeHours = 21.5; // Night falls immediately for Gece Nöbeti!
         this.audio.playWolfHowl();
         this.spawnNightWatchWolves();
-        this.toast('🔥 Gece Nöbeti başladı! 60 sn kurt sürüsüne karşı dayan!');
+        this.toast('🌙 Gece çöktü! Gece Nöbeti başladı — 60 sn kurt sürüsüne karşı dayan!');
       } else if (type === 'injured_hiker') {
         if (this.sideMissions.hiker) {
           this.toast('🧑‍🦳 Kemal: "Sağ olasın kardeşim, sayende hayattayım!"');
@@ -5305,6 +5328,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       });
       const _fBtn = document.getElementById('btn-finale-continue');
       if (_fBtn) _fBtn.addEventListener('click', () => this.closeAllModals());
+      document.getElementById('btn-hud-sidequests').addEventListener('click', () => { this.renderSideQuests(); this.openModal('modal-sidequests'); });
       document.getElementById('btn-hud-inv').addEventListener('click', () => this.openModal('modal-inventory'));
       
       document.getElementById('btn-hud-craft').addEventListener('click', () => this.openModal('modal-crafting'));
@@ -5566,7 +5590,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       bindFast(btnFire, () => this.fireGun());
       bindFast(document.getElementById('btn-chop-tree'), () => this.chopNearestTree());
 
-      document.getElementById('btn-restart').addEventListener('click', () => this.newGame());
+      document.getElementById('btn-restart').addEventListener('click', () => this.respawnCurrentMission());
       document.getElementById('btn-go-menu').addEventListener('click', () => {
         this.closeAllModals();
         this.mouseDragging = false;
@@ -5991,6 +6015,16 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       // Skip heavy 3D WebGL render while an opaque full-screen menu/inventory/settings page is open -> 0ms lag!
       if (!this.activeModal) {
         this.updateDoorsAndStoves(dt);
+        if (this._camShake && this._camShake > 0.002) {
+          this.camera.position.x += (Math.random() - 0.5) * this._camShake;
+          this.camera.position.y += (Math.random() - 0.5) * this._camShake * 0.7;
+          this._camShake = Math.max(0, this._camShake - dt * 2.4);
+        }
+        if (this._biteFlash && this._biteFlash > 0) {
+          this._biteFlash = Math.max(0, this._biteFlash - dt * 1.8);
+          if (!this._domDmgVig) this._domDmgVig = document.getElementById('vignette-damage');
+          if (this._domDmgVig) this._domDmgVig.style.opacity = Math.min(0.85, this._biteFlash).toFixed(2);
+        }
         this.renderer.render(this.scene, this.camera);
       }
     }
@@ -6478,7 +6512,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.player.bodyTemp = THREE.MathUtils.clamp(this.player.bodyTemp, 29, 37.2);
 
       // Wetness in snow / blizzard / frozen lake ice vs drying near fire
-      const onLakeIce = this.lakeCenter && Math.hypot(this.player.pos.x - this.lakeCenter.x, this.player.pos.z - this.lakeCenter.z) < (this.lakeCenter.r + 1.5);
+      const _lc = this.terrain && this.terrain.lakeCenter; const onLakeIce = _lc && Math.hypot(this.player.pos.x - _lc.x, this.player.pos.z - _lc.z) < (_lc.r + 1.5);
       if (this._iceWarnCooldown > 0) this._iceWarnCooldown -= dt;
       if (onLakeIce && !this.player.indoor) {
         this.player.wetness = Math.min(100, this.player.wetness + dt * 3.2);
@@ -6595,7 +6629,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
       this.audio.playGunshot();
       if (this.quest) { this.quest.totalShots++; this.checkQuestProgress(); }
-      this.onGunshotWolves(startPos, dir);
+      this.onGunshotWolves(this.camera.position.clone(), dir);
     }
 
     updateChopUI() {
@@ -6798,9 +6832,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), this.radioBeaconMat);
       beacon.position.y = 13.35;
       g.add(beacon);
-      this.radioBeaconLight = new THREE.PointLight(0xef4444, 1.8, 18);
-      this.radioBeaconLight.position.y = 13.35;
-      g.add(this.radioBeaconLight);
+
 
       // Interactive junction box at base
       const box = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.95, 0.45), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.65, metalness: 0.6 }));
@@ -6904,68 +6936,97 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     /* ---------------- 3D Wolf AI ---------------- */
     buildWolves() {
       this.wolves = [];
+      // Closer, clear snowy positions around village outskirts so wolves are genuinely visible!
       const spawns = [
-        { x: 52, z: -48 },
-        { x: -64, z: 42 },
-        { x: 78, z: 22 },
-        { x: -48, z: -85 },
-        { x: 112, z: -72 }
+        { x: 14, z: 10 },
+        { x: -10, z: -26 },
+        { x: 26, z: -18 },
+        { x: -28, z: 20 },
+        { x: 40, z: 16 }
       ];
-      const furMat = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.92 });
-      const darkMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.95 });
-      const eyeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+      // High-contrast dark charcoal-brown fur so wolves stand out sharply on bright snow!
+      const furMat = new THREE.MeshStandardMaterial({ color: 0x262626, roughness: 0.88 });
+      const backMat = new THREE.MeshStandardMaterial({ color: 0x171717, roughness: 0.92 });
+      const bellyMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af, roughness: 0.9 });
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+      const mouthMat = new THREE.MeshBasicMaterial({ color: 0x7f1d1d });
 
       for (let i = 0; i < spawns.length; i++) {
         const sp = spawns[i];
         const g = new THREE.Group();
-        const body = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.50, 1.28), furMat);
-        body.position.y = 0.62;
+        g.scale.setScalar(0.92);
+
+        // Torso & muscular shoulders
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.52, 1.38), furMat);
+        body.position.y = 0.68;
         g.add(body);
-        const chest = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.56, 0.52), darkMat);
-        chest.position.set(0, 0.64, 0.42);
+        const belly = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.22, 1.15), bellyMat);
+        belly.position.set(0, 0.48, 0);
+        g.add(belly);
+        const ridge = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 1.12), backMat);
+        ridge.position.set(0, 0.96, -0.05);
+        g.add(ridge);
+        const chest = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.60, 0.56), backMat);
+        chest.position.set(0, 0.70, 0.46);
         g.add(chest);
-        const head = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.34, 0.42), furMat);
-        head.position.set(0, 0.88, 0.78);
-        g.add(head);
-        const snout = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.32), darkMat);
-        snout.position.set(0, 0.82, 1.06);
-        g.add(snout);
-        const earL = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.18, 4), darkMat);
-        earL.position.set(-0.12, 1.12, 0.72);
-        g.add(earL);
+
+        // Head, snout, jaw & ears
+        const headGroup = new THREE.Group();
+        headGroup.position.set(0, 0.96, 0.84);
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.36, 0.44), furMat);
+        headGroup.add(head);
+        const snout = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.38), backMat);
+        snout.position.set(0, -0.02, 0.30);
+        headGroup.add(snout);
+        const jaw = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.08, 0.32), mouthMat);
+        jaw.position.set(0, -0.13, 0.26);
+        headGroup.add(jaw);
+        const earL = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 4), backMat);
+        earL.position.set(-0.14, 0.26, -0.06);
+        headGroup.add(earL);
         const earR = earL.clone();
-        earR.position.x = 0.12;
-        g.add(earR);
-        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.036, 6, 6), eyeMat);
-        eyeL.position.set(-0.10, 0.92, 0.99);
-        g.add(eyeL);
+        earR.position.x = 0.14;
+        headGroup.add(earR);
+        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.048, 8, 8), eyeMat);
+        eyeL.position.set(-0.11, 0.06, 0.22);
+        headGroup.add(eyeL);
         const eyeR = eyeL.clone();
-        eyeR.position.x = 0.10;
-        g.add(eyeR);
-        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.56), darkMat);
-        tail.position.set(0, 0.68, -0.84);
-        tail.rotation.x = -0.35;
+        eyeR.position.x = 0.11;
+        headGroup.add(eyeR);
+        g.add(headGroup);
+
+        // Bushy tail
+        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.66), backMat);
+        tail.position.set(0, 0.74, -0.92);
+        tail.rotation.x = -0.32;
         g.add(tail);
 
+        // 4 articulated legs
         const legs = [];
-        const legCoords = [[-0.18, 0.42], [0.18, 0.42], [-0.18, -0.44], [0.18, -0.44]];
+        const legCoords = [[-0.20, 0.46], [0.20, 0.46], [-0.20, -0.46], [0.20, -0.46]];
         for (const [lx, lz] of legCoords) {
-          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.54, 0.13), darkMat);
-          leg.position.set(lx, 0.27, lz);
+          const leg = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.58, 0.15), backMat);
+          leg.position.set(lx, 0.29, lz);
           g.add(leg);
           legs.push(leg);
         }
 
-        const wy = this.terrain.getHeight(sp.x, sp.z);
+
+
+        const wy = (this.terrain.getMeshHeight ? this.terrain.getMeshHeight(sp.x, sp.z) : this.terrain.getHeight(sp.x, sp.z)) + 0.03;
         g.position.set(sp.x, wy, sp.z);
+        g.visible = false; // Hidden during morning start; emerge at evening/night!
         this.scene.add(g);
         this.wolves.push({
-          mesh: g, legs, tail,
+          mesh: g, headGroup, jaw, legs, tail,
           homeX: sp.x, homeZ: sp.z,
-          targetX: sp.x + 8, targetZ: sp.z + 8,
+          targetX: sp.x + 8, targetZ: sp.z + 6,
           hp: 2, alive: true,
           state: 'patrol',
           fleeTimer: 0,
+          lungeTimer: 0,
+          windupTimer: 0,
+          circleDir: i % 2 === 0 ? 1 : -1,
           biteCooldown: 0,
           phase: Math.random() * Math.PI * 2,
           retargetTimer: 2 + Math.random() * 4
@@ -6973,46 +7034,131 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
     }
 
-    onGunshotWolves(startPos, dir) {
-      if (!this.wolves) return;
-      for (const w of this.wolves) {
-        if (!w.alive) continue;
-        const wPos = w.mesh.position.clone().add(new THREE.Vector3(0, 0.7, 0));
-        const toW = wPos.sub(startPos);
-        const dist = toW.length();
-        if (dist > 62) continue;
-        const dot = toW.normalize().dot(dir);
-        if (dot > 0.965) {
-          w.hp -= 1;
-          w.fleeTimer = 14;
-          w.state = 'flee';
-          if (w.hp <= 0) {
-            w.alive = false;
-            this.scene.remove(w.mesh);
-            this.addItem('sucuk', 1);
-            this.audio.playPickup();
-            this.toast('🐺 Kurt etkisiz hale getirildi! (+1 Çiğ Sucuk)');
-          } else {
-            this.toast('🐺 Kurt yaralandı ve kaçıyor!');
-          }
-        } else if (dist < 42) {
-          // Loud gunshot scares nearby wolves
-          w.fleeTimer = Math.max(w.fleeTimer, 10);
-          w.state = 'flee';
+    isPointBlockedForWolf(x, z, r = 0.85) {
+      // Check active OBB colliders (walls, doors, fences, rocks, poles, weather station)
+      if (this.colliders) {
+        for (let i = 0; i < this.colliders.length; i++) {
+          const c = this.colliders[i];
+          if (!c || !c.active) continue;
+          const dx = x - c.cx;
+          if (dx > 14 || dx < -14) continue;
+          const dz = z - c.cz;
+          if (dz > 14 || dz < -14) continue;
+          if (c.layer && c.layer !== 'WALL' && c.layer !== 'FENCE' && c.layer !== 'DOOR') continue;
+          const lx = dx * c.cos - dz * c.sin;
+          const lz = dx * c.sin + dz * c.cos;
+          if (Math.abs(lx) < (c.hw + r) && Math.abs(lz) < (c.hd + r)) return true;
         }
       }
+      // Extra building footprint margin so wolves stay completely outside houses/cabins
+      if (this.buildings) {
+        for (let i = 0; i < this.buildings.length; i++) {
+          const b = this.buildings[i];
+          const dx = x - b.x;
+          if (dx > 16 || dx < -16) continue;
+          const dz = z - b.z;
+          if (dz > 16 || dz < -16) continue;
+          const bw = (b.w || 9) * 0.5 + 1.15;
+          const bd = (b.d || 7.5) * 0.5 + 1.15;
+          const rot = b.rot || 0;
+          const cs = Math.cos(-rot), sn = Math.sin(-rot);
+          const lx = dx * cs - dz * sn;
+          const lz = dx * sn + dz * cs;
+          if (Math.abs(lx) < bw && Math.abs(lz) < bd) return true;
+        }
+      }
+      return false;
+    }
+
+    onGunshotWolves(camPos, dir) {
+      if (!this.wolves) return;
+      const aliveWolves = this.wolves.filter(w => w.alive && !w.dying && w.mesh.visible);
+      if (aliveWolves.length === 0) return;
+
+      // Use exact camera forward vector + Three.js Raycaster from screen center (0, 0)
+      this.camera.updateMatrixWorld(true);
+      const rc = new THREE.Raycaster();
+      rc.setFromCamera(new THREE.Vector2(0, 0), this.camera);
+      rc.far = 110;
+
+      let hitWolf = null;
+      const wolfMeshes = aliveWolves.map(w => w.mesh);
+      const hits = rc.intersectObjects(wolfMeshes, true);
+      if (hits.length > 0) {
+        const hitObj = hits[0].object;
+        hitWolf = aliveWolves.find(w => {
+          let p = hitObj;
+          while (p) { if (p === w.mesh) return true; p = p.parent; }
+          return false;
+        }) || null;
+      }
+
+      // Generous aim-cone fallback (works seamlessly at both point-blank and long range!)
+      if (!hitWolf) {
+        let bestScore = Infinity;
+        for (const w of aliveWolves) {
+          const center = new THREE.Vector3(w.mesh.position.x, w.mesh.position.y + 0.9, w.mesh.position.z);
+          const toW = center.clone().sub(camPos);
+          const dist = toW.length();
+          if (dist > 95) continue;
+          const proj = toW.dot(rc.ray.direction);
+          if (proj < -1.0) continue; // Even catches a wolf lunging right against you!
+          const closest = camPos.clone().add(rc.ray.direction.clone().multiplyScalar(Math.max(0, proj)));
+          const perpDist = closest.distanceTo(center);
+          const tol = dist < 8 ? 2.4 : (dist < 25 ? 2.1 : 2.6);
+          if (perpDist <= tol && perpDist < bestScore) {
+            bestScore = perpDist;
+            hitWolf = w;
+          }
+        }
+      }
+
+      if (!hitWolf) return;
+
+      // 1-shot instant kill: wolf collapses right onto the snow!
+      hitWolf.hp = 0;
+      hitWolf.dying = true;
+      hitWolf.deathTimer = 1.8;
+      hitWolf.windupTimer = 0;
+      hitWolf.lungeTimer = 0;
+      hitWolf.staggerTimer = 0;
+      this.addItem('sucuk', 1);
+      this.audio.playWolfGrowl();
+      this.audio.playPickup();
+      this.toast('🐺 Kurt vuruldu ve yere yığıldı! (+1 Çiğ Sucuk)');
     }
 
     updateWolves(dt) {
       if (!this.wolves || this.wolves.length === 0) return;
       const px = this.player.pos.x, pz = this.player.pos.z;
       const wState = this.weatherStates[this.weatherIndex];
-      const isNight = this.timeHours < 6.2 || this.timeHours > 19.2;
-      const threatActive = isNight || wState.id === 'blizzard';
+      const isNight = this.timeHours >= 18.5 || this.timeHours < 6.0;
+      const wolvesActive = isNight || !!this._nightWatchActive;
 
-      this._wolfHowlTimer = (this._wolfHowlTimer || 16) - dt;
-      if (this._wolfHowlTimer <= 0 && threatActive && !this.player.indoor) {
-        this._wolfHowlTimer = 26 + Math.random() * 24;
+      // Hide wolves cleanly during daytime so they don't appear at game start
+      if (!wolvesActive) {
+        for (const w of this.wolves) {
+          if (w.alive && !w.dying) w.mesh.visible = false;
+        }
+        this._wolvesEmergedNotified = false;
+        if (!this._domWolfWarn) this._domWolfWarn = document.getElementById('wolf-warn');
+        if (this._domWolfWarn && this._lastWolfWarn !== false) {
+          this._lastWolfWarn = false;
+          this._domWolfWarn.classList.add('hidden');
+        }
+        return;
+      }
+
+      if (!this._wolvesEmergedNotified && !this._nightWatchActive) {
+        this._wolvesEmergedNotified = true;
+        this.audio.playWolfHowl();
+        this.toast('🌙 Hava karardı... Kurtlar vadide ortaya çıktı! Dikkatli ol.');
+      }
+
+      const threatActive = true;
+      this._wolfHowlTimer = (this._wolfHowlTimer || 14) - dt;
+      if (this._wolfHowlTimer <= 0 && !this.player.indoor) {
+        this._wolfHowlTimer = 24 + Math.random() * 20;
         this.audio.playWolfHowl();
       }
 
@@ -7024,59 +7170,171 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       let closestThreat = Infinity;
       for (const w of this.wolves) {
         if (!w.alive) continue;
+        // Death tumble animation when shot dead
+        if (w.dying) {
+          w.deathTimer -= dt;
+          w.mesh.rotation.z = Math.min(Math.PI * 0.5, w.mesh.rotation.z + dt * 8.5);
+          w.mesh.position.y = (this.terrain.getMeshHeight ? this.terrain.getMeshHeight(w.mesh.position.x, w.mesh.position.z) : this.terrain.getHeight(w.mesh.position.x, w.mesh.position.z)) + 0.24;
+          if (w.deathTimer <= 0) {
+            w.alive = false;
+            w.dying = false;
+            this.scene.remove(w.mesh);
+          }
+          continue;
+        }
+
+        w.mesh.visible = true;
         if (w.biteCooldown > 0) w.biteCooldown -= dt;
-        if (w.fleeTimer > 0) w.fleeTimer -= dt;
+        if (w.staggerTimer > 0) w.staggerTimer -= dt;
+        if (w.hitFlash && w.hitFlash > 0) {
+          w.hitFlash -= dt;
+          w.mesh.scale.setScalar(w.hitFlash > 0 ? 0.98 : 0.92);
+        }
 
         const wx = w.mesh.position.x, wz = w.mesh.position.z;
         const dPlayer = Math.hypot(px - wx, pz - wz);
 
-        if (w.fleeTimer > 0 || (nearFire && dPlayer < 12) || this.player.indoor) {
+        if (w.staggerTimer > 0) {
+          // Briefly staggered after getting shot
+          continue;
+        }
+
+        if (nearFire && dPlayer < 10.5) {
           w.state = 'flee';
-        } else if (dPlayer < (threatActive ? 46 : 26) && !this.player.indoor) {
-          w.state = 'chase';
+        } else if (this.player.indoor || dPlayer > (threatActive ? 52 : 34)) {
+          // Player went indoors or far away -> roam naturally across the map!
+          w.state = 'patrol';
+          w.windupTimer = 0;
+          w.lungeTimer = 0;
+        } else if (w.lungeTimer > 0) {
+          w.state = 'lunge';
+          if (dPlayer < closestThreat) closestThreat = dPlayer;
+        } else if (w.windupTimer > 0) {
+          w.state = 'windup';
+          if (dPlayer < closestThreat) closestThreat = dPlayer;
+        } else if (dPlayer <= (threatActive ? 48 : 30)) {
+          if (w.biteCooldown > 0) {
+            w.state = 'circle';
+          } else if (dPlayer < 7.5 && dPlayer > 2.2) {
+            w.windupTimer = 0.48;
+            w.state = 'windup';
+            this.audio.playWolfGrowl();
+          } else {
+            w.state = 'chase';
+          }
           if (dPlayer < closestThreat) closestThreat = dPlayer;
         } else {
           w.state = 'patrol';
         }
 
-        let tx = w.targetX, tz = w.targetZ, spd = 2.4;
-        if (w.state === 'chase') {
-          tx = px; tz = pz; spd = 5.0;
+        let tx = w.targetX, tz = w.targetZ, spd = 2.6, jumpY = 0;
+        let jawOpen = 0.05;
+
+        if (w.state === 'windup') {
+          w.windupTimer -= dt;
+          tx = px; tz = pz; spd = 0.5;
+          jawOpen = 0.42;
+          if (w.windupTimer <= 0) {
+            w.lungeTimer = 0.52;
+            w.lungeDirX = (px - wx) / (dPlayer || 1);
+            w.lungeDirZ = (pz - wz) / (dPlayer || 1);
+          }
+        } else if (w.state === 'lunge') {
+          w.lungeTimer -= dt;
+          tx = wx + w.lungeDirX * 12;
+          tz = wz + w.lungeDirZ * 12;
+          spd = 11.2;
+          jawOpen = 0.65;
+          jumpY = Math.sin(Math.min(1, w.lungeTimer / 0.52) * Math.PI) * 0.95;
+        } else if (w.state === 'circle') {
+          const ang = Math.atan2(wz - pz, wx - px) + w.circleDir * 0.65;
+          tx = px + Math.cos(ang) * 9.5;
+          tz = pz + Math.sin(ang) * 9.5;
+          spd = 4.6;
+          jawOpen = 0.18;
+        } else if (w.state === 'chase') {
+          tx = px; tz = pz; spd = 5.4;
+          jawOpen = 0.25;
         } else if (w.state === 'flee') {
           const ang = Math.atan2(wz - pz, wx - px);
-          tx = wx + Math.cos(ang) * 28;
-          tz = wz + Math.sin(ang) * 28;
-          spd = 6.2;
+          tx = wx + Math.cos(ang) * 18;
+          tz = wz + Math.sin(ang) * 18;
+          spd = 5.8;
         } else {
           w.retargetTimer -= dt;
-          if (w.retargetTimer <= 0 || Math.hypot(tx - wx, tz - wz) < 3) {
-            w.retargetTimer = 4 + Math.random() * 5;
-            w.targetX = w.homeX + (Math.random() - 0.5) * 44;
-            w.targetZ = w.homeZ + (Math.random() - 0.5) * 44;
+          if (w.retargetTimer <= 0 || Math.hypot(tx - wx, tz - wz) < 3.5) {
+            w.retargetTimer = 4.5 + Math.random() * 5.0;
+            // Pick a clear open patrol point around territory
+            for (let attempt = 0; attempt < 6; attempt++) {
+              const candX = w.homeX + (Math.random() - 0.5) * 48;
+              const candZ = w.homeZ + (Math.random() - 0.5) * 48;
+              if (!this.isPointBlockedForWolf(candX, candZ, 1.0)) {
+                w.targetX = candX;
+                w.targetZ = candZ;
+                break;
+              }
+            }
             tx = w.targetX; tz = w.targetZ;
           }
         }
 
         const dx = tx - wx, dz = tz - wz;
         const dist = Math.hypot(dx, dz) || 1;
-        const nx = wx + (dx / dist) * spd * dt;
-        const nz = wz + (dz / dist) * spd * dt;
-        w.mesh.position.set(nx, this.terrain.getHeight(nx, nz), nz);
-        w.mesh.rotation.y = Math.atan2(dx, dz);
+        const stepX = (dx / dist) * spd * dt;
+        const stepZ = (dz / dist) * spd * dt;
+        let nx = wx + stepX;
+        let nz = wz + stepZ;
 
-        w.phase += dt * spd * 2.1;
-        w.legs[0].rotation.x = Math.sin(w.phase) * 0.55;
-        w.legs[3].rotation.x = Math.sin(w.phase) * 0.55;
-        w.legs[1].rotation.x = -Math.sin(w.phase) * 0.55;
-        w.legs[2].rotation.x = -Math.sin(w.phase) * 0.55;
-        w.tail.rotation.y = Math.sin(w.phase * 0.8) * 0.35;
+        // Solid collision check (fast bounding-box cull keeps FPS locked at 60!)
+        if (dPlayer < 95 && this.isPointBlockedForWolf(nx, nz, 0.85)) {
+          if (!this.isPointBlockedForWolf(nx, wz, 0.85)) {
+            nz = wz;
+          } else if (!this.isPointBlockedForWolf(wx, nz, 0.85)) {
+            nx = wx;
+          } else {
+            nx = wx;
+            nz = wz;
+            w.lungeTimer = 0;
+            w.retargetTimer = 0;
+            w.circleDir *= -1;
+          }
+        }
 
-        if (w.state === 'chase' && dPlayer < 2.35 && w.biteCooldown <= 0) {
-          w.biteCooldown = 2.8;
-          this.player.health = Math.max(0, this.player.health - 12);
+        const gy = (this.terrain.getMeshHeight ? this.terrain.getMeshHeight(nx, nz) : this.terrain.getHeight(nx, nz)) + 0.03;
+        w.mesh.position.set(nx, gy + jumpY, nz);
+        if (Math.abs(nx - wx) > 0.001 || Math.abs(nz - wz) > 0.001) {
+          w.mesh.rotation.y = Math.atan2(dx, dz);
+        }
+
+        if (w.jaw) w.jaw.rotation.x = jawOpen;
+        if (w.headGroup) w.headGroup.position.y = w.state === 'windup' ? 0.74 : 0.96;
+
+        w.phase += dt * spd * 2.2;
+        const amp = w.state === 'lunge' ? 0.95 : (w.state === 'windup' ? 0.15 : 0.62);
+        w.legs[0].rotation.x = Math.sin(w.phase) * amp;
+        w.legs[3].rotation.x = Math.sin(w.phase) * amp;
+        w.legs[1].rotation.x = -Math.sin(w.phase) * amp;
+        w.legs[2].rotation.x = -Math.sin(w.phase) * amp;
+        w.tail.rotation.y = Math.sin(w.phase * 0.8) * 0.4;
+
+        if ((w.state === 'chase' || w.state === 'lunge') && dPlayer < 2.55 && w.biteCooldown <= 0) {
+          w.biteCooldown = 2.4;
+          w.lungeTimer = 0;
+          w.windupTimer = 0;
+          w.state = 'circle';
+          this.player.health = Math.max(0, this.player.health - 14);
+          this._camShake = 0.28;
+          this._biteFlash = 0.72;
+          const kx = (px - nx) / (dPlayer || 1);
+          const kz = (pz - nz) / (dPlayer || 1);
+          const kpx = this.player.pos.x + kx * 0.85;
+          const kpz = this.player.pos.z + kz * 0.85;
+          if (!this.isPointBlockedForWolf(kpx, kpz, 0.4)) {
+            this.player.pos.x = kpx;
+            this.player.pos.z = kpz;
+          }
           this.audio.playWolfGrowl();
-          this.toast('🐺 Kurt saldırdı! (-12 Sağlık) Ateşe geç veya tüfekle ateş et!');
-          w.fleeTimer = 3.2;
+          this.toast('🐺 Kurt saldırdı! (-14 Sağlık) Ateşe geç veya tüfekle ateş et!');
         }
       }
 
@@ -7141,9 +7399,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       const bagStrap = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.14, 0.40), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 }));
       bagStrap.position.y = 0.52;
       bagMesh.add(bagStrap);
-      const bagLight = new THREE.PointLight(0x38bdf8, 1.2, 10);
-      bagLight.position.y = 0.9;
-      bagMesh.add(bagLight);
+
       bagMesh.position.set(bx, by, bz);
       this.scene.add(bagMesh);
       this.interactables.push({
@@ -7154,7 +7410,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       });
 
       // 2) Donmuş Gölün Altındaki Sandık
-      const lx = this.lakeCenter.x, lz = this.lakeCenter.z;
+      const _lc2 = (this.terrain && this.terrain.lakeCenter) ? this.terrain.lakeCenter : { x: 46, z: 36, r: 24 }; const lx = _lc2.x, lz = _lc2.z;
       const ly = 0.12;
       const chGrp = new THREE.Group();
       const chBase = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.62, 0.78), new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.82 }));
@@ -7213,9 +7469,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       const lantern = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.48, 0.42), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
       lantern.position.y = 2.65;
       wbGrp.add(lantern);
-      const wbLight = new THREE.PointLight(0xf97316, 1.5, 14);
-      wbLight.position.y = 2.65;
-      wbGrp.add(wbLight);
+
       wbGrp.position.set(nx, ny, nz);
       this.scene.add(wbGrp);
       this.interactables.push({
@@ -7286,9 +7540,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       const box = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.55, 0.65), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.72 }));
       box.position.y = 0.28;
       grp.add(box);
-      const glow = new THREE.PointLight(0x4ade80, 1.4, 10);
-      glow.position.y = 0.85;
-      grp.add(glow);
+
       grp.position.set(x, y, z);
       this.scene.add(grp);
       this.interactables.push({
@@ -7309,7 +7561,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         w.fleeTimer = 0;
         w.state = 'chase';
         const tx = offsets[i][0], tz = offsets[i][1];
-        w.mesh.position.set(tx, this.terrain.getHeight(tx, tz), tz);
+        w.mesh.position.set(tx, (this.terrain.getMeshHeight ? this.terrain.getMeshHeight(tx, tz) : this.terrain.getHeight(tx, tz)) + 0.03, tz);
+        w.mesh.visible = true;
         if (!w.mesh.parent) this.scene.add(w.mesh);
       }
     }
@@ -7327,7 +7580,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         }
       }
       if (this.sideMissions && this.sideMissions.weatherStation) {
-        const fp = document.getElementById('forecast-pill');
+        if (!this._domForecastPill) this._domForecastPill = document.getElementById('forecast-pill');
+        const fp = this._domForecastPill;
         if (fp) {
           fp.classList.remove('hidden');
           const curW = this.weatherStates[this.weatherIndex];
@@ -7337,7 +7591,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
       if (this._nightWatchActive) {
         this._nightWatchTimer -= dt;
-        const el = document.getElementById('event-timer-pill');
+        if (!this._domEventTimerPill) this._domEventTimerPill = document.getElementById('event-timer-pill');
+        const el = this._domEventTimerPill;
         if (el) {
           el.classList.remove('hidden');
           el.textContent = `🔥 Gece Nöbeti: ${Math.max(0, Math.ceil(this._nightWatchTimer))} sn`;
@@ -7380,9 +7635,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         const glow = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), pinMat);
         glow.position.y = 0.78;
         grp.add(glow);
-        const pLight = new THREE.PointLight(0xfbbf24, 0.9, 8);
-        pLight.position.y = 0.75;
-        grp.add(pLight);
+
         grp.position.set(de.x, y, de.z);
         this.scene.add(grp);
         const dObj = { id: de.id, mesh: grp, title: de.title, excerpt: de.excerpt };
@@ -7427,9 +7680,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       const wsBec = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), this.wsBeaconMat);
       wsBec.position.set(0, 6.55, 0);
       wsGrp.add(wsBec);
-      this.wsBeaconLight = new THREE.PointLight(0xf59e0b, 1.4, 14);
-      this.wsBeaconLight.position.set(0, 6.55, 0);
-      wsGrp.add(this.wsBeaconLight);
+
       wsGrp.position.set(wsx, wsy, wsz);
       this.scene.add(wsGrp);
       this.addCollider(wsx - 1.1, wsx + 1.1, wsz - 1.0, wsz + 1.0, wsy - 1, wsy + 3);
@@ -7453,9 +7704,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), partMat);
         core.position.y = 0.55;
         pg.add(core);
-        const pl = new THREE.PointLight(0x22d3ee, 1.1, 8);
-        pl.position.y = 0.75;
-        pg.add(pl);
+
         pg.position.set(pd.x, py, pd.z);
         this.scene.add(pg);
         const pObj = { id: pd.id, name: pd.name, mesh: pg, core };
@@ -7469,11 +7718,97 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
     }
 
+    getSideQuestDefs() {
+      const sm = this.sideMissions || {};
+      return [
+        { key: 'radio', icon: '📻', title: 'Telsiz & Trafo Direği Onarımı', desc: 'Köy Evi kuzeyindeki (16, -24) kıvılcımlı direği Pil/Kumaş ile veya 3 aşamada onar.', reward: 'Termos, 2 Ton Balığı, 2 Kibrit, 2 Odun', done: !!this.radioRepaired, progress: this.radioRepaired ? 'Tamam' : `${this.radioStep || 0}/3` },
+        { key: 'bag', icon: '🎒', title: 'Tipide Kayıp Öğrencinin Çantası', desc: 'Köy Evi batısındaki mavi atkılı direkleri takip edip (-48, -36) kırmızı çantayı bul.', reward: '2 Çikolata, 2 Kibrit, 2 Bandaj', done: !!sm.bag, progress: sm.bag ? 'Tamam' : '0/1' },
+        { key: 'lakeChest', icon: '🧊', title: 'Donmuş Gölün Altındaki Sandık', desc: 'Donmuş gölün tam ortasındaki (46, 36) çatlak buz sandığını 3 vuruşta kır.', reward: '2 Ton Balığı, 2 Kahve, Termos, 2 Pil', done: !!sm.lakeChest, progress: sm.lakeChest ? 'Tamam' : `${this._lakeChestHits || 0}/3` },
+        { key: 'fountain', icon: '💧', title: 'Donmuş Eski Çeşme', desc: 'Köy Evi yanındaki (-20, -2) buz tutmuş yalağı balta veya el ile kırıp aç.', reward: '3 Su, 2 Odun, 1 Sucuk', done: !!sm.fountain, progress: sm.fountain ? 'Tamam' : '0/1' },
+        { key: 'nightWatch', icon: '🔥', title: 'Gece Nöbeti (Kurt Savunması)', desc: 'Turuncu fenerli direği (6, -12) başlatıp 60 sn kurt sürüsüne dayan.', reward: '3 Ton Balığı, 4 Odun, 2 Bandaj, 2 Çikolata', done: !!sm.nightWatch, progress: sm.nightWatch ? 'Tamam' : (this._nightWatchActive ? `${Math.ceil(this._nightWatchTimer)} sn` : 'Hazır') },
+        { key: 'hiker', icon: '🧑‍🦳', title: 'Yaralı Dağcı Kemal', desc: 'Doğudaki (28, -8) Kemal ile Bandaj, Termos, Kahve veya Su paylaş.', reward: 'Gizli Erzak Zulası', done: !!sm.hiker, progress: sm.hiker ? 'Tamam' : '0/1' },
+        { key: 'avalanche', icon: '⛰️', title: 'Çığın Kapattığı Geçit', desc: 'Kuzey yolunu kapatan 3 devrik kütüğü (-4 ile 1, -38) temizle.', reward: '6 Odun, 2 Ton Balığı, 2 Çikolata', done: !!sm.avalanche, progress: sm.avalanche ? 'Tamam' : `${this._avalancheCleared || 0}/3` },
+        { key: 'diary', icon: '📖', title: 'Murat Hoca Fotoğraf & Günlükleri', desc: 'Vadi ve kulübe çevresindeki 5 sarı ışıklı günlük sayfasını topla.', reward: '5 Çikolata, Termos, 2 Fasulye, 3 Kibrit', done: !!sm.diary, progress: `${this.diaryCollected || 0}/5` },
+        { key: 'weatherStation', icon: '📡', title: 'Terk Edilmiş Meteoroloji İstasyonu', desc: '3 turkuaz parçayı toplayıp (40, -26) istasyonunu çalıştır, canlı hava tahmini açılsın.', reward: 'Canlı Hava Tahmini, 2 Ton Balığı, 2 Kahve, 3 Odun', done: !!sm.weatherStation, progress: sm.weatherStation ? 'Aktif' : `${this.weatherParts || 0}/3` }
+      ];
+    }
+
     updateSideQuestHUD() {
-      const el = document.getElementById('side-quest-pill');
-      if (!el || !this.sideMissions) return;
-      const done = Object.values(this.sideMissions).filter(Boolean).length;
-      el.textContent = done >= 8 ? '🏆 Yan Görevler: 8/8 Tamam!' : `🎯 Yan Görevler: ${done}/8`;
+      const defs = this.getSideQuestDefs();
+      const done = defs.filter(d => d.done).length;
+      const badge = document.getElementById('sq-badge');
+      if (badge) {
+        badge.textContent = `${done}/${defs.length}`;
+        badge.style.background = done >= defs.length ? '#22c55e' : '#0ea5e9';
+      }
+    }
+
+    renderSideQuests() {
+      const defs = this.getSideQuestDefs();
+      const done = defs.filter(d => d.done).length;
+      const titleEl = document.getElementById('sidequest-modal-title');
+      if (titleEl) titleEl.textContent = `🎯 Yan Hikâye Görevleri (${done}/${defs.length})`;
+      const list = document.getElementById('sidequest-list');
+      if (!list) return;
+      list.innerHTML = defs.map(q => `
+        <div style="padding:10px 12px;border-radius:10px;background:${q.done ? 'rgba(20,83,45,0.45)' : 'rgba(15,23,42,0.75)'};border:1px solid ${q.done ? 'rgba(74,222,128,0.45)' : 'rgba(148,163,184,0.28)'};display:flex;flex-direction:column;gap:4px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-weight:800;font-size:13px;color:#f8fafc;">${q.icon} ${q.title}</span>
+            <span style="font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;white-space:nowrap;background:${q.done ? 'rgba(34,197,94,0.25)' : 'rgba(14,165,233,0.22)'};color:${q.done ? '#86efac' : '#7dd3fc'};border:1px solid ${q.done ? 'rgba(74,222,128,0.4)' : 'rgba(56,189,248,0.35)'};">${q.done ? '✅ Tamamlandı' : '⏳ ' + q.progress}</span>
+          </div>
+          <div style="font-size:11.5px;color:#cbd5e1;line-height:1.35;">${q.desc}</div>
+          <div style="font-size:10.5px;color:#fde68a;font-weight:600;">🎁 Ödül: ${q.reward}</div>
+        </div>
+      `).join('');
+    }
+
+    respawnCurrentMission() {
+      // Restore player survival stats WITHOUT wiping completed story chapters or side missions!
+      this.player.health = 100;
+      this.player.bodyTemp = 37.0;
+      this.player.energy = 100;
+      this.player.hunger = 90;
+      this.player.thirst = 90;
+      this.player.wetness = 0;
+      this.player.coldExposure = 0;
+      this.player.fatigue = 0;
+      this._camShake = 0;
+      this._biteFlash = 0;
+      const dv = document.getElementById('vignette-damage');
+      if (dv) dv.style.opacity = '0';
+
+      // Reset ONLY an in-progress temporary Night Watch wave (never completed quests!)
+      if (this._nightWatchActive) {
+        this._nightWatchActive = false;
+        this._nightWatchTimer = 0;
+        const ep = document.getElementById('event-timer-pill');
+        if (ep) ep.classList.add('hidden');
+      }
+
+      // Reset active wolf lunge timers so player doesn't die instantly on respawn
+      if (this.wolves) {
+        for (const w of this.wolves) {
+          w.windupTimer = 0;
+          w.lungeTimer = 0;
+          w.biteCooldown = 3.0;
+          w.state = 'patrol';
+          w.mesh.position.set(w.homeX, (this.terrain.getMeshHeight ? this.terrain.getMeshHeight(w.homeX, w.homeZ) : this.terrain.getHeight(w.homeX, w.homeZ)) + 0.03, w.homeZ);
+        }
+      }
+
+      // Respawn player safely near Köy Evi / village center
+      const rx = 0, rz = 8;
+      const ry = (this.terrain.getMeshHeight ? this.terrain.getMeshHeight(rx, rz) : this.terrain.getHeight(rx, rz)) + 1.65;
+      this.player.pos.set(rx, ry, rz);
+      this.player.vel.set(0, 0, 0);
+
+      // Keep ALL completed quests, side missions, diary pages, radio tower, weather station & inventory!
+      this.closeAllModals();
+      this.startPlay();
+      this.updateHUD();
+      this.updateSideQuestHUD();
+      this.saveGame(true);
+      this.toast('🔄 Yeniden doğdun! Tüm tamamlanan görevlerin korundu, mevcut görev devam ediyor.');
     }
 
     formatClock() {
