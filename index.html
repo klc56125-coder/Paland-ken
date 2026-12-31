@@ -472,7 +472,7 @@
 button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* Force letter & quests modals dead-center on all mobile landscape screens */
-#modal-letter, #modal-quests {
+#modal-letter, #modal-quests, #modal-intro {
   align-items: center !important;
   justify-content: center !important;
   background: rgba(5, 10, 18, 0.84) !important;
@@ -506,6 +506,52 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
   font-size: 13px;
   color: #2e1f10;
   margin-bottom: 12px;
+}
+.intro-list {
+  margin: 8px 0 10px;
+  padding-left: 16px;
+  font-size: 12.2px;
+  line-height: 1.45;
+}
+.intro-list li { margin-bottom: 5px; }
+.intro-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+.intro-skip-btn {
+  background: transparent;
+  border: 1px solid rgba(90,56,24,0.45);
+  color: #4a2f16;
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.intro-start-btn {
+  flex: 1;
+  background: linear-gradient(135deg, #7c3f12, #5a2b0a);
+  color: #fdf6e3;
+  border: 1px solid #3f1d06;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43,29,14,0.35);
+}
+@media (max-height: 460px) {
+  #modal-intro .parchment-card { padding: 14px 18px 12px; max-height: 92vh; }
+  #modal-intro .parchment-title { font-size: 15px; margin-bottom: 6px; padding-bottom: 4px; }
+  #modal-intro .parchment-body { font-size: 11.8px; margin-bottom: 6px; line-height: 1.38; }
+  #modal-intro .intro-list { font-size: 11.3px; margin: 5px 0 6px; line-height: 1.36; }
+  #modal-intro .intro-list li { margin-bottom: 3px; }
+  #modal-intro .parchment-sig { margin-top: 6px; font-size: 11.5px; }
+  #modal-intro .intro-actions { margin-top: 8px; }
 }
 .parchment-sig {
   display: flex;
@@ -885,6 +931,28 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 </div>
 
 <!-- MODAL: FULL-SCREEN INTERACTIVE WORLD MAP -->
+<div id="modal-intro" class="modal-backdrop hidden">
+  <div class="parchment-card">
+    <div class="parchment-title">🏔️ Palandöken · İlk Gece</div>
+    <div class="parchment-body">
+      Tipi bastırmadan hemen önce ekip dağıldı ve Murat Hoca’nın son notu Köy Evi’nde kaldı. Gece çökerken sıcaklık hızla düşecek; hayatta kalmak için önce barınağı ısıt, çevredeki izleri takip et ve göktaşı parçalarını topla.
+      <ul class="intro-list">
+        <li><b>🔥 Isın &amp; Barın:</b> Soba veya kamp ateşi yak; odun ve kömür kullan. Çeşmelerden su al, ateş başında et pişirip çay demle.</li>
+        <li><b>🗺️ Keşfet:</b> Mini haritaya dokunarak tam haritayı aç. Dağ Kulübesi’nde <b>Yakup Amca</b> seni bekliyor; sohbet et, görevini al.</li>
+        <li><b>💾 Otomatik Kayıt:</b> İlerlemen düzenli kaydedilir, istediğin zaman çıkıp kaldığın yerden devam edebilirsin.</li>
+      </ul>
+      <div class="parchment-sig">
+        <span>“Ateşi sönük bırakma, rüzgâra karşı tek başına yürümek zorunda değilsin.”<br><b>— Murat Hoca</b></span>
+        <span class="wax-seal">P</span>
+      </div>
+    </div>
+    <div class="intro-actions">
+      <button id="btn-intro-skip" class="intro-skip-btn" type="button">Atla</button>
+      <button id="btn-intro-start" class="intro-start-btn" type="button">Yolculuğa Başla</button>
+    </div>
+  </div>
+</div>
+
 <div id="modal-worldmap" class="modal-backdrop hidden">
   <div class="modal-box">
     <div class="modal-header">
@@ -1657,7 +1725,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       ]
     },
     { ch:2, cabin:'Göl Kulübesi', nextCabin:'Dağ Kulübesi', title:'Donmuş Gölün Sırrı',
-      letter:"Buraya kadar geldin, iyi!<br><br>Gölün buzları bu yıl erkenden tuttu. Önce <strong>Göl Kulübesi sobasını yak</strong>, susuz kalmamak için <strong>Köy Çeşmesi'nden 2 kez su al</strong> ve toplam <strong>2 göktaşına</strong> ulaş. Ardından batıdaki <strong>Dağ Kulübesi</strong>'ne geç.",
+      letter:"Buraya kadar geldin, iyi!<br><br>Gölün buzları bu yıl erkenden tuttu. Önce <strong>Göl Kulübesi sobasını yak</strong>, susuz kalmamak için <strong>en yakın çeşmeden 4 kez su al</strong> ve toplam <strong>2 göktaşına</strong> ulaş. Ardından batıdaki <strong>Dağ Kulübesi</strong>'ne geç.",
       sig:'Murat Hoca · Göl Kulübesi',
       reward:{ water:3, crackers:3, cloth:2, firewood:3 },
       checks:[
@@ -2162,6 +2230,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.meteoriteIds = {};
       this.meteoriteMeshes = [];
       this.fountains = [];
+      this._fountainStreams = [];
+      this._loopBound = this.loop.bind(this);
       this.playerTents = [];
       this.cookingJob = null;
       this.npcQuest = { accepted: false, done: false };
@@ -2177,7 +2247,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.checkSaveBadge();
       this.loadSettings();
       this.applySettings();
-      requestAnimationFrame(this.loop.bind(this));
+      requestAnimationFrame(this._loopBound);
     }
 
     /* ---------------- Three.js Setup ---------------- */
@@ -3476,23 +3546,15 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       stream.position.set(0, 0.92, 0.04); fg.add(stream);
       const splash = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.18, 0.04, 10), this._waterStreamMat);
       splash.position.set(0, 0.69, 0.04); fg.add(splash);
-      this._fountainStream = stream;
-      this._fountainSplash = splash;
+      this._fountainStreams.push({ stream, splash, x, z });
 
-      // Solid collider & unlimited water refill interaction!
+      // Solid collider & unlimited water refill interaction on all fountain parts!
       this.addOBBCollider(x, z, 2.2, 1.8, fg.rotation.y, y - 0.2, y + 2.4, 'PROP');
-      this.interactables.push({
-        mesh: waterSurf,
-        type: 'fountain',
-        data: { name },
-        label: 'Çeşmeden Su Al'
-      });
-      this.interactables.push({
-        mesh: back,
-        type: 'fountain',
-        data: { name },
-        label: 'Çeşmeden Su Al'
-      });
+      const fLabel = `${name} — Su Al`;
+      const fData = { name, x, z };
+      for (const fm of [waterSurf, back, bFront, bL, bR, recess, spout]) {
+        this.interactables.push({ mesh: fm, type: 'fountain', data: fData, label: fLabel });
+      }
     }
 
     buildLampPost(x, z) {
@@ -4083,7 +4145,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.addItem('water', 1);
         this.audio.playWaterFill();
         this.quest.waterTaken++; this.checkQuestProgress();
-        this.toast('💧 Çeşmeden soğuk su alındı (+1 Su)');
+        this.toast(`💧 ${data?.name || 'Çeşme'}: soğuk su alındı (+1 Su)`);
       } else if (type === 'npc') {
         this.openNpcModal();
       } else if (type === 'bed') {
@@ -4285,7 +4347,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.openedContainers = {};
       this.initDefaultInventory();
       this.startPlay();
-      this.toast('Palandöken’e hoş geldin. Soğuktan korun, sobayı yak!');
+      this.openModal('modal-intro');
+      this.audio.playPaper();
     }
 
     bindMaps() {
@@ -4612,6 +4675,14 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
       document.getElementById('btn-resume').addEventListener('click', () => this.closeAllModals());
       document.getElementById('btn-resume-x').addEventListener('click', () => this.closeAllModals());
+      const closeIntro = () => {
+        if (this.activeModal !== 'modal-intro') return;
+        this.audio.playPaper();
+        this.closeAllModals();
+        this.toast('Palandöken’e hoş geldin. Soğuktan korun, sobayı yak!');
+      };
+      document.getElementById('btn-intro-start').addEventListener('click', closeIntro);
+      document.getElementById('btn-intro-skip').addEventListener('click', closeIntro);
       document.getElementById('btn-save-game').addEventListener('click', () => this.saveGame());
       document.getElementById('btn-load-game').addEventListener('click', () => { if (!this.loadGame()) this.toast('Kayıt bulunamadı'); });
       document.getElementById('btn-pause-settings').addEventListener('click', () => { this.returnToPause = true; this.openModal('modal-settings'); });
@@ -5167,7 +5238,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
     /* ---------------- Main Simulation Loop ---------------- */
     loop(now) {
-      requestAnimationFrame(this.loop.bind(this));
+      requestAnimationFrame(this._loopBound);
       const rawDt = Math.max(0.0001, (now - this.lastTime) / 1000);
       if (this.currentFPSLimit > 0) {
         const minStep = 1 / this.currentFPSLimit;
@@ -5191,7 +5262,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       } else if (this.mode === 'playing' && !this.activeModal && !this.isSleeping) {
         this.updatePlayer(dt);
         this.updateSurvival(dt);
-        this.updateInteractions();
+        this.updateInteractions(dt);
       }
       // Optional FPS tracker (lightweight)
       this.fpsFrames++;
@@ -5340,12 +5411,17 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       if (this._yakupTorso) {
         this._yakupTorso.position.y = 0.36 + Math.sin(nowT * 0.65) * 0.012;
       }
-      if (this._fountainStream) {
+      if (this._fountainStreams && this._fountainStreams.length > 0) {
+        const fpx = this.player.pos.x, fpz = this.player.pos.z;
         const wPulse = 0.88 + Math.sin(nowT * 3.1) * 0.16;
-        this._fountainStream.scale.set(wPulse, 1, wPulse);
-        if (this._fountainSplash) {
-          const sPulse = 0.85 + Math.sin(nowT * 4.7) * 0.24;
-          this._fountainSplash.scale.set(sPulse, 1, sPulse);
+        const sPulse = 0.85 + Math.sin(nowT * 4.7) * 0.24;
+        for (let fi = 0; fi < this._fountainStreams.length; fi++) {
+          const fs = this._fountainStreams[fi];
+          const dx = fs.x - fpx, dz = fs.z - fpz;
+          if (dx * dx + dz * dz < 14400) {
+            fs.stream.scale.set(wPulse, 1, wPulse);
+            fs.splash.scale.set(sPulse, 1, sPulse);
+          }
         }
       }
       let sBest1 = null, sD1 = 1024, sBest2 = null, sD2 = 1024;
@@ -5419,8 +5495,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           else this.audio.playSizzle();
         }
         const pct = Math.min(100, (cj.elapsed / cj.duration) * 100);
-        const bf = document.getElementById('cook-bar-fill');
-        if (bf) bf.style.width = pct.toFixed(1) + '%';
+        if (!this._domCookFill) this._domCookFill = document.getElementById('cook-bar-fill');
+        if (this._domCookFill) this._domCookFill.style.width = pct.toFixed(1) + '%';
         if (cj.elapsed >= cj.duration) {
           this.scene.remove(cj.mesh);
           this.addItem(cj.outItemId, 1);
@@ -5461,9 +5537,15 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
       // Upward-only recoil (no downward snap-back!)
       this.miniAccum += dt;
-      if (this.mode === 'playing' && this.miniAccum >= 0.28) {
-        this.miniAccum = 0;
-        this.drawMiniMap();
+      if (this.mode === 'playing' && this.miniAccum >= 0.40) {
+        const mx = this.player.pos.x, mz = this.player.pos.z, my = this.player.yaw;
+        if (this._lastMiniX === undefined || Math.abs(mx - this._lastMiniX) > 0.5 || Math.abs(mz - this._lastMiniZ) > 0.5 || Math.abs(my - this._lastMiniYaw) > 0.08) {
+          this._lastMiniX = mx; this._lastMiniZ = mz; this._lastMiniYaw = my;
+          this.miniAccum = 0;
+          this.drawMiniMap();
+        } else {
+          this.miniAccum = 0.2;
+        }
       }
       this.audio.updateAmbience(this.weatherStates[this.weatherIndex].wind, this.player.indoor, fireProx);
     }
@@ -5511,8 +5593,9 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       const right = this._tmpRight.set(Math.cos(this.player.yaw), 0, -Math.sin(this.player.yaw));
       const targetVx = (forward.x * -inZ + right.x * inX) * speed;
       const targetVz = (forward.z * -inZ + right.z * inX) * speed;
-      this.player.vel.x = THREE.MathUtils.lerp(this.player.vel.x, targetVx, dt * 10);
-      this.player.vel.z = THREE.MathUtils.lerp(this.player.vel.z, targetVz, dt * 10);
+      const accel = 1 - Math.exp(-dt * 14);
+      this.player.vel.x = THREE.MathUtils.lerp(this.player.vel.x, targetVx, accel);
+      this.player.vel.z = THREE.MathUtils.lerp(this.player.vel.z, targetVz, accel);
 
       // Jump & Gravity
       if (this.keys['Space'] && this.player.grounded && this.player.stamina > 8) {
@@ -5525,7 +5608,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       const dxTotal = this.player.vel.x * dt;
       const dzTotal = this.player.vel.z * dt;
       const moveDist = Math.hypot(dxTotal, dzTotal);
-      const steps = Math.min(8, Math.max(1, Math.ceil(moveDist / 0.14)));
+      const steps = Math.min(4, Math.max(1, Math.ceil(moveDist / 0.18)));
       const sx = dxTotal / steps, sz = dzTotal / steps;
       const feetY = this.player.pos.y - this.player.height;
       const headY = this.player.pos.y;
@@ -5552,13 +5635,11 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.player.height = THREE.MathUtils.lerp(this.player.height, targetH, dt * 10);
       const px = this.player.pos.x, pz = this.player.pos.z;
       let groundY = this.terrain.getMeshHeight(px, pz);
-      if (moveDist > 0.002) {
+      if (moveDist > 0.004) {
         groundY = Math.max(
           groundY,
-          this.terrain.getMeshHeight(px + 0.28, pz),
-          this.terrain.getMeshHeight(px - 0.28, pz),
-          this.terrain.getMeshHeight(px, pz + 0.28),
-          this.terrain.getMeshHeight(px, pz - 0.28)
+          this.terrain.getMeshHeight(px + forward.x * 0.28, pz + forward.z * 0.28),
+          this.terrain.getMeshHeight(px - right.x * 0.24, pz - right.z * 0.24)
         );
       }
       // Seamless walkable stone staircase & landing platform support
@@ -5850,40 +5931,38 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       fp.mesh.visible = true;
     }
 
-    updateInteractions() {
-      // Find closest live tree for axe chopping
+    updateInteractions(dt = 0.016) {
+      // Animate held item swing/bob (frame-rate independent)
+      if (this.handSwing > 0) {
+        this.handSwing = Math.max(0, this.handSwing - dt * 7.2);
+        this.handGroup.rotation.x = -Math.sin(this.handSwing * Math.PI) * 0.9;
+      } else if (Math.abs(this.handGroup.rotation.x) > 0.002) {
+        this.handGroup.rotation.x = THREE.MathUtils.lerp(this.handGroup.rotation.x, 0, 1 - Math.exp(-dt * 12));
+      }
+
+      this._rayTick = ((this._rayTick || 0) + 1) % 6;
+      if (this._rayTick !== 0) return;
+
+      const px = this.player.pos.x, pz = this.player.pos.z;
+      // Find closest live tree for axe chopping (throttled every 6 frames)
       let near = null, minD2 = 21.16; // 4.6^2
-      const tpx = this.player.pos.x, tpz = this.player.pos.z;
       for (let ti = 0; ti < this.trees.length; ti++) {
         const tr = this.trees[ti];
-        if (!tr.alive) continue;
-        const dx = tpx - tr.x, dz = tpz - tr.z;
+        if (!tr.alive || !tr.mesh.visible) continue;
+        const dx = px - tr.x, dz = pz - tr.z;
         const d2 = dx * dx + dz * dz;
         if (d2 < minD2) { minD2 = d2; near = tr; }
       }
       this.nearestTree = near;
       this.updateChopUI();
 
-      // Animate held item swing/bob
-      if (this.handSwing > 0) {
-        this.handSwing = Math.max(0, this.handSwing - 0.12);
-        this.handGroup.rotation.x = -Math.sin(this.handSwing * Math.PI) * 0.9;
-      } else {
-        this.handGroup.rotation.x = THREE.MathUtils.lerp(this.handGroup.rotation.x, 0, 0.2);
-      }
-
-
-      this._rayTick = ((this._rayTick || 0) + 1) % 6;
-      if (this._rayTick !== 0) return;
       this.raycaster.setFromCamera(this._rayCenter, this.camera);
       const nearMeshes = this._nearMeshes || (this._nearMeshes = []);
       nearMeshes.length = 0;
-      const px = this.player.pos.x, pz = this.player.pos.z;
-      const wp = this._tmpFwd;
       for (let i = 0; i < this.interactables.length; i++) {
         const m = this.interactables[i].mesh;
-        m.getWorldPosition(wp);
-        const dx = wp.x - px, dz = wp.z - pz;
+        const e = m.matrixWorld.elements;
+        const dx = e[12] - px, dz = e[14] - pz;
         if (dx * dx + dz * dz < 30.25) nearMeshes.push(m);
       }
       const hits = nearMeshes.length > 0 ? this.raycaster.intersectObjects(nearMeshes, true) : [];
@@ -5891,6 +5970,19 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       if (hits.length > 0 && hits[0].distance < 4.2) {
         const hitObj = hits[0].object;
         found = this.interactables.find(it => it.mesh === hitObj || it.mesh.children?.includes(hitObj) || (hitObj.parent && it.mesh === hitObj.parent)) || null;
+      }
+      // Nearest-fountain proximity fallback so any fountain can easily give water for the quest
+      if (!found && this.fountains && this.fountains.length > 0) {
+        let bestF = null, bestFD2 = 14.44; // 3.8^2
+        for (let fi = 0; fi < this.fountains.length; fi++) {
+          const fn = this.fountains[fi];
+          const dx = fn.x - px, dz = fn.z - pz;
+          const d2 = dx * dx + dz * dz;
+          if (d2 < bestFD2) { bestFD2 = d2; bestF = fn; }
+        }
+        if (bestF) {
+          found = { type: 'fountain', data: { name: bestF.name, x: bestF.x, z: bestF.z }, label: `${bestF.name} — Su Al` };
+        }
       }
       if (found !== this.focusedInteract) {
         this.focusedInteract = found;
