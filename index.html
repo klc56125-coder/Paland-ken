@@ -510,7 +510,7 @@
 button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
 /* Force letter & quests modals dead-center on all mobile landscape screens */
-#modal-letter, #modal-quests, #modal-sidequests, #modal-intro {
+#modal-letter, #modal-quests, #modal-intro {
   align-items: center !important;
   justify-content: center !important;
   background: rgba(5, 10, 18, 0.84) !important;
@@ -702,7 +702,6 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       <div id="nearest-loc-text" style="font-size:12px;font-weight:800;color:#f8fafc;letter-spacing:0.3px;text-shadow:0 1px 4px rgba(0,0,0,0.95);white-space:nowrap;">📍 Köy Evi · 18 m</div>
       <div id="blizzard-warn" class="hidden" style="margin-top:4px;padding:3px 9px;border-radius:6px;background:rgba(127,29,29,0.90);border:1px solid rgba(252,165,165,0.55);color:#fef2f2;font-size:10px;font-weight:800;letter-spacing:0.4px;text-shadow:0 1px 2px rgba(0,0,0,0.8);white-space:nowrap;">⚠️ Şiddetli Tipi! Sığınağa geç.</div>
       <div id="wolf-warn" class="hidden" style="margin-top:4px;padding:3px 9px;border-radius:6px;background:rgba(120,53,15,0.92);border:1px solid rgba(251,191,36,0.65);color:#fef3c7;font-size:10px;font-weight:800;letter-spacing:0.4px;text-shadow:0 1px 2px rgba(0,0,0,0.8);white-space:nowrap;">🐺 Kurt Yaklaşıyor! Ateşe geç veya ateş et.</div>
-      <div id="forecast-pill" class="hidden" style="margin-top:4px;padding:2px 8px;border-radius:6px;background:rgba(14,116,144,0.82);border:1px solid rgba(103,232,249,0.55);color:#ecfeff;font-size:10px;font-weight:700;white-space:nowrap;">📡 Tahmin: —</div>
       <div id="event-timer-pill" class="hidden" style="margin-top:4px;padding:3px 9px;border-radius:6px;background:rgba(153,27,27,0.92);border:1px solid rgba(252,165,165,0.7);color:#fff;font-size:10px;font-weight:800;white-space:nowrap;">🔥 Gece Nöbeti: 60 sn</div>
     </div>
 
@@ -710,7 +709,6 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     <div class="hud-right-top">
       <div class="hud-actions-top">
         <button id="btn-hud-quests" class="icon-btn hidden" title="Görevler">📋</button>
-        <button id="btn-hud-sidequests" class="icon-btn" title="Yan Görevler" style="position:relative;">🎯<span id="sq-badge" style="position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;padding:0 3px;border-radius:99px;background:#0ea5e9;color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.45);">0/9</span></button>
         <button id="btn-hud-inv" class="icon-btn" title="Çanta (I)">🎒</button>
         <button id="btn-hud-craft" class="icon-btn" title="Üretim (K)">🔨</button>
         <button id="btn-hud-pause" class="icon-btn" title="Ana Menü">☰</button>
@@ -1043,16 +1041,6 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       <button class="close-btn" data-close="modal-quests">×</button>
     </div>
     <div id="quest-list" style="margin-top:8px;"></div>
-  </div>
-</div>
-
-<div id="modal-sidequests" class="modal-backdrop hidden" style="padding:12px;box-sizing:border-box;overflow:hidden;align-items:center;justify-content:center;">
-  <div class="modal-card" style="width:min(92vw,440px);max-height:calc(100dvh - 28px);height:auto;overflow:hidden;display:flex;flex-direction:column;box-sizing:border-box;padding:12px 14px;">
-    <div class="modal-header" style="flex:0 0 auto;margin-bottom:6px;">
-      <div class="modal-title" id="sidequest-modal-title" style="font-size:14px;">🎯 Yan Hikâye Görevleri (0/9)</div>
-      <button class="close-btn" data-close="modal-sidequests">×</button>
-    </div>
-    <div id="sidequest-list" style="flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:7px;padding:2px 4px 6px 0;"></div>
   </div>
 </div>
 
@@ -1781,6 +1769,10 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     water: { id:'water', name:'Su Şişesi', cat:'drink', icon:'💧', weight:0.5, thirst:42, temp:-0.2, desc:'Soğuk içme suyu.' },
     tea: { id:'tea', name:'Sıcak Çay', cat:'drink', icon:'🫖', weight:0.35, thirst:35, hunger:5, temp:1.9, energy:14, desc:'Sobada demlenmiş tavşan kanı çay.' },
     bandage: { id:'bandage', name:'Sargı Bezi', cat:'medical', icon:'🩹', weight:0.15, health:24, desc:'Yaraları sarıp can yeniler.' },
+    aspirinx: { id:'aspirinx', name:'Aspirinx', cat:'medical', icon:'💊', weight:0.08, health:28, temp:0.5, desc:'Hafif ağrı ve soğuk yorgunluğunu alır, canı yeniler.' },
+    antibian: { id:'antibian', name:'Antibian', cat:'medical', icon:'🧪', weight:0.10, health:40, energy:10, desc:'Güçlü enfeksiyon önleyici, hızlı iyileşme sağlar.' },
+    siringa: { id:'siringa', name:'Şırınga', cat:'medical', icon:'💉', weight:0.12, health:55, energy:20, desc:'Acil müdahale için anında yüksek can ve enerji desteği.' },
+    hepol: { id:'hepol', name:'Hepol', cat:'medical', icon:'🧴', weight:0.14, health:35, temp:1.0, desc:'Vücut direncini ve ısısını destekleyen iyileştirici ilaç.' },
     painkiller: { id:'painkiller', name:'Ağrı Kesici', cat:'medical', icon:'💊', weight:0.1, health:16, energy:10, desc:'Ağrıyı hafifletir ve zinde tutar.' },
     cloth: { id:'cloth', name:'Kumaş Parçası', cat:'material', icon:'🧵', weight:0.25, desc:'Sargı bezi veya atkı üretmek için.' },
     axe: { id:'axe', name:'El Baltası', cat:'tool', icon:'🪓', weight:1.8, desc:'Odun kırmak ve hazırlamak için sağlam balta.' },
@@ -2343,25 +2335,19 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.autoSaveAccum = 0;
 
       this.initThree();
-      this.buildWorld();
-      this.validateWorld();
+      try { this.buildWorld(); } catch (e) { console.error('buildWorld error:', e); setTimeout(() => { try { this.toast('⚠️ Dünya yükleme uyarısı: ' + (e && e.message ? e.message : e)); } catch(_){} }, 400); }
+      try { this.validateWorld(); } catch (e) { console.error('validateWorld error:', e); }
       this.initDefaultInventory();
-      this.bindUI();
-      this.bindInputs();
-      this.checkSaveBadge();
-      this.loadSettings();
-      this.applySettings();
-      // Pre-compile gunVM/axeVM shaders once so selecting the weapon never causes a hitch!
-      if (this.gunVM && this.renderer) {
-        const _prevG = this.gunVM.visible;
-        const _prevA = this.axeVM ? this.axeVM.visible : false;
-        this.gunVM.visible = true;
-        if (this.axeVM) this.axeVM.visible = true;
-        this.gunVM.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
-        try { this.renderer.compile(this.scene, this.camera); } catch (e) {}
-        this.gunVM.visible = _prevG;
-        if (this.axeVM) this.axeVM.visible = _prevA;
-      }
+      try { this.bindUI(); } catch (e) { console.error('bindUI error:', e); }
+      try { this.bindInputs(); } catch (e) { console.error('bindInputs error:', e); }
+      try { this.checkSaveBadge(); } catch (e) {}
+      try { this.loadSettings(); } catch (e) {}
+      try { this.applySettings(); } catch (e) {}
+      // Safely mark gunVM/axeVM as non-culled so first weapon switch stays instant & never stalls WebGL
+      try {
+        if (this.gunVM) this.gunVM.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+        if (this.axeVM) this.axeVM.traverse(o => { if (o.isMesh) o.frustumCulled = false; });
+      } catch (e) {}
       requestAnimationFrame(this._loopBound);
     }
 
@@ -2643,7 +2629,6 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.buildOutdoorFire(-5.5, 4.5);
 
       // New: Radio/Power Repair Pole Mission, Wolves AI, Aurora Sky
-      this.buildRadioTower(16, -24);
       this.buildWolves();
       this.buildAurora();
       this.buildAllSideMissions();
@@ -4114,7 +4099,14 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     }
 
     openStoryLetter(chNum = 1) {
-      const ch = STORY_CHAPTERS.find(c => c.ch === chNum) || STORY_CHAPTERS[0];
+      const req = Number(chNum) || 1;
+      const unlocked = (this.quest && this.quest.unlockedChapter) ? this.quest.unlockedChapter : 1;
+      const curCh = (this.quest && this.quest.chapter) ? this.quest.chapter : 1;
+      if (req > unlocked || req > curCh) {
+        this.toast(`🔒 Bu not kilitli! Önce Bölüm ${curCh} görevlerini tamamla.`);
+        return;
+      }
+      const ch = STORY_CHAPTERS.find(c => c.ch === req) || STORY_CHAPTERS[0];
       this.activeLetterCh = ch.ch;
       document.getElementById('letter-title').textContent = `✉️ Bölüm ${ch.ch}/15 — ${ch.title}`;
       document.getElementById('letter-body').innerHTML = ch.letter;
@@ -4290,6 +4282,10 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         { id:'raw_meat', qty:1 },
         { id:'kebab_raw', qty:1 },
         { id:'bandage', qty:1 },
+        { id:'aspirinx', qty:1 },
+        { id:'antibian', qty:1 },
+        { id:'siringa', qty:1 },
+        { id:'hepol', qty:1 },
         { id:'cloth', qty:2 },
         { id:'tinder', qty:1 }
       ];
@@ -4368,18 +4364,21 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.toast(`${def.name} giyildi (+${def.warmth}°C yalıtım)`);
       } else if (def.cat === 'food' || def.cat === 'drink') {
         this.removeItem(id, 1);
+        const hGain = def.health || (def.cat === 'food' ? 10 : 8);
+        this.player.health = THREE.MathUtils.clamp(this.player.health + hGain, 0, 100);
         if (def.hunger) this.player.hunger = THREE.MathUtils.clamp(this.player.hunger + def.hunger, 0, 100);
         if (def.thirst) this.player.thirst = THREE.MathUtils.clamp(this.player.thirst + def.thirst, 0, 100);
         if (def.temp) this.player.bodyTemp = THREE.MathUtils.clamp(this.player.bodyTemp + def.temp, 30, 38.2);
         if (def.energy) this.player.energy = THREE.MathUtils.clamp(this.player.energy + def.energy, 0, 100);
         this.audio.playConsume();
-        this.toast(`${def.name} tüketildi`);
+        this.toast(`${def.name} tüketildi (+${hGain} Can)`);
       } else if (def.cat === 'medical') {
         this.removeItem(id, 1);
         if (def.health) this.player.health = THREE.MathUtils.clamp(this.player.health + def.health, 0, 100);
         if (def.energy) this.player.energy = THREE.MathUtils.clamp(this.player.energy + def.energy, 0, 100);
+        if (def.temp) this.player.bodyTemp = THREE.MathUtils.clamp(this.player.bodyTemp + def.temp, 30, 38.2);
         this.audio.playConsume();
-        this.toast(`${def.name} kullanıldı`);
+        this.toast(`${def.name} kullanıldı${def.health ? ` (+${def.health} Can)` : ''}`);
       } else {
         this.toast('Bu malzeme üretimde veya sobada kullanılır.');
       }
@@ -4575,101 +4574,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.audio.playWaterFill();
         this.quest.waterTaken++; this.checkQuestProgress();
         this.toast(`💧 ${data?.name || 'Çeşme'}: +1 Su (Toplam: ${this.getInvQty('water')})`);
-      } else if (type === 'radio') {
-        if (this.radioRepaired) {
-          this.audio.playRadioStatic(true);
-          this.toast('📻 Telsiz aktif: "Murat Hoca: KD Zirve Kulübesi açık, şafakta görüşürüz!"');
-          return;
-        }
-        this.radioStep = (this.radioStep || 0) + 1;
-        if (this.radioStep < 3) {
-          this.audio.playRadioStatic(false);
-          const hasMat = (this.getInvQty('battery') > 0 || this.getInvQty('cloth') > 0);
-          if (hasMat && this.radioStep === 1) {
-            if (this.getInvQty('battery') > 0) this.removeItem('battery', 1);
-            else this.removeItem('cloth', 1);
-            this.radioStep = 3;
-          } else {
-            this.toast(`⚡ Telsiz / Trafo onarılıyor... (${this.radioStep}/3) Tekrar etkileşime geç.`);
-            return;
-          }
-        }
-        this.radioRepaired = true;
-        if (this.radioBeaconMat) {
-          this.radioBeaconMat.color.setHex(0x22c55e);
-        }
-        if (this.radioBeaconLight) {
-          this.radioBeaconLight.color.setHex(0x22c55e);
-        }
-        if (this.radioSpark) this.radioSpark.visible = false;
-        this.audio.playRadioStatic(true);
-        this.addItem('thermos', 1);
-        this.addItem('canned_tuna', 2);
-        this.addItem('matches', 2);
-        this.addItem('firewood', 2);
-        this.player.energy = Math.min(100, this.player.energy + 15);
-        this.toast('📻 Telsiz onarıldı! Murat Hoca: "Sesim geliyor mu? Zirvede buluşalım!" (+Erzak)');
-        this.updateSideQuestHUD();
-        this.saveGame(true);
-      } else if (type === 'lost_bag') {
-        if (this.sideMissions.bag) return;
-        this.sideMissions.bag = true;
-        this.scene.remove(data.mesh);
-        this.interactables = this.interactables.filter(it => it.data !== data);
-        this.addItem('chocolate', 2);
-        this.addItem('matches', 2);
-        this.addItem('bandage', 2);
-        this.audio.playPickup();
-        this.toast('🎒 Kayıp öğrencinin çantası bulundu! Günlük Murat Hoca’ya ulaştırılacak. (+Çikolata, Kibrit, Bandaj)');
-        this.updateSideQuestHUD();
-        this.saveGame(true);
-      } else if (type === 'lake_chest') {
-        if (this.sideMissions.lakeChest) return;
-        this._lakeChestHits = (this._lakeChestHits || 0) + 1;
-        this.player.wetness = Math.min(100, this.player.wetness + 8);
-        if (this._lakeChestHits < 3) {
-          this.audio.playChop(false);
-          this.toast(`🧊 Buz sandığı kırılıyor... (${this._lakeChestHits}/3) Çabuk ol!`);
-          return;
-        }
-        this.sideMissions.lakeChest = true;
-        if (data.lidMesh) data.lidMesh.rotation.x = -1.1;
-        this.interactables = this.interactables.filter(it => it.data !== data);
-        this.addItem('canned_tuna', 2);
-        this.addItem('turkish_coffee', 2);
-        this.addItem('thermos', 1);
-        this.addItem('battery', 2);
-        this.audio.playPickup();
-        this.toast('🧊 Donmuş Göl Sandığı açıldı! Kıyıya koş! (+Ton Balığı, Kahve, Termos, Pil)');
-        this.updateSideQuestHUD();
-        this.saveGame(true);
-      } else if (type === 'frozen_fountain') {
-        if (this.sideMissions.fountain) {
-          this.addItem('water', 1);
-          this.audio.playWaterFill();
-          this.toast('💧 Açılan eski çeşmeden +1 Su alındı.');
-          return;
-        }
-        const hasAxe = this.activeHand === 'axe';
-        this._iceHits = (this._iceHits || 0) + (hasAxe ? 2 : 1);
-        if (this._iceHits < 2) {
-          this.audio.playChop(false);
-          this.toast('🧊 Buz çok kalın! Bir kez daha vur (Balta ile tek vuruş).');
-          return;
-        }
-        this.sideMissions.fountain = true;
-        if (data.iceMesh) data.iceMesh.visible = false;
-        if (data.waterMesh) data.waterMesh.visible = true;
-        this.audio.playChop(true);
-        this.audio.playWaterFill();
-        this.addItem('water', 3);
-        this.addItem('firewood', 2);
-        this.addItem('sucuk', 1);
-        this.toast('💧 Donmuş çeşmenin buzu kırıldı! Su yeniden akıyor. (+3 Su, +2 Odun, +1 Sucuk)');
-        this.updateSideQuestHUD();
-        this.saveGame(true);
       } else if (type === 'watch_beacon') {
-        if (this.sideMissions.nightWatch) {
+        if (this.sideMissions && this.sideMissions.nightWatch) {
           this.toast('🔥 Gece Nöbeti zaten tamamlandı!');
           return;
         }
@@ -4683,116 +4589,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.audio.playWolfHowl();
         this.spawnNightWatchWolves();
         this.toast('🌙 Gece çöktü! Gece Nöbeti başladı — 60 sn kurt sürüsüne karşı dayan!');
-      } else if (type === 'injured_hiker') {
-        if (this.sideMissions.hiker) {
-          this.toast('🧑‍🦳 Kemal: "Sağ olasın kardeşim, sayende hayattayım!"');
-          return;
-        }
-        const hasBandage = this.getInvQty('bandage') > 0;
-        const hasWarm = this.getInvQty('thermos') > 0 || this.getInvQty('turkish_coffee') > 0 || this.getInvQty('water') > 0;
-        if (!hasBandage && !hasWarm) {
-          this.toast('🧑‍🦳 Yaralı Dağcı Kemal: "Çok üşüdüm... Bandaj, termos, kahve veya su varsa paylaşır mısın?"');
-          return;
-        }
-        if (hasBandage) this.removeItem('bandage', 1);
-        else if (this.getInvQty('turkish_coffee') > 0) this.removeItem('turkish_coffee', 1);
-        else if (this.getInvQty('thermos') > 0) this.removeItem('thermos', 1);
-        else this.removeItem('water', 1);
-        this.sideMissions.hiker = true;
-        this.player.bodyTemp = Math.min(37.2, this.player.bodyTemp + 1.5);
-        this.player.energy = Math.min(100, this.player.energy + 25);
-        this.audio.playPickup();
-        this.spawnHikerStash(34, -14);
-        this.toast('🧑‍🦳 Kemal’e yardım ettin! Yan tarafta gizli erzak zulasını açtı. (+Isı & Enerji)');
-        this.updateSideQuestHUD();
-        this.saveGame(true);
-      } else if (type === 'hiker_stash') {
-        this.scene.remove(data.mesh);
-        this.interactables = this.interactables.filter(it => it.data !== data);
-        this.addItem('canned_beans', 3);
-        this.addItem('chocolate', 2);
-        this.addItem('firewood', 4);
-        this.addItem('matches', 3);
-        this.addItem('lighter', 1);
-        this.audio.playPickup();
-        this.toast('🎁 Gizli Erzak Zulası alındı! (+Fasulye, Çikolata, Odun, Kibrit, Çakmak)');
-        this.saveGame(true);
-      } else if (type === 'avalanche_log') {
-        const hasAxe = this.activeHand === 'axe';
-        data.hits = (data.hits || 0) + (hasAxe ? 2 : 1);
-        if (data.hits < 2) {
-          this.audio.playChop(false);
-          this.toast('🪓 Devrik kütük kesiliyor... (Balta ile tek vuruş)');
-          return;
-        }
-        this.scene.remove(data.mesh);
-        if (data.collider) data.collider.active = false;
-        this.interactables = this.interactables.filter(it => it.data !== data);
-        this.addItem('firewood', 2);
-        this.audio.playChop(true);
-        this._avalancheCleared = (this._avalancheCleared || 0) + 1;
-        if (this._avalancheCleared >= 3 && !this.sideMissions.avalanche) {
-          this.sideMissions.avalanche = true;
-          this.addItem('canned_tuna', 2);
-          this.addItem('chocolate', 2);
-          this.toast('⛰️ Çığın kapattığı geçit açıldı! Gizli ödül alındı. (+6 Odun, +Ton Balığı, +Çikolata)');
-          this.updateSideQuestHUD();
-          this.saveGame(true);
-        } else {
-          this.toast(`🪵 Kütük temizlendi (${this._avalancheCleared}/3) · +2 Odun`);
-        }
-      } else if (type === 'diary_page') {
-        if (this.diaryIds[data.id]) return;
-        this.diaryIds[data.id] = true;
-        this.diaryCollected = Object.keys(this.diaryIds).length;
-        this.scene.remove(data.mesh);
-        this.interactables = this.interactables.filter(it => it.data !== data);
-        this.audio.playPaper();
-        this.addItem('chocolate', 1);
-        if (this.diaryCollected >= 5 && !this.sideMissions.diary) {
-          this.sideMissions.diary = true;
-          this.addItem('thermos', 1);
-          this.addItem('canned_beans', 2);
-          this.addItem('matches', 3);
-          this.toast(`📖 Murat Hoca Günlüğü (5/5): "${data.excerpt}" — Tüm sayfalar tamamlandı! (+Termos, Fasulye, Kibrit)`);
-          this.updateSideQuestHUD();
-        } else {
-          this.toast(`📖 Günlük (${this.diaryCollected}/5) — ${data.title}: "${data.excerpt}"`);
-        }
-        this.saveGame(true);
-      } else if (type === 'weather_part') {
-        if (this.weatherPartIds[data.id]) return;
-        this.weatherPartIds[data.id] = true;
-        this.weatherParts = Object.keys(this.weatherPartIds).length;
-        this.scene.remove(data.mesh);
-        this.interactables = this.interactables.filter(it => it.data !== data);
-        this.audio.playPickup();
-        this.toast(`🔧 Meteoroloji parçası bulundu: ${data.name} (${this.weatherParts}/3) — İstasyona götür!`);
-        this.saveGame(true);
-      } else if (type === 'weather_station') {
-        if (this.sideMissions.weatherStation) {
-          const curW = this.weatherStates[this.weatherIndex];
-          const minsLeft = Math.max(1, Math.ceil((this.weatherTimer || 60) / 60));
-          this.toast(`📡 Meteoroloji İstasyonu aktif! Mevcut: ${curW.name} · Değişim ~${minsLeft} dk içinde.`);
-          return;
-        }
-        if (this.weatherParts < 3) {
-          this.audio.playRadioStatic(false);
-          this.toast(`📡 Eksik parça var (${this.weatherParts}/3). Çevredeki turkuaz ışıklı Termometre, Pil ve Anten parçasını topla!`);
-          return;
-        }
-        this.sideMissions.weatherStation = true;
-        if (this.wsBeaconMat) this.wsBeaconMat.color.setHex(0x22d3ee);
-        if (this.wsBeaconLight) this.wsBeaconLight.color.setHex(0x22d3ee);
-        this.audio.playRadioStatic(true);
-        this.addItem('canned_tuna', 2);
-        this.addItem('turkish_coffee', 2);
-        this.addItem('firewood', 3);
-        this.addItem('battery', 2);
-        this.toast('📡 Meteoroloji İstasyonu çalıştırıldı! Canlı Hava Tahmini açıldı. (+Ton Balığı, Kahve, Odun, Pil)');
-        this.updateSideQuestHUD();
-        this.saveGame(true);
-      } else if (type === 'npc') {
+            } else if (type === 'npc') {
         this.openNpcModal();
       } else if (type === 'bed') {
         this.sleepPlayer();
@@ -5320,7 +5117,12 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.quest.accepted = true;
         document.getElementById('btn-hud-quests').classList.remove('hidden');
         const ch = STORY_CHAPTERS.find(c => c.ch === this.activeLetterCh) || STORY_CHAPTERS[0];
-        if (ch.ch > this.quest.chapter) this.quest.chapter = ch.ch;
+        const unlocked = this.quest.unlockedChapter || 1;
+        if (ch.ch > unlocked) {
+          this.toast(`🔒 Önce Bölüm ${this.quest.chapter} görevlerini bitir!`);
+          this.closeAllModals();
+          return;
+        }
         this.audio.playPickup();
         this.toast(`📋 Bölüm ${ch.ch}/15 aktif: ${ch.title}`);
         this.closeAllModals();
@@ -5328,7 +5130,6 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       });
       const _fBtn = document.getElementById('btn-finale-continue');
       if (_fBtn) _fBtn.addEventListener('click', () => this.closeAllModals());
-      document.getElementById('btn-hud-sidequests').addEventListener('click', () => { this.renderSideQuests(); this.openModal('modal-sidequests'); });
       document.getElementById('btn-hud-inv').addEventListener('click', () => this.openModal('modal-inventory'));
       
       document.getElementById('btn-hud-craft').addEventListener('click', () => this.openModal('modal-crafting'));
@@ -6503,8 +6304,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.player.bodyTemp -= dt * baseCool * weatherMult * wetMult;
         this.player.coldExposure = Math.min(100, this.player.coldExposure + dt * 1.8 * weatherMult);
       } else if (nearFire || feelsLike >= 0) {
-        this.player.bodyTemp += dt * Math.min(0.16, 0.038 + Math.max(0, feelsLike) * 0.0045);
-        this.player.coldExposure = Math.max(0, this.player.coldExposure - dt * 3.8);
+        this.player.bodyTemp += dt * (nearFire ? Math.min(0.45, 0.16 + Math.max(0, feelsLike) * 0.011) : Math.min(0.18, 0.05 + Math.max(0, feelsLike) * 0.005));
+        this.player.coldExposure = Math.max(0, this.player.coldExposure - dt * (nearFire ? 9.5 : 4.2));
       } else {
         // Indoors without lit fire cools very gently if freezing inside
         this.player.bodyTemp -= dt * Math.min(0.012, Math.abs(feelsLike) * 0.0008);
@@ -6525,7 +6326,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       } else if (!this.player.indoor && w.snow > 0.3) {
         this.player.wetness = Math.min(100, this.player.wetness + dt * 1.15);
       } else if (nearFire) {
-        this.player.wetness = Math.max(0, this.player.wetness - dt * 6.5);
+        this.player.wetness = Math.max(0, this.player.wetness - dt * 34.0); // Instant dry near stove or campfire!
       } else if (this.player.indoor) {
         this.player.wetness = Math.max(0, this.player.wetness - dt * 1.2);
       }
@@ -6545,6 +6346,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       if (this.player.bodyTemp < 33.5) { dmg += (33.5 - this.player.bodyTemp) * 0.65; reason = 'Şiddetli hipotermi nedeniyle hayatta kalamadın.'; }
       if (this.player.hunger <= 0) { dmg += 0.9; reason = 'Açlıktan tükendin.'; }
       if (this.player.thirst <= 0) { dmg += 1.3; reason = 'Susuzluktan hayatta kalamadın.'; }
+      // Inside any house, cabin, or camp tent -> health loss stops completely!
+      if (this.player.indoor) dmg = 0;
       if (dmg > 0) this.player.health = Math.max(0, this.player.health - dmg * dt);
 
       // Screen vignettes (cached + dirty-checked -> zero per-frame style thrash!)
@@ -6800,58 +6603,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     }
 
     /* ---------------- Radio / Power Pole Repair Mission ---------------- */
-    buildRadioTower(x, z) {
-      const y = this.terrain.getHeight(x, z);
-      const g = new THREE.Group();
-      g.position.set(x, y, z);
-
-      const poleMat = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.72, metalness: 0.55 });
-      const woodMat = new THREE.MeshStandardMaterial({ color: 0x4a3525, roughness: 0.9 });
-      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.24, 11.5, 8), poleMat);
-      pole.position.y = 5.75;
-      g.add(pole);
-
-      const arm1 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.14, 0.14), woodMat);
-      arm1.position.y = 10.1;
-      g.add(arm1);
-      const arm2 = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 0.12), poleMat);
-      arm2.position.y = 8.9;
-      g.add(arm2);
-
-      // Antenna dish & rod
-      const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.08, 0.28, 12), new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.45, metalness: 0.4 }));
-      dish.rotation.z = Math.PI * 0.35;
-      dish.position.set(0.65, 9.2, 0);
-      g.add(dish);
-      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 2.2, 6), poleMat);
-      rod.position.y = 12.2;
-      g.add(rod);
-
-      // Blinking beacon (red when broken, emerald when repaired)
-      this.radioBeaconMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
-      const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), this.radioBeaconMat);
-      beacon.position.y = 13.35;
-      g.add(beacon);
-
-
-      // Interactive junction box at base
-      const box = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.95, 0.45), new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.65, metalness: 0.6 }));
-      box.position.set(0.25, 1.35, 0.32);
-      g.add(box);
-      this.radioSpark = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
-      this.radioSpark.position.set(0.25, 1.42, 0.58);
-      g.add(this.radioSpark);
-
-      this.scene.add(g);
-      this.addCollider(x - 0.5, x + 0.5, z - 0.5, z + 0.5, y - 1, y + 6);
-      this.interactables.push({
-        mesh: box,
-        type: 'radio',
-        data: { name: 'Telsiz & Trafo Direği' },
-        label: 'Telsiz & Trafo Direğini Onar'
-      });
-      this.radioRepaired = false;
-      this.radioStep = 0;
+    _groundY(x, z) {
+      return (this.terrain && this.terrain.getMeshHeight) ? this.terrain.getMeshHeight(x, z) : this.terrain.getHeight(x, z);
     }
 
     /* ---------------- Aurora Borealis (Clear Night Sky) ---------------- */
@@ -6883,12 +6636,12 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
     updateRadioAndAurora(dt) {
       const nowS = performance.now() * 0.001;
-      if (this.radioBeaconMat && this.radioBeaconLight) {
+      if (this.radioBeaconMat) {
         if (this.radioRepaired) {
-          this.radioBeaconLight.intensity = 1.6 + Math.sin(nowS * 2.0) * 0.4;
+          this.radioBeaconMat.color.setHex(0x22c55e);
         } else {
           const blink = Math.sin(nowS * 5.2) > 0.15;
-          this.radioBeaconLight.intensity = blink ? 2.1 : 0.2;
+          this.radioBeaconMat.color.setHex(blink ? 0xef4444 : 0x7f1d1d);
           if (this.radioSpark) this.radioSpark.visible = Math.sin(nowS * 14.0) > 0.35;
         }
       }
@@ -7348,206 +7101,42 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
     }
 
-    /* ---------------- 6 Story Side Missions ---------------- */
+    /* ---------------- Wolf Night Watch Mission ---------------- */
     buildAllSideMissions() {
-      this.sideMissions = {
-        bag: false,
-        lakeChest: false,
-        fountain: false,
-        nightWatch: false,
-        hiker: false,
-        avalanche: false,
-        diary: false,
-        weatherStation: false
-      };
-      this.diaryCollected = 0;
-      this.diaryIds = {};
-      this.weatherParts = 0;
-      this.weatherPartIds = {};
+      this.sideMissions = { nightWatch: false };
       this._nightWatchActive = false;
       this._nightWatchTimer = 0;
-      this._avalancheCleared = 0;
 
-      // 1) Tipide Kayıp Öğrencinin Çantası (İz Takip: glow markers -> bag)
-      const trail = [
-        [-22, -14], [-30, -21], [-38, -28], [-44, -33]
-      ];
-      const scarfMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-      const poleMat = new THREE.MeshStandardMaterial({ color: 0x5b4636, roughness: 0.9 });
-      for (let i = 0; i < trail.length; i++) {
-        const [tx, tz] = trail[i];
-        const ty = this.terrain.getHeight(tx, tz);
-        const mk = new THREE.Group();
-        const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 1.1, 5), poleMat);
-        stick.position.y = 0.55;
-        mk.add(stick);
-        const flag = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.16, 0.06), scarfMat);
-        flag.position.set(0.22, 0.95, 0);
-        mk.add(flag);
-        const glow = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 6), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
-        glow.position.set(0, 1.18, 0);
-        mk.add(glow);
-        mk.position.set(tx, ty, tz);
-        this.scene.add(mk);
-      }
-      const bx = -48, bz = -36;
-      const by = this.terrain.getHeight(bx, bz);
-      const bagMesh = new THREE.Group();
-      const bagBody = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.72, 0.36), new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.75 }));
-      bagBody.position.y = 0.36;
-      bagMesh.add(bagBody);
-      const bagStrap = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.14, 0.40), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 }));
-      bagStrap.position.y = 0.52;
-      bagMesh.add(bagStrap);
+      const darkStoneMat = new THREE.MeshStandardMaterial({ color: 0x4b5563, roughness: 0.95 });
+      const ironMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.58, metalness: 0.68 });
 
-      bagMesh.position.set(bx, by, bz);
-      this.scene.add(bagMesh);
-      this.interactables.push({
-        mesh: bagBody,
-        type: 'lost_bag',
-        data: { mesh: bagMesh },
-        label: 'Kayıp Öğrenci Çantasını Al'
-      });
-
-      // 2) Donmuş Gölün Altındaki Sandık
-      const _lc2 = (this.terrain && this.terrain.lakeCenter) ? this.terrain.lakeCenter : { x: 46, z: 36, r: 24 }; const lx = _lc2.x, lz = _lc2.z;
-      const ly = 0.12;
-      const chGrp = new THREE.Group();
-      const chBase = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.62, 0.78), new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.82 }));
-      chBase.position.y = 0.31;
-      chGrp.add(chBase);
-      const lid = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.18, 0.80), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.78 }));
-      lid.position.set(0, 0.70, 0);
-      chGrp.add(lid);
-      const iceRing = new THREE.Mesh(new THREE.RingGeometry(1.1, 2.2, 20), new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
-      iceRing.rotation.x = -Math.PI / 2;
-      iceRing.position.y = 0.04;
-      chGrp.add(iceRing);
-      chGrp.position.set(lx, ly, lz);
-      this.scene.add(chGrp);
-      this.interactables.push({
-        mesh: chBase,
-        type: 'lake_chest',
-        data: { mesh: chGrp, lidMesh: lid },
-        label: 'Donmuş Göl Sandığını Kır & Aç'
-      });
-
-      // 3) Donmuş Eski Çeşme (Buzu Kırma Görevi)
-      const fx = -20, fz = -2;
-      const fy = this.terrain.getHeight(fx, fz);
-      const fnGrp = new THREE.Group();
-      const stoneMat = new THREE.MeshStandardMaterial({ color: 0x6b7280, roughness: 0.92 });
-      const wall = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.55, 0.55), stoneMat);
-      wall.position.y = 0.78;
-      fnGrp.add(wall);
-      const trough = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.55, 0.95), stoneMat);
-      trough.position.set(0, 0.28, 0.65);
-      fnGrp.add(trough);
-      const iceMesh = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.62, 0.78), new THREE.MeshStandardMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.78, roughness: 0.18 }));
-      iceMesh.position.set(0, 0.45, 0.65);
-      fnGrp.add(iceMesh);
-      const waterMesh = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.36, 0.74), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.12, metalness: 0.25 }));
-      waterMesh.position.set(0, 0.34, 0.65);
-      waterMesh.visible = false;
-      fnGrp.add(waterMesh);
-      fnGrp.position.set(fx, fy, fz);
-      this.scene.add(fnGrp);
-      this.interactables.push({
-        mesh: trough,
-        type: 'frozen_fountain',
-        data: { mesh: fnGrp, iceMesh, waterMesh },
-        label: 'Donmuş Çeşmenin Buzunu Kır'
-      });
-
-      // 4) Gece Nöbeti / Kurt Sürüsü Savunma İşareti
+      // Gece Nöbeti / Kurt Sürüsü Savunma Feneri
       const nx = 6, nz = -12;
-      const ny = this.terrain.getHeight(nx, nz);
+      const ny = this._groundY(nx, nz);
       const wbGrp = new THREE.Group();
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 2.5, 6), poleMat);
-      post.position.y = 1.25;
+      const wbBase = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.62, 0.32, 8), darkStoneMat);
+      wbBase.position.y = 0.16;
+      wbGrp.add(wbBase);
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 2.6, 8), ironMat);
+      post.position.y = 1.46;
       wbGrp.add(post);
-      const lantern = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.48, 0.42), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
-      lantern.position.y = 2.65;
+      const cage = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.62, 0.56), ironMat);
+      cage.position.y = 2.86;
+      wbGrp.add(cage);
+      const lantern = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.48, 0.44), new THREE.MeshBasicMaterial({ color: 0xf97316 }));
+      lantern.position.y = 2.86;
       wbGrp.add(lantern);
-
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.48, 0.30, 4), ironMat);
+      cap.rotation.y = Math.PI / 4;
+      cap.position.y = 3.32;
+      wbGrp.add(cap);
       wbGrp.position.set(nx, ny, nz);
       this.scene.add(wbGrp);
       this.interactables.push({
         mesh: lantern,
         type: 'watch_beacon',
         data: { mesh: wbGrp },
-        label: 'Gece Nöbetini Başlat (60 sn)'
-      });
-
-      // 5) Yaralı Dağcı Kemal (Seçimli Görev)
-      const hx = 28, hz = -8;
-      const hy = this.terrain.getHeight(hx, hz);
-      const hkGrp = new THREE.Group();
-      const hkCoat = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.92, 8), new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.88 }));
-      hkCoat.position.y = 0.46;
-      hkGrp.add(hkCoat);
-      const hkHead = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.8 }));
-      hkHead.position.y = 1.12;
-      hkGrp.add(hkHead);
-      const hkHat = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.28, 8), new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.9 }));
-      hkHat.position.y = 1.36;
-      hkGrp.add(hkHat);
-      const hkRock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.75, 0), stoneMat);
-      hkRock.position.set(-0.8, 0.45, -0.4);
-      hkGrp.add(hkRock);
-      hkGrp.position.set(hx, hy, hz);
-      this.scene.add(hkGrp);
-      this.interactables.push({
-        mesh: hkCoat,
-        type: 'injured_hiker',
-        data: { mesh: hkGrp },
-        label: 'Yaralı Dağcı Kemal ile Konuş'
-      });
-
-      // 6) Eski Çığın Kapattığı Geçit (3 Devrik Çam Kütüğü)
-      const logsPos = [[-4.2, -38], [-1.4, -38], [1.4, -38]];
-      const barkMat = new THREE.MeshStandardMaterial({ color: 0x3b281a, roughness: 0.94 });
-      const snowMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.92 });
-      for (let i = 0; i < logsPos.length; i++) {
-        const [lx2, lz2] = logsPos[i];
-        const ly2 = this.terrain.getHeight(lx2, lz2);
-        const lGrp = new THREE.Group();
-        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 2.7, 8), barkMat);
-        trunk.rotation.z = Math.PI / 2;
-        trunk.position.y = 0.35;
-        lGrp.add(trunk);
-        const snowCap = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.22, 0.56), snowMat);
-        snowCap.position.y = 0.66;
-        lGrp.add(snowCap);
-        lGrp.position.set(lx2, ly2, lz2);
-        this.scene.add(lGrp);
-        const col = this.addCollider(lx2 - 1.35, lx2 + 1.35, lz2 - 0.5, lz2 + 0.5, ly2 - 1, ly2 + 2);
-        this.interactables.push({
-          mesh: trunk,
-          type: 'avalanche_log',
-          data: { mesh: lGrp, collider: col, hits: 0 },
-          label: 'Devrik Çığ Kütüğünü Temizle'
-        });
-      }
-
-      this.buildDiaryAndWeatherStation();
-      this.updateSideQuestHUD();
-    }
-
-    spawnHikerStash(x, z) {
-      const y = this.terrain.getHeight(x, z);
-      const grp = new THREE.Group();
-      const box = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.55, 0.65), new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.72 }));
-      box.position.y = 0.28;
-      grp.add(box);
-
-      grp.position.set(x, y, z);
-      this.scene.add(grp);
-      this.interactables.push({
-        mesh: box,
-        type: 'hiker_stash',
-        data: { mesh: grp },
-        label: 'Gizli Erzak Zulasını Al'
+        label: 'Gece Nöbetini Başlat (Gece Olur · 60 sn)'
       });
     }
 
@@ -7561,34 +7150,13 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         w.fleeTimer = 0;
         w.state = 'chase';
         const tx = offsets[i][0], tz = offsets[i][1];
-        w.mesh.position.set(tx, (this.terrain.getMeshHeight ? this.terrain.getMeshHeight(tx, tz) : this.terrain.getHeight(tx, tz)) + 0.03, tz);
+        w.mesh.position.set(tx, this._groundY(tx, tz) + 0.03, tz);
         w.mesh.visible = true;
         if (!w.mesh.parent) this.scene.add(w.mesh);
       }
     }
 
     updateSideMissions(dt) {
-      if (this.wsRotor) {
-        const w = this.weatherStates[this.weatherIndex];
-        const spinSpd = this.sideMissions.weatherStation ? (2.2 + (w.wind || 0.3) * 4.5) : 0.25;
-        this.wsRotor.rotation.y += dt * spinSpd;
-      }
-      if (this.weatherPartMeshes) {
-        const t = performance.now() * 0.002;
-        for (const pm of this.weatherPartMeshes) {
-          if (pm.mesh.parent) pm.core.rotation.y = t;
-        }
-      }
-      if (this.sideMissions && this.sideMissions.weatherStation) {
-        if (!this._domForecastPill) this._domForecastPill = document.getElementById('forecast-pill');
-        const fp = this._domForecastPill;
-        if (fp) {
-          fp.classList.remove('hidden');
-          const curW = this.weatherStates[this.weatherIndex];
-          const secLeft = Math.max(0, Math.round(this.weatherTimer || 0));
-          fp.textContent = `📡 ${curW.name} · Değişim ${secLeft}s`;
-        }
-      }
       if (this._nightWatchActive) {
         this._nightWatchTimer -= dt;
         if (!this._domEventTimerPill) this._domEventTimerPill = document.getElementById('event-timer-pill');
@@ -7611,126 +7179,6 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           this.saveGame(true);
         }
       }
-    }
-
-    buildDiaryAndWeatherStation() {
-      // A) Murat Hoca'nın Fotoğraf ve Günlük Sayfaları (5 nokta)
-      const diaryEntries = [
-        { id: 'd1', x: -8, z: -6, title: 'Sınıf Fotoğrafı (1998)', excerpt: 'Kar kapıyı örtmeden önce tüm çocukları aşağı köye indirdim.' },
-        { id: 'd2', x: 10, z: 14, title: 'Günlük s.12', excerpt: 'Gökyüzünden düşen taşlar soğuğu kırıyor, içlerinde garip bir ısı var.' },
-        { id: 'd3', x: -34, z: -4, title: 'Günlük s.27', excerpt: 'Tipi üç gün sürdü; Yakup Amca sobayı hep sönmeden tuttu.' },
-        { id: 'd4', x: 34, z: 26, title: 'Göl Kenarı Notu', excerpt: 'Buzun ortasındaki sandıkta ölçüm cihazlarının yedekleri kaldı.' },
-        { id: 'd5', x: 20, z: -42, title: 'Son Sayfa', excerpt: 'Bu satırları okuyorsan ışığı bulmuşsundur. Zirvede şafak bekliyor.' }
-      ];
-      this.diaryMeshes = [];
-      const paperMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xf59e0b, emissiveIntensity: 0.35, roughness: 0.8 });
-      const pinMat = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
-      for (const de of diaryEntries) {
-        const y = this.terrain.getHeight(de.x, de.z);
-        const grp = new THREE.Group();
-        const page = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 0.62), paperMat);
-        page.position.y = 0.28;
-        page.rotation.y = Math.random() * 1.4;
-        grp.add(page);
-        const glow = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), pinMat);
-        glow.position.y = 0.78;
-        grp.add(glow);
-
-        grp.position.set(de.x, y, de.z);
-        this.scene.add(grp);
-        const dObj = { id: de.id, mesh: grp, title: de.title, excerpt: de.excerpt };
-        this.diaryMeshes.push(dObj);
-        this.interactables.push({
-          mesh: page,
-          type: 'diary_page',
-          data: dObj,
-          label: `Murat Hoca: ${de.title}`
-        });
-      }
-
-      // B) Terk Edilmiş Meteoroloji İstasyonu + 3 Parça
-      const wsx = 40, wsz = -26;
-      const wsy = this.terrain.getHeight(wsx, wsz);
-      const wsGrp = new THREE.Group();
-      const steelMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.55, metalness: 0.65 });
-      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.6 });
-      // Shelter box
-      const cab = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.65, 1.5), whiteMat);
-      cab.position.y = 0.82;
-      wsGrp.add(cab);
-      const roof = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.18, 1.8), steelMat);
-      roof.position.y = 1.72;
-      wsGrp.add(roof);
-      // Mast & spinning anemometer
-      const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 4.8, 8), steelMat);
-      mast.position.set(0, 3.8, 0);
-      wsGrp.add(mast);
-      this.wsRotor = new THREE.Group();
-      this.wsRotor.position.set(0, 6.2, 0);
-      const rBar = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.06, 0.06), steelMat);
-      this.wsRotor.add(rBar);
-      const rCup1 = new THREE.Mesh(new THREE.SphereGeometry(0.11, 6, 6), whiteMat);
-      rCup1.position.x = 0.75;
-      this.wsRotor.add(rCup1);
-      const rCup2 = rCup1.clone();
-      rCup2.position.x = -0.75;
-      this.wsRotor.add(rCup2);
-      wsGrp.add(this.wsRotor);
-      this.wsBeaconMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
-      const wsBec = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), this.wsBeaconMat);
-      wsBec.position.set(0, 6.55, 0);
-      wsGrp.add(wsBec);
-
-      wsGrp.position.set(wsx, wsy, wsz);
-      this.scene.add(wsGrp);
-      this.addCollider(wsx - 1.1, wsx + 1.1, wsz - 1.0, wsz + 1.0, wsy - 1, wsy + 3);
-      this.interactables.push({
-        mesh: cab,
-        type: 'weather_station',
-        data: { name: 'Meteoroloji İstasyonu' },
-        label: 'Meteoroloji İstasyonunu Çalıştır'
-      });
-
-      const partDefs = [
-        { id: 'wp1', x: 24, z: -32, name: 'Termometre Modülü' },
-        { id: 'wp2', x: 48, z: -12, name: 'Sensör Pili' },
-        { id: 'wp3', x: 32, z: -40, name: 'Anten Parçası' }
-      ];
-      this.weatherPartMeshes = [];
-      const partMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 0.45, roughness: 0.4, metalness: 0.5 });
-      for (const pd of partDefs) {
-        const py = this.terrain.getHeight(pd.x, pd.z);
-        const pg = new THREE.Group();
-        const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.32, 0), partMat);
-        core.position.y = 0.55;
-        pg.add(core);
-
-        pg.position.set(pd.x, py, pd.z);
-        this.scene.add(pg);
-        const pObj = { id: pd.id, name: pd.name, mesh: pg, core };
-        this.weatherPartMeshes.push(pObj);
-        this.interactables.push({
-          mesh: core,
-          type: 'weather_part',
-          data: pObj,
-          label: `${pd.name} Al`
-        });
-      }
-    }
-
-    getSideQuestDefs() {
-      const sm = this.sideMissions || {};
-      return [
-        { key: 'radio', icon: '📻', title: 'Telsiz & Trafo Direği Onarımı', desc: 'Köy Evi kuzeyindeki (16, -24) kıvılcımlı direği Pil/Kumaş ile veya 3 aşamada onar.', reward: 'Termos, 2 Ton Balığı, 2 Kibrit, 2 Odun', done: !!this.radioRepaired, progress: this.radioRepaired ? 'Tamam' : `${this.radioStep || 0}/3` },
-        { key: 'bag', icon: '🎒', title: 'Tipide Kayıp Öğrencinin Çantası', desc: 'Köy Evi batısındaki mavi atkılı direkleri takip edip (-48, -36) kırmızı çantayı bul.', reward: '2 Çikolata, 2 Kibrit, 2 Bandaj', done: !!sm.bag, progress: sm.bag ? 'Tamam' : '0/1' },
-        { key: 'lakeChest', icon: '🧊', title: 'Donmuş Gölün Altındaki Sandık', desc: 'Donmuş gölün tam ortasındaki (46, 36) çatlak buz sandığını 3 vuruşta kır.', reward: '2 Ton Balığı, 2 Kahve, Termos, 2 Pil', done: !!sm.lakeChest, progress: sm.lakeChest ? 'Tamam' : `${this._lakeChestHits || 0}/3` },
-        { key: 'fountain', icon: '💧', title: 'Donmuş Eski Çeşme', desc: 'Köy Evi yanındaki (-20, -2) buz tutmuş yalağı balta veya el ile kırıp aç.', reward: '3 Su, 2 Odun, 1 Sucuk', done: !!sm.fountain, progress: sm.fountain ? 'Tamam' : '0/1' },
-        { key: 'nightWatch', icon: '🔥', title: 'Gece Nöbeti (Kurt Savunması)', desc: 'Turuncu fenerli direği (6, -12) başlatıp 60 sn kurt sürüsüne dayan.', reward: '3 Ton Balığı, 4 Odun, 2 Bandaj, 2 Çikolata', done: !!sm.nightWatch, progress: sm.nightWatch ? 'Tamam' : (this._nightWatchActive ? `${Math.ceil(this._nightWatchTimer)} sn` : 'Hazır') },
-        { key: 'hiker', icon: '🧑‍🦳', title: 'Yaralı Dağcı Kemal', desc: 'Doğudaki (28, -8) Kemal ile Bandaj, Termos, Kahve veya Su paylaş.', reward: 'Gizli Erzak Zulası', done: !!sm.hiker, progress: sm.hiker ? 'Tamam' : '0/1' },
-        { key: 'avalanche', icon: '⛰️', title: 'Çığın Kapattığı Geçit', desc: 'Kuzey yolunu kapatan 3 devrik kütüğü (-4 ile 1, -38) temizle.', reward: '6 Odun, 2 Ton Balığı, 2 Çikolata', done: !!sm.avalanche, progress: sm.avalanche ? 'Tamam' : `${this._avalancheCleared || 0}/3` },
-        { key: 'diary', icon: '📖', title: 'Murat Hoca Fotoğraf & Günlükleri', desc: 'Vadi ve kulübe çevresindeki 5 sarı ışıklı günlük sayfasını topla.', reward: '5 Çikolata, Termos, 2 Fasulye, 3 Kibrit', done: !!sm.diary, progress: `${this.diaryCollected || 0}/5` },
-        { key: 'weatherStation', icon: '📡', title: 'Terk Edilmiş Meteoroloji İstasyonu', desc: '3 turkuaz parçayı toplayıp (40, -26) istasyonunu çalıştır, canlı hava tahmini açılsın.', reward: 'Canlı Hava Tahmini, 2 Ton Balığı, 2 Kahve, 3 Odun', done: !!sm.weatherStation, progress: sm.weatherStation ? 'Aktif' : `${this.weatherParts || 0}/3` }
-      ];
     }
 
     updateSideQuestHUD() {
@@ -7864,7 +7312,13 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
   const bootPalandoken = () => {
     if (window.game) return;
-    window.game = new PalandokenGame();
+    try {
+      window.game = new PalandokenGame();
+    } catch (e) {
+      console.error('Palandoken boot error:', e);
+      const t = document.getElementById('toast-container');
+      if (t) t.innerHTML = `<div class="toast" style="background:#7f1d1d;color:#fff;">Hata: ${e && e.message ? e.message : e}</div>`;
+    }
   };
   const deferBoot = () => requestAnimationFrame(() => setTimeout(bootPalandoken, 0));
   if (document.readyState === 'loading') {
