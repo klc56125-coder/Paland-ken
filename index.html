@@ -117,7 +117,7 @@
   .hud-top {
     position: absolute; top: max(6px, var(--safe-t)); left: max(8px, var(--safe-l)); right: max(8px, var(--safe-r));
     display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; flex-wrap: nowrap;
-    max-width: 100%; box-sizing: border-box;
+    max-width: 100%; box-sizing: border-box; z-index: 25; pointer-events: none;
   }
   .hud-top > * { min-width: 0; }
   .hud-right-top {
@@ -139,7 +139,7 @@
   #minimap-wrap {
     position: relative; width: 92px; height: 92px; border-radius: 12px;
     border: 2px solid rgba(125,211,252,0.55); overflow: hidden; background: #0c1a2e;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.42); cursor: pointer; touch-action: none; flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.42); cursor: pointer; touch-action: none; flex-shrink: 0; pointer-events: auto;
   }
   #minimap-canvas { width: 100%; height: 100%; display: block; }
   #minimap-zoom-tag {
@@ -280,14 +280,26 @@
   }
   .hotbar-slot:active { transform: scale(0.93); }
   #btn-chop-tree {
-    position: absolute; bottom: 72px; left: 50%; transform: translateX(-50%);
+    position: absolute; right: max(18px, var(--safe-r)); bottom: 162px;
+    width: 56px; height: 56px; border-radius: 50%;
     z-index: 24; pointer-events: auto; cursor: pointer;
-    padding: 8px 18px; border-radius: 999px;
+    padding: 0;
     background: linear-gradient(135deg, #c2410c, #9a3412);
-    border: 1.5px solid #fdba74; color: #fff; font-size: 13px; font-weight: 800;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.45); display: flex; align-items: center; gap: 7px;
+    border: 2px solid #fdba74; color: #fff; font-size: 22px; font-weight: 800;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
   }
-  #btn-chop-tree:active { transform: translateX(-50%) scale(0.94); }
+  #btn-chop-tree #chop-label { font-size: 8.5px; font-weight: 800; margin-top: 2px; color: #ffedd5; letter-spacing: 0.2px; }
+  #btn-chop-tree:active { transform: scale(0.92); }
+  #cook-bar-wrap {
+    position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%);
+    width: min(260px, 74vw); z-index: 26; pointer-events: none;
+    background: rgba(8, 15, 26, 0.88); border: 1px solid rgba(251, 146, 60, 0.6);
+    border-radius: 10px; padding: 6px 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+  #cook-bar-label { font-size: 10.5px; font-weight: 800; color: #fed7aa; margin-bottom: 4px; text-align: center; }
+  #cook-bar-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+  #cook-bar-fill { width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f97316, #fbbf24); transition: width 0.08s linear; }
   #scope-overlay {
     position: absolute; inset: 0; pointer-events: none; z-index: 12;
     background: radial-gradient(circle at center, transparent 28%, rgba(4, 9, 16, 0.86) 54%, rgba(2, 6, 12, 0.98) 100%);
@@ -308,7 +320,8 @@
     #hotbar { bottom: max(6px, var(--safe-b)); padding: 4px 6px; gap: 4px; }
     .hotbar-slot { width: 40px; height: 40px; font-size: 16px; }
     .hotbar-slot span { font-size: 7.5px; }
-    #btn-chop-tree { bottom: 56px; padding: 6px 14px; font-size: 11.5px; }
+    #btn-chop-tree { right: max(12px, var(--safe-r)); bottom: 138px; width: 48px; height: 48px; font-size: 19px; }
+    #cook-bar-wrap { bottom: 64px; }
   }
   .desktop-hint {
     position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%);
@@ -630,7 +643,11 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       <button id="btn-touch-jump" class="touch-btn" style="font-size:21px;" title="Zıpla">⬆️</button>
     </div>
   </div>
-  <button id="btn-chop-tree" class="hidden">🪓 <span id="chop-label">Kes (0/12)</span></button>
+  <button id="btn-chop-tree" class="hidden" title="Ağacı Kes">🪓<span id="chop-label">0/12</span></button>
+  <div id="cook-bar-wrap" class="hidden">
+    <div id="cook-bar-label">🔥 Pişiriliyor...</div>
+    <div id="cook-bar-track"><div id="cook-bar-fill"></div></div>
+  </div>
   <div id="hotbar">
     <button class="hotbar-slot active" data-hand="empty">✋<span>Boş El</span></button>
     <button class="hotbar-slot" data-hand="flashlight">🔦<span>Fener</span></button>
@@ -679,6 +696,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
             <div id="det-stats" style="font-size:11px;color:#7dd3fc;margin-bottom:10px;"></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button id="btn-item-use" class="btn-sm">Kullan / Giy</button>
+              <button id="btn-item-cook" class="btn-sm warm hidden">🔥 Ateşte Pişir</button>
               <button id="btn-item-drop" class="btn-sm danger">Yere Bırak</button>
             </div>
           </div>
@@ -720,12 +738,35 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
         <button id="btn-stove-add-wood" class="btn-sm warm">🪵 Odun Ekle (+45 dk)</button>
+        <button id="btn-stove-add-coal" class="btn-sm warm">🪨 Kömür Ekle (+1 sa 10 dk)</button>
         <button id="btn-stove-light" class="btn-sm">🔥 Ateşi Yak</button>
-        <button id="btn-stove-boil" class="btn-sm">🫖 Kar Erit & Çay Demle</button>
-        <button id="btn-stove-cook" class="btn-sm">🥘 Yemek Isıt / Pişir</button>
+        <button id="btn-stove-boil" class="btn-sm">🫖 Çay Demle</button>
+        <button id="btn-stove-coffee" class="btn-sm">☕ Kahve Demle</button>
+        <button id="btn-stove-cook" class="btn-sm">🥘 Et / Kebap / Yemek Pişir</button>
       </div>
       <div id="stove-info" style="font-size:11.5px;color:#cbd5e1;line-height:1.5;">
-        Soba yanarken yakındaki oyuncuyu hızla ısıtır ve ıslak kıyafetleri kurutur. Çay demlemek veya çiğ et/konserve ısıtmak için ateşin yanıyor olması gerekir.
+        Soba yanarken yakındaki oyuncuyu hızla ısıtır ve ıslak kıyafetleri kurutur. Kömür 1 saat 10 dakika, odun 45 dakika yakıt verir. Et, kebap ve çay/kahve ateşin üstünde pişirilir.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NPC DIALOG (YAKUP AMCA) -->
+<div id="modal-npc" class="modal-backdrop hidden">
+  <div class="modal-box" style="max-width:460px;">
+    <div class="modal-header">
+      <div class="modal-title" id="npc-title">👴 YAKUP AMCA · Dağ Kulübesi</div>
+      <button class="close-btn" data-close="modal-npc">×</button>
+    </div>
+    <div class="modal-body">
+      <div id="npc-text" style="font-size:13px;line-height:1.58;color:#f1f5f9;background:rgba(15,23,42,0.72);border:1px solid rgba(251,146,60,0.35);border-radius:10px;padding:12px 14px;margin-bottom:12px;">
+        “Hoş geldin evlat! Dışarıdaki tipi insanın iliğini dondurur. Sobayı yaktım, geç kenara ısın.”
+      </div>
+      <div id="npc-quest-badge" class="pill-tag" style="display:inline-block;margin-bottom:10px;font-size:11px;color:#fed7aa;border-color:rgba(251,146,60,0.45);"></div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <button id="btn-npc-chat-weather" class="btn-sm">💬 Hava durumu ve hayatta kalma hakkında sor</button>
+        <button id="btn-npc-chat-lore" class="btn-sm">💬 Murat Hoca ve göktaşları hakkında sor</button>
+        <button id="btn-npc-quest" class="btn-sm warm">📋 Yakup Amca'nın Görevi</button>
       </div>
     </div>
   </div>
@@ -986,10 +1027,10 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     plaster() {
       return this.makeCanvas(128, 128, (ctx, w, h) => {
         ctx.fillStyle = '#cbc3b4'; ctx.fillRect(0, 0, w, h);
-        for (let i = 0; i < 1200; i++) {
+        for (let i = 0; i < 420; i++) {
           const v = 175 + Math.floor(Math.random() * 45);
           ctx.fillStyle = `rgba(${v},${v-6},${v-16},0.35)`;
-          ctx.fillRect(Math.random()*w, Math.random()*h, 3, 3);
+          ctx.fillRect(Math.random()*w, Math.random()*h, 5, 5);
         }
       });
     },
@@ -1507,6 +1548,36 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this._bodyHit(t + 0.06, 0.07, 260, 120, 'triangle', 0.12 * vol);
       this._noiseBurst(t + 0.12, 0.11, 'bandpass', 1900, 1100, 1.5, 0.09 * vol, 0.001);
     }
+    playCoalDrop() {
+      if (!this.ctx || !this.noiseBuf || this.muted) return;
+      const t = this.ctx.currentTime;
+      const vol = this.masterVol * this.sfxVol;
+      this._bodyHit(t, 0.08, 165, 58, 'triangle', 0.24 * vol);
+      this._noiseBurst(t, 0.07, 'bandpass', 920, 380, 2.5, 0.19 * vol, 0.001);
+      this._bodyHit(t + 0.09, 0.055, 220, 88, 'triangle', 0.14 * vol);
+    }
+    playSizzle() {
+      if (!this.ctx || !this.noiseBuf || this.muted) return;
+      const t = this.ctx.currentTime;
+      const vol = this.masterVol * this.sfxVol;
+      this._noiseBurst(t, 0.34, 'highpass', 3600, 2400, 0.9, 0.085 * vol, 0.001);
+      this._noiseBurst(t + 0.06, 0.26, 'bandpass', 5200, 3000, 1.4, 0.05 * vol, 0.001);
+    }
+    playBoil() {
+      if (!this.ctx || !this.noiseBuf || this.muted) return;
+      const t = this.ctx.currentTime;
+      const vol = this.masterVol * this.sfxVol;
+      this._noiseBurst(t, 0.38, 'bandpass', 620, 1280, 3.2, 0.075 * vol, 0.001);
+      this._bodyHit(t + 0.12, 0.06, 360, 620, 'sine', 0.03 * vol);
+      this._bodyHit(t + 0.24, 0.05, 420, 740, 'sine', 0.025 * vol);
+    }
+    playTentDoor(opening = true) {
+      if (!this.ctx || !this.noiseBuf || this.muted) return;
+      const t = this.ctx.currentTime;
+      const vol = this.masterVol * this.sfxVol;
+      this._noiseBurst(t, 0.22, 'bandpass', opening ? 2400 : 3400, opening ? 3600 : 1800, 5.5, 0.11 * vol, 0.001);
+      this._noiseBurst(t + 0.08, 0.18, 'lowpass', 720, 320, 1.0, 0.09 * vol, 0.001);
+    }
     playGunshot() {
       if (!this.ctx || !this.noiseBuf || this.muted) return;
       const t = this.ctx.currentTime;
@@ -1559,7 +1630,13 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     apple: { id:'apple', name:'Elma', cat:'food', icon:'🍎', weight:0.2, hunger:14, thirst:14, desc:'Taze, sulu dağ elması.' },
     milk: { id:'milk', name:'Süt Kutusu', cat:'drink', icon:'🥛', weight:0.5, thirst:32, hunger:14, desc:'Besleyici tam yağlı süt.' },
     battery: { id:'battery', name:'Pil', cat:'material', icon:'🔋', weight:0.15, desc:'Fener ve elektronik ekipman için yedek pil.' },
-    thermos: { id:'thermos', name:'Sıcak Termos', cat:'drink', icon:'🫙', weight:0.7, thirst:30, temp:2.2, energy:12, desc:'Uzun süre sıcak kalan içecek termosu.' }
+    thermos: { id:'thermos', name:'Sıcak Termos', cat:'drink', icon:'🫙', weight:0.7, thirst:30, temp:2.2, energy:12, desc:'Uzun süre sıcak kalan içecek termosu.' },
+    coal: { id:'coal', name:'Kömür', cat:'material', icon:'🪨', weight:1.2, desc:'Soba için yüksek ısılı kömür (1 saat 10 dakika yanar).' },
+    raw_meat: { id:'raw_meat', name:'Çiğ Et', cat:'food', icon:'🥩', weight:0.5, hunger:20, thirst:-6, cookTo:'cooked_meat', desc:'Kamp ateşi veya sobada çevrilerek pişirilir.' },
+    cooked_meat: { id:'cooked_meat', name:'Pişmiş Et', cat:'food', icon:'🍖', weight:0.5, hunger:52, thirst:-2, temp:1.2, energy:8, desc:'Ateş üstünde çevrilerek pişmiş nefis sıcak et.' },
+    kebab_raw: { id:'kebab_raw', name:'Çiğ Kebap Şiş', cat:'food', icon:'🍢', weight:0.55, hunger:22, thirst:-5, cookTo:'kebab_cooked', desc:'Ateş üstünde çevrilip pişirilen Erzurum kebabı.' },
+    kebab_cooked: { id:'kebab_cooked', name:'Pişmiş Kebap', cat:'food', icon:'🥙', weight:0.55, hunger:58, thirst:0, temp:1.5, energy:14, desc:'Közde çevrilerek pişirilmiş sıcacık kebap.' },
+    tea_cup: { id:'tea_cup', name:'Çay / Kahve Fincanı', cat:'tool', icon:'🍵', weight:0.2, desc:'Dolap rafında bulunan ince belli çay bardağı / fincan.' }
   };
 
 
@@ -2080,6 +2157,10 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.meteoriteIds = {};
       this.meteoriteMeshes = [];
       this.fountains = [];
+      this.playerTents = [];
+      this.cookingJob = null;
+      this.npcQuest = { accepted: false, done: false };
+      this._yakupTorso = null;
       this.autoSaveAccum = 0;
 
       this.initThree();
@@ -2759,10 +2840,14 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       })();
       const wdSlots = [[-0.28, 1.34, 0.02], [0.22, 1.32, 0.04], [-0.24, 0.73, 0.03], [0.20, 0.72, 0.06], [0.0, 0.22, 0.04]];
       const wdPool = cfg.isShop
-        ? ['canned_soup','canned_beans','canned_tuna','crackers','chocolate','turkish_coffee','cigarette','matches','lighter','water','battery','milk']
+        ? ['canned_soup','canned_beans','canned_tuna','crackers','chocolate','turkish_coffee','tea_cup','matches','lighter','water','battery','milk','raw_meat','kebab_raw']
         : (cfg.isBarn
-          ? ['axe','cloth','tinder','repair_kit','battery','matches','lighter','canned_beans','cigarette']
-          : ['jacket_parka','sweater','gloves','scarf','hat','boots','trousers','bandage','cloth','turkish_coffee','chocolate','cigarette']);
+          ? ['axe','cloth','tinder','repair_kit','battery','matches','lighter','canned_beans','coal']
+          : ['jacket_parka','sweater','gloves','scarf','hat','boots','trousers','bandage','cloth','turkish_coffee','tea_cup','matches','lighter','chocolate','raw_meat']);
+      addShelfItem(wg, 'tea_cup', -0.22, 1.34, 0.08, `wdcup_${cfg.name}`);
+      if (!cfg.isBarn) {
+        addShelfItem(wg, 'matches', 0.24, 0.72, 0.07, `wdmatch_${cfg.name}`);
+      }
       const wdCount = 1 + Math.floor(_wRng() * (cfg.isShop ? 5 : 4)); // Varied 1..5 items!
       for (let wi = 0; wi < wdCount; wi++) {
         const itemId = wdPool[Math.floor(_wRng() * wdPool.length)];
@@ -2770,46 +2855,62 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         addShelfItem(wg, itemId, wx, wy, wz, `wd_${cfg.name}_${wi}_${itemId}`);
       }
 
-      // REAL HOLLOW 3D SLIDING DRAWER COMMODE with item inside!
+      // MULTI-DRAWER 2x2 STACKED & SIDE-BY-SIDE CHEST OF DRAWERS (with coal, matches & lighter inside — NO cups!)
       const dg = new THREE.Group();
       dg.position.set(w/2 - 0.85, 0.36, 1.25);
       dg.rotation.y = -Math.PI / 2;
       group.add(dg);
-      const dw = 0.82, dh = 0.78, dd = 0.54;
+      const dw = 1.06, dh = 0.84, dd = 0.54;
       const dBody = new THREE.Mesh(new THREE.BoxGeometry(dw, dh, dd), this.mats.wood);
       dBody.position.set(0, dh/2, 0); dg.add(dBody);
-      // Hollow sliding drawer box
-      const drGroup = new THREE.Group();
-      drGroup.position.set(0, 0.56, 0.02);
-      const drFront = new THREE.Mesh(new THREE.BoxGeometry(dw - 0.08, 0.2, 0.04), this.mats.wood);
-      drFront.position.set(0, 0, dd/2); drGroup.add(drFront);
-      const drBot = new THREE.Mesh(new THREE.BoxGeometry(dw - 0.12, 0.03, dd - 0.06), this.mats.shelfInside);
-      drBot.position.set(0, -0.08, 0); drGroup.add(drBot);
-      const drL = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, dd - 0.06), this.mats.shelfInside);
-      drL.position.set(-(dw - 0.14)/2, 0, 0); drGroup.add(drL);
-      const drR = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, dd - 0.06), this.mats.shelfInside);
-      drR.position.set((dw - 0.14)/2, 0, 0); drGroup.add(drR);
-      const drHandle = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.04, 0.05), this.mats.iron);
-      drHandle.position.set(0, 0, dd/2 + 0.04); drGroup.add(drHandle);
-      dg.add(drGroup);
-      const drObj = { group: drGroup, open: false, z: 0.02, targetZ: 0.02, mesh: drFront };
-      this.drawers.push(drObj);
-      this.interactables.push({ mesh: drFront, type: 'drawer', data: drObj, label: 'Çekmeceyi Aç / Kapat' });
       const _dRng = (() => {
         let seed = 431;
         for (let i = 0; i < cfg.name.length; i++) seed = ((seed << 5) - seed + cfg.name.charCodeAt(i)) | 0;
         seed = (seed ^ Math.round(cfg.z * 31 + cfg.x * 11)) >>> 0;
         return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
       })();
-      const drPool = ['matches','lighter','cloth','cloth','cigarette','painkiller','bandage','battery','chocolate','crackers','turkish_coffee'];
-      const drSlots = [[-0.16, -0.02, 0.05], [0.15, -0.01, 0.04], [0.0, -0.01, -0.06]];
-      const drCount = Math.floor(_dRng() * 3) + (_dRng() > 0.25 ? 1 : 0); // 0 to 3 varied items!
-      for (let di = 0; di < Math.min(drCount, 3); di++) {
-        const itemId = drPool[Math.floor(_dRng() * drPool.length)];
-        const [dx, dy, dz] = drSlots[di];
-        addShelfItem(drGroup, itemId, dx, dy, dz, `dr_${cfg.name}_${di}_${itemId}`);
+      const drPool = ['coal','matches','lighter','cloth','painkiller','bandage','battery','chocolate','crackers','tinder'];
+      const drLayout = [
+        { ox: -0.25, oy: 0.60, guaranteed: 'coal' },
+        { ox:  0.25, oy: 0.60, guaranteed: 'lighter' },
+        { ox: -0.25, oy: 0.30, guaranteed: 'matches' },
+        { ox:  0.25, oy: 0.30, guaranteed: null }
+      ];
+      const cellW = 0.46, cellH = 0.22;
+      for (let idx = 0; idx < drLayout.length; idx++) {
+        const dl = drLayout[idx];
+        const drGroup = new THREE.Group();
+        drGroup.position.set(dl.ox, dl.oy, 0.02);
+        const drFront = new THREE.Mesh(new THREE.BoxGeometry(cellW, cellH, 0.04), this.mats.wood);
+        drFront.position.set(0, 0, dd/2); drGroup.add(drFront);
+        const drBot = new THREE.Mesh(new THREE.BoxGeometry(cellW - 0.04, 0.025, dd - 0.06), this.mats.shelfInside);
+        drBot.position.set(0, -0.09, 0); drGroup.add(drBot);
+        const drHandle = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.035, 0.05), this.mats.iron);
+        drHandle.position.set(0, 0, dd/2 + 0.04); drGroup.add(drHandle);
+        dg.add(drGroup);
+        const drObj = { group: drGroup, open: false, z: 0.02, targetZ: 0.02, mesh: drFront };
+        this.drawers.push(drObj);
+        this.interactables.push({ mesh: drFront, type: 'drawer', data: drObj, label: 'Çekmeceyi Aç / Kapat' });
+        const itemId = dl.guaranteed || drPool[Math.floor(_dRng() * drPool.length)];
+        addShelfItem(drGroup, itemId, 0, -0.03, 0.04, `dr_${cfg.name}_${idx}_${itemId}`);
       }
       addLocalCollider(w/2 - 0.85, 1.25, dd, dw, dh + 0.1, 'FURNITURE');
+      const stoolTop = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 8), this.mats.wood);
+      stoolTop.position.set(0.38, 0.84, -0.5); group.add(stoolTop);
+      const stoolLeg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.48, 6), this.mats.wood);
+      stoolLeg.position.set(0.38, 0.60, -0.5); group.add(stoolLeg);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.60, 0.04), this.mats.wood);
+      frame.position.set(0, 2.05, -d/2 + 0.21); group.add(frame);
+      const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.46), new THREE.MeshBasicMaterial({ color: 0x3b5978 }));
+      pic.position.set(0, 2.05, -d/2 + 0.235); group.add(pic);
+      if (cfg.hasStove) {
+        for (let lg = 0; lg < 3; lg++) {
+          const log = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.56, 6), this.mats.bark);
+          log.rotation.z = Math.PI / 2;
+          log.position.set(chimLocalX + 0.72, 0.43 + (lg === 2 ? 0.11 : 0), chimLocalZ + (lg === 1 ? 0.13 : -0.05));
+          group.add(log);
+        }
+      }
       // Teacher's parchment letter resting right on top of the drawer inside Köy Evi!
       const _stCh = STORY_CHAPTERS.find(c => c.cabin === cfg.name);
       if (_stCh) {
@@ -3100,6 +3201,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         // Lightweight virtual stove light (driven by shared 2-light GPU pool)
         const stoveLight = { intensity: 0, color: 0xffb830, range: 12 };
 
+        const _isYakupCabin = (cfg.name === 'Dağ Kulübesi');
         const stoveObj = {
           id: 'stove_' + cfg.name,
           name: cfg.name + ' Sobası',
@@ -3109,10 +3211,11 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           flames: [flame1, flame2],
           chimTop: chimTopWorld,
           worldPos: toWorld(chimLocalX, 0.9, chimLocalZ),
-          lit: false,
-          fuelMins: 0,
+          lit: _isYakupCabin,
+          fuelMins: _isYakupCabin ? 240 : 0,
           smokeTimer: 0
         };
+        if (_isYakupCabin) this.buildYakupAmca(group, w, d);
         this.stoves.push(stoveObj);
         this.interactables.push({ mesh: body, type: 'stove', data: stoveObj, label: 'Odun Sobasını Kullan' });
         addLocalCollider(chimLocalX, chimLocalZ, 0.95, 0.95, 1.5, 'FURNITURE');
@@ -3171,30 +3274,153 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.scene.add(tg);
 
       if (!this._tentMat) this._tentMat = new THREE.MeshStandardMaterial({ color: 0x3b4d3e, roughness: 0.92, side: THREE.DoubleSide });
-      const shape = new THREE.Shape();
-      shape.moveTo(-1.15, 0); shape.lineTo(0, 1.55); shape.lineTo(1.15, 0); shape.closePath();
-      const bodyGeo = new THREE.ExtrudeGeometry(shape, { depth: 2.3, bevelEnabled: false });
-      bodyGeo.translate(0, 0, -1.15);
-      const body = new THREE.Mesh(bodyGeo, this._tentMat);
-      tg.add(body);
-      // Dark open entrance flap on front
-      const flap = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.05), new THREE.MeshBasicMaterial({ color: 0x0f172a, side: THREE.DoubleSide }));
-      flap.position.set(0, 0.52, 1.16); tg.add(flap);
-      // Wooden ridge & front poles
-      const ridge = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.48, 6), this.mats.wood);
-      ridge.rotation.x = Math.PI / 2; ridge.position.set(0, 1.56, 0); tg.add(ridge);
-
-      this.interactables.push({
-        mesh: body, type: 'bed', data: { name: 'Kamp Çadırı' }, label: 'Çadırda Uyu (Enerji Yenile)'
-      });
-      this.interactables.push({
-        mesh: flap, type: 'bed', data: { name: 'Kamp Çadırı' }, label: 'Çadırda Uyu (Enerji Yenile)'
-      });
-      this.addOBBCollider(tx, tz, 2.1, 2.1, this.player.yaw, ty - 0.1, ty + 1.6, 'PROP');
+      const tw = 2.8, td = 3.0, th = 2.05;
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(tw, td), this.mats.kilim);
+      floor.rotation.x = -Math.PI / 2; floor.position.y = 0.04; tg.add(floor);
+      const slopeLen = Math.hypot(tw / 2, th);
+      const slopeAng = Math.atan2(th, tw / 2);
+      const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(slopeLen, td), this._tentMat);
+      leftWall.position.set(-tw / 4, th / 2, 0); leftWall.rotation.set(-Math.PI / 2, slopeAng, 0); tg.add(leftWall);
+      const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(slopeLen, td), this._tentMat);
+      rightWall.position.set(tw / 4, th / 2, 0); rightWall.rotation.set(-Math.PI / 2, -slopeAng, 0); tg.add(rightWall);
+      const backShape = new THREE.Shape();
+      backShape.moveTo(-tw / 2, 0); backShape.lineTo(0, th); backShape.lineTo(tw / 2, 0); backShape.closePath();
+      const backWall = new THREE.Mesh(new THREE.ShapeGeometry(backShape), this._tentMat);
+      backWall.position.set(0, 0, -td / 2); tg.add(backWall);
+      const ridge = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, td + 0.2, 6), this.mats.wood);
+      ridge.rotation.x = Math.PI / 2; ridge.position.set(0, th, 0); tg.add(ridge);
+      const doorPivot = new THREE.Group();
+      doorPivot.position.set(-0.55, 0.0, td / 2);
+      const doorFlap = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.42, 0.04), this._tentMat);
+      doorFlap.position.set(0.55, 0.71, 0);
+      doorPivot.add(doorFlap);
+      tg.add(doorPivot);
+      const tDoorObj = { pivot: doorPivot, open: false, angle: 0, targetAngle: 0, openAngle: -Math.PI * 0.68, name: 'Çadır Kapısı', isTent: true };
+      this.doors.push(tDoorObj);
+      this.interactables.push({ mesh: doorFlap, type: 'door', data: tDoorObj, label: 'Çadır Kapısını Aç / Kapat' });
+      const bedMat = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.14, 1.7), this.mats.wood);
+      bedMat.position.set(-0.62, 0.10, -0.45); tg.add(bedMat);
+      this.interactables.push({ mesh: bedMat, type: 'bed', data: { name: 'Kamp Çadırı' }, label: 'Çadırda Uyu' });
+      const tFireLogs = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.30, 0.14, 6), this.mats.bark);
+      tFireLogs.position.set(0.52, 0.10, 0.25); tg.add(tFireLogs);
+      const tf1 = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.38, 6), this.mats.flame);
+      tf1.position.set(0.52, 0.32, 0.25); tf1.visible = false; tg.add(tf1);
+      const tf2 = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.26, 5), this.mats.ember);
+      tf2.position.set(0.56, 0.26, 0.28); tf2.visible = false; tg.add(tf2);
+      const tfPos = new THREE.Vector3(0.52, 0.32, 0.25).applyAxisAngle(new THREE.Vector3(0, 1, 0), this.player.yaw).add(new THREE.Vector3(tx, ty, tz));
+      const tStoveObj = {
+        id: 'tentfire_' + Date.now(), name: 'Çadır İçi Ateş', mesh: tFireLogs,
+        light: { intensity: 0, color: 0xff8c2a, range: 10 },
+        ember: tf2, flames: [tf1, tf2], worldPos: tfPos, lit: false, fuelMins: 0, smokeTimer: 0
+      };
+      this.stoves.push(tStoveObj);
+      this.interactables.push({ mesh: tFireLogs, type: 'stove', data: tStoveObj, label: 'Çadır İçi Ateşi Kullan' });
+      this.playerTents.push({ x: tx, z: tz, y: ty, rot: this.player.yaw, w: tw, d: td, h: th, name: 'Kamp Çadırı' });
       this.closeAllModals();
-      this.audio.playPickup();
+      this.audio.playCraft();
       this.quest.tentsBuilt++; this.checkQuestProgress();
-      this.toast('⛺ Kamp çadırı kuruldu! İçinde uyuyabilirsin.');
+      this.toast('⛺ Kapılı çadır kuruldu! İçeride ısınıp ateş yakabilir ve uyuyabilirsin.');
+    }
+
+    buildYakupAmca(group, w, d) {
+      // Cozy wooden sofa (kanepe/sedir) with red kilim cushion along left-back corner facing the warm room
+      const sg = new THREE.Group();
+      sg.position.set(1.25, 0.36, -d/2 + 1.05);
+      group.add(sg);
+      const woodMat = this.mats.wood;
+      const cushMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.88 });
+      const sofaBase = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.36, 0.82), woodMat);
+      sofaBase.position.set(0, 0.18, 0); sg.add(sofaBase);
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.14, 0.74), cushMat);
+      seat.position.set(0, 0.43, 0.02); sg.add(seat);
+      const back = new THREE.Mesh(new THREE.BoxGeometry(1.86, 0.68, 0.14), cushMat);
+      back.position.set(0, 0.78, -0.34); sg.add(back);
+      const armL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.56, 0.82), woodMat);
+      armL.position.set(-0.92, 0.42, 0); sg.add(armL);
+      const armR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.56, 0.82), woodMat);
+      armR.position.set(0.92, 0.42, 0); sg.add(armR);
+
+      // Detailed Realistic Seated Character: Yakup Amca
+      const npc = new THREE.Group();
+      npc.position.set(0, 0.46, 0.04);
+      sg.add(npc);
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xd9a886, roughness: 0.78 });
+      const coatMat = new THREE.MeshStandardMaterial({ color: 0x3b2f24, roughness: 0.88 });
+      const collarMat = new THREE.MeshStandardMaterial({ color: 0xd6c9b4, roughness: 0.95 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: 0x2f3b4a, roughness: 0.92 });
+      const bootMat = new THREE.MeshStandardMaterial({ color: 0x1b1512, roughness: 0.62 });
+      const scarfMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.90 });
+      const beardMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.92 });
+      const capMat = new THREE.MeshStandardMaterial({ color: 0x26292e, roughness: 0.85 });
+
+      // Boots firmly on cabin floor
+      for (const sx of [-0.14, 0.14]) {
+        const bootSole = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.045, 0.25), this.mats.iron);
+        bootSole.position.set(sx, -0.43, 0.36); npc.add(bootSole);
+        const bootUpper = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, 0.20), bootMat);
+        bootUpper.position.set(sx, -0.35, 0.34); npc.add(bootUpper);
+        // Shins & thighs (seated posture)
+        const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.06, 0.36, 8), pantsMat);
+        shin.position.set(sx, -0.17, 0.32); npc.add(shin);
+        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.072, 0.36, 8), pantsMat);
+        thigh.rotation.x = Math.PI / 2; thigh.position.set(sx, 0.04, 0.16); npc.add(thigh);
+      }
+      // Torso (thick Anatolian winter coat + shearling collar + brass buttons + idle breathing)
+      const torso = new THREE.Group();
+      torso.position.set(0, 0.36, -0.02);
+      const coat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.56, 0.28), coatMat);
+      torso.add(coat);
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.045, 7, 12), collarMat);
+      collar.rotation.x = Math.PI / 2; collar.position.set(0, 0.27, 0.02); torso.add(collar);
+      for (let bi = 0; bi < 3; bi++) {
+        const btn = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 6), this.mats.brass);
+        btn.position.set(0, 0.12 - bi * 0.12, 0.148); torso.add(btn);
+      }
+      // Warm crimson scarf
+      const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.135, 0.036, 7, 12), scarfMat);
+      scarf.rotation.x = Math.PI / 2; scarf.position.set(0, 0.24, 0.03); torso.add(scarf);
+      const scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.24, 0.03), scarfMat);
+      scarfTail.position.set(0.08, 0.10, 0.145); scarfTail.rotation.z = -0.14; torso.add(scarfTail);
+
+      // Bent arms & hands resting comfortably on knees
+      for (const side of [-1, 1]) {
+        const uArm = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.056, 0.32, 8), coatMat);
+        uArm.position.set(side * 0.28, 0.08, 0.04); uArm.rotation.x = -0.4; uArm.rotation.z = side * 0.18; torso.add(uArm);
+        const fArm = new THREE.Mesh(new THREE.CylinderGeometry(0.054, 0.048, 0.28, 8), coatMat);
+        fArm.position.set(side * 0.22, -0.10, 0.22); fArm.rotation.x = 1.05; torso.add(fArm);
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 7), skinMat);
+        hand.position.set(side * 0.16, -0.16, 0.34); torso.add(hand);
+      }
+
+      // Head, weathered face, mustache, beard, eyes, nose, eyebrows & classic dark wool kasket cap
+      const head = new THREE.Group();
+      head.position.set(0, 0.44, 0.02);
+      const skull = new THREE.Mesh(new THREE.SphereGeometry(0.155, 14, 12), skinMat);
+      skull.scale.set(0.94, 1.06, 0.98); head.add(skull);
+      const beard = new THREE.Mesh(new THREE.SphereGeometry(0.125, 10, 8), beardMat);
+      beard.scale.set(1.0, 0.72, 0.75); beard.position.set(0, -0.095, 0.068); head.add(beard);
+      const mustache = new THREE.Mesh(new THREE.BoxGeometry(0.135, 0.036, 0.045), beardMat);
+      mustache.position.set(0, -0.035, 0.142); head.add(mustache);
+      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.026, 0.065, 6), skinMat);
+      nose.rotation.x = Math.PI / 2; nose.position.set(0, 0.005, 0.16); head.add(nose);
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
+      for (const ex of [-0.052, 0.052]) {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.015, 6, 6), eyeMat);
+        eye.position.set(ex, 0.042, 0.138); head.add(eye);
+        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.014, 0.02), beardMat);
+        brow.position.set(ex, 0.072, 0.136); head.add(brow);
+      }
+      const capTop = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.16, 0.085, 12), capMat);
+      capTop.position.set(0, 0.13, -0.01); head.add(capTop);
+      const capBrim = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 0.12), capMat);
+      capBrim.position.set(0, 0.098, 0.12); capBrim.rotation.x = 0.16; head.add(capBrim);
+      torso.add(head);
+      npc.add(torso);
+      this._yakupTorso = torso;
+
+      // Interactable trigger to chat & take quest from Yakup Amca
+      this.interactables.push({ mesh: coat, type: 'npc', data: { name: 'Yakup Amca' }, label: 'Yakup Amca ile Konuş' });
+      this.interactables.push({ mesh: skull, type: 'npc', data: { name: 'Yakup Amca' }, label: 'Yakup Amca ile Konuş' });
     }
 
     buildVillageFountain(x, z, name = 'Köy Çeşmesi') {
@@ -3595,7 +3821,13 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         } else {
           q.chapter = ch.ch + 1;
           q.unlockedChapter = Math.max(q.unlockedChapter, q.chapter);
-          this.toast(`🏆 Bölüm ${ch.ch} bitti! ${ch.nextCabin} çekmecesinde ${q.chapter}. mektup seni bekliyor.`);
+          q.accepted = true;
+          const qBtn = document.getElementById('btn-hud-quests');
+          if (qBtn) qBtn.classList.remove('hidden');
+          const nextCh = STORY_CHAPTERS.find(c => c.ch === q.chapter);
+          this.saveGame(true);
+          this.toast(`🏆 Bölüm ${ch.ch} bitti! Bölüm ${q.chapter} (${nextCh ? nextCh.title : ''}) görevleri aktif.`);
+          if (this.activeModal === 'modal-quests') this.renderQuests();
         }
       }
     }
@@ -3644,6 +3876,9 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         { id:'water', qty:2 },
         { id:'matches', qty:1 },
         { id:'firewood', qty:2 },
+        { id:'coal', qty:1 },
+        { id:'raw_meat', qty:1 },
+        { id:'kebab_raw', qty:1 },
         { id:'bandage', qty:1 },
         { id:'cloth', qty:2 },
         { id:'tinder', qty:1 }
@@ -3736,6 +3971,44 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     }
 
     /* ---------------- Interaction ---------------- */
+    getNearbyLitStove(maxDist = 8.5) {
+      let best = null, bestD = maxDist;
+      for (let i = 0; i < this.stoves.length; i++) {
+        const s = this.stoves[i];
+        if (!s.lit) continue;
+        const d = this.player.pos.distanceTo(s.worldPos);
+        if (d < bestD) { bestD = d; best = s; }
+      }
+      return best;
+    }
+
+    openNpcModal() {
+      const nq = this.npcQuest || { accepted: false, done: false };
+      const txt = document.getElementById('npc-text');
+      const badge = document.getElementById('npc-quest-badge');
+      const qBtn = document.getElementById('btn-npc-quest');
+      if (nq.done) {
+        txt.textContent = '“Sağ olasın evlat, sıcak çay da et de içimi ısıttı. Yolun açık olsun, tipiye dikkat et!”';
+        badge.textContent = 'Görev Tamamlandı ✓';
+        qBtn.textContent = '✓ Görev Tamamlandı';
+        qBtn.disabled = true;
+      } else if (nq.accepted) {
+        const hasTea = this.getInvQty('tea') > 0;
+        const hasMeat = (this.getInvQty('kebab_cooked') > 0 || this.getInvQty('cooked_meat') > 0);
+        txt.textContent = '“Sobam yanıyor evlat. Bana 1 Sıcak Çay ile 1 Pişmiş Kebap (veya Pişmiş Et) getirirsen sana güzel bir kışlık hediye veririm.”';
+        badge.textContent = `Çay: ${hasTea ? '1/1 ✓' : '0/1'} · Et/Kebap: ${hasMeat ? '1/1 ✓' : '0/1'}`;
+        qBtn.disabled = false;
+        qBtn.textContent = (hasTea && hasMeat) ? '🎁 Çayı & Kebabı Teslim Et (Ödül Al)' : '📋 Görev Devam Ediyor (Çay + Kebap/Et getir)';
+      } else {
+        txt.textContent = '“Hoş geldin evlat! Dışarıdaki tipi insanın iliğini dondurur. Sobayı yaktım, geç kenara ısın. Bir ricam olacak, bana yardım eder misin?”';
+        badge.textContent = 'Yeni Yan Görev Mevcut';
+        qBtn.disabled = false;
+        qBtn.textContent = '📋 Görevi Kabul Et: Sıcak Çay & Kebap';
+      }
+      this.audio.playPickup();
+      this.openModal('modal-npc');
+    }
+
     triggerInteract() {
       if (!this.focusedInteract || this.mode !== 'playing' || this.activeModal) return;
       const { type, data } = this.focusedInteract;
@@ -3748,7 +4021,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           data.partner.open = nextOpen;
           data.partner.targetAngle = nextOpen ? (data.partner.openAngle !== undefined ? data.partner.openAngle : Math.PI * 0.62) : 0;
         }
-        this.audio.playDoor(nextOpen);
+        if (data.isTent) this.audio.playTentDoor(nextOpen); else this.audio.playDoor(nextOpen);
         this.toast(nextOpen ? `${data.name} açıldı` : `${data.name} kapandı`);
       } else if (type === 'drawer') {
         data.open = !data.open;
@@ -3806,6 +4079,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.audio.playWaterFill();
         this.quest.waterTaken++; this.checkQuestProgress();
         this.toast('💧 Çeşmeden soğuk su alındı (+1 Su)');
+      } else if (type === 'npc') {
+        this.openNpcModal();
       } else if (type === 'bed') {
         this.sleepPlayer();
       } else if (type === 'stove') {
@@ -3882,6 +4157,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           openedContainers: this.openedContainers,
           collectedPickupIds: this.collectedPickupIds,
           quest: this.quest,
+          npcQuest: this.npcQuest,
           meteoriteIds: this.meteoriteIds,
           stoves: this.stoves.map(s => ({ id: s.id, lit: s.lit, fuelMins: s.fuelMins })),
           savedAt: Date.now()
@@ -3910,6 +4186,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.openedContainers = d.openedContainers || {};
         this.collectedPickupIds = d.collectedPickupIds || {};
         if (d.quest) Object.assign(this.quest, d.quest);
+        if (d.npcQuest) Object.assign(this.npcQuest, d.npcQuest);
         this.meteoriteIds = d.meteoriteIds || {};
         if (this.meteoriteMeshes) {
           for (const mm of this.meteoriteMeshes) {
@@ -4028,9 +4305,13 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           this.miniPinchD = d; mmTap = false;
         }
       }, { passive: true });
+      let mmLastTouchOpen = 0;
       mm.addEventListener('touchend', (e) => {
         e.stopPropagation();
-        if (mmTap && e.touches.length === 0) { this.openWorldMap(); }
+        if (mmTap && e.touches.length === 0) {
+          mmLastTouchOpen = Date.now();
+          this.openWorldMap();
+        }
         if (e.touches.length < 2) this.miniPinchD = 0;
       });
       mm.addEventListener('wheel', (e) => {
@@ -4038,7 +4319,11 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.miniZoom = THREE.MathUtils.clamp(this.miniZoom * (e.deltaY < 0 ? 1.15 : 0.87), 0.5, 2.8);
         document.getElementById('minimap-zoom-tag').textContent = this.miniZoom.toFixed(1) + 'x';
       }, { passive: false });
-      mm.addEventListener('click', (e) => { e.stopPropagation(); this.openWorldMap(); });
+      mm.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (Date.now() - mmLastTouchOpen < 450) return;
+        this.openWorldMap();
+      });
 
       // Full-screen world map pan & pinch-zoom
       const redrawWM = () => this.drawWorldMap();
@@ -4380,7 +4665,56 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       });
 
       document.getElementById('btn-item-use').addEventListener('click', () => { if (this.selectedInvId) this.useItem(this.selectedInvId); });
+      document.getElementById('btn-item-cook').addEventListener('click', () => {
+        const id = this.selectedInvId;
+        const st = this.getNearbyLitStove(8.5);
+        if (!id || !st) { this.toast('Yakında yanan bir kamp ateşi veya soba yok!'); return; }
+        if (this.cookingJob) { this.toast('Şu an ocakta başka bir şey hazırlanıyor.'); return; }
+        if (id === 'kebab_raw' && this.removeItem('kebab_raw', 1)) this.startCookingJob(st, 'kebab', 'kebab_cooked', '🔥 Kebap çevriliyor...');
+        else if (id === 'raw_meat' && this.removeItem('raw_meat', 1)) this.startCookingJob(st, 'meat', 'cooked_meat', '🔥 Et çevriliyor...');
+        else if (id === 'sucuk' && this.removeItem('sucuk', 1)) this.startCookingJob(st, 'meat', 'cooked_sucuk', '🔥 Sucuk pişiriliyor...');
+        else if (id === 'canned_soup' && this.removeItem('canned_soup', 1)) this.startCookingJob(st, 'pot', 'cooked_soup', '🍲 Çorba ısıtılıyor...');
+        else if (id === 'tea_cup' || id === 'water') this.startCookingJob(st, 'tea', 'tea', '🫖 Çay demleniyor...');
+        else if (id === 'turkish_coffee') this.startCookingJob(st, 'coffee', 'turkish_coffee', '☕ Kahve demleniyor...');
+      });
       document.getElementById('btn-item-drop').addEventListener('click', () => { if (this.selectedInvId) this.dropItem(this.selectedInvId); });
+      // Yakup Amca NPC dialog buttons
+      document.getElementById('btn-npc-chat-weather').addEventListener('click', () => {
+        document.getElementById('npc-text').textContent = '“Tipi çıktığında dışarıda oyalanma evlat. Kömürün varsa sobaya at, 1 saatten fazla yanar. Çadır kurarsan kapısını kapat, içeride ateş yakıp ısınırsın.”';
+      });
+      document.getElementById('btn-npc-chat-lore').addEventListener('click', () => {
+        document.getElementById('npc-text').textContent = '“Murat Hoca giderken vadideki kulübelerin çekmecelerine notlar bıraktı. Göktaşlarını toplayıp ilerledikçe ısının da direncin de artar.”';
+      });
+      document.getElementById('btn-npc-quest').addEventListener('click', () => {
+        if (!this.npcQuest) this.npcQuest = { accepted: false, done: false };
+        if (this.npcQuest.done) return;
+        if (!this.npcQuest.accepted) {
+          this.npcQuest.accepted = true;
+          this.saveGame(true);
+          this.toast('📋 Yakup Amca görevi alındı: 1 Sıcak Çay + 1 Pişmiş Et/Kebap getir.');
+          this.openNpcModal();
+        } else {
+          const hasTea = this.getInvQty('tea') > 0;
+          const hasKebab = this.getInvQty('kebab_cooked') > 0;
+          const hasMeat = this.getInvQty('cooked_meat') > 0;
+          if (hasTea && (hasKebab || hasMeat)) {
+            this.removeItem('tea', 1);
+            if (hasKebab) this.removeItem('kebab_cooked', 1); else this.removeItem('cooked_meat', 1);
+            this.npcQuest.done = true;
+            this.addItem('jacket_parka', 1);
+            this.addItem('coal', 2);
+            this.addItem('matches', 2);
+            this.addItem('honey_jar', 2);
+            this.addItem('thermos', 1);
+            this.audio.playPickup();
+            this.saveGame(true);
+            this.toast('🎉 Yakup Amca ödülünü verdi: Parka, 2x Kömür, 2x Kibrit, 2x Bal, Termos!');
+            this.openNpcModal();
+          } else {
+            this.toast('Önce 1 Sıcak Çay ve 1 Pişmiş Kebap/Et hazırla.');
+          }
+        }
+      });
 
       // Stove controls
       document.getElementById('btn-stove-add-wood').addEventListener('click', () => {
@@ -4390,9 +4724,17 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.audio.playPickup();
         this.updateStoveModal();
       });
+      document.getElementById('btn-stove-add-coal').addEventListener('click', () => {
+        if (!this.activeStove) return;
+        if (!this.removeItem('coal', 1)) { this.toast('Kömürün yok!'); return; }
+        this.activeStove.fuelMins += 70;
+        this.audio.playCoalDrop();
+        this.toast('🪨 Kömür eklendi (+1 sa 10 dk)');
+        this.updateStoveModal();
+      });
       document.getElementById('btn-stove-light').addEventListener('click', () => {
         if (!this.activeStove) return;
-        if (this.activeStove.fuelMins <= 0) { this.toast('Önce odun ekle!'); return; }
+        if (this.activeStove.fuelMins <= 0) { this.toast('Önce odun veya kömür ekle!'); return; }
         if (this.getInvQty('matches') <= 0 && this.getInvQty('lighter') <= 0) { this.toast('Kibrit veya Çakmak gerekli!'); return; }
         this.activeStove.lit = true;
         this.audio.playMatch();
@@ -4401,16 +4743,22 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       });
       document.getElementById('btn-stove-boil').addEventListener('click', () => {
         if (!this.activeStove || !this.activeStove.lit) { this.toast('Önce ateşi yak!'); return; }
-        this.addItem('tea', 1);
-        this.audio.playConsume();
-        this.toast('Kar eritildi ve 1x Sıcak Çay demlendi!');
+        if (this.cookingJob) { this.toast('Şu an ocakta başka bir şey hazırlanıyor.'); return; }
+        this.startCookingJob(this.activeStove, 'tea', 'tea', '🫖 Çay demleniyor...');
+      });
+      document.getElementById('btn-stove-coffee').addEventListener('click', () => {
+        if (!this.activeStove || !this.activeStove.lit) { this.toast('Önce ateşi yak!'); return; }
+        if (this.cookingJob) { this.toast('Şu an ocakta başka bir şey hazırlanıyor.'); return; }
+        this.startCookingJob(this.activeStove, 'coffee', 'turkish_coffee', '☕ Kahve demleniyor...');
       });
       document.getElementById('btn-stove-cook').addEventListener('click', () => {
         if (!this.activeStove || !this.activeStove.lit) { this.toast('Önce ateşi yak!'); return; }
-        if (this.removeItem('sucuk', 1)) { this.addItem('cooked_sucuk', 1); this.toast('Sucuk pişirildi!'); }
-        else if (this.removeItem('canned_soup', 1)) { this.addItem('cooked_soup', 1); this.toast('Çorba ısıtıldı!'); }
-        else { this.toast('Pişirilecek çiğ sucuk veya konserve yok.'); }
-        this.audio.playConsume();
+        if (this.cookingJob) { this.toast('Şu an ocakta başka bir şey hazırlanıyor.'); return; }
+        if (this.removeItem('kebab_raw', 1)) this.startCookingJob(this.activeStove, 'kebab', 'kebab_cooked', '🔥 Kebap çevriliyor...');
+        else if (this.removeItem('raw_meat', 1)) this.startCookingJob(this.activeStove, 'meat', 'cooked_meat', '🔥 Et çevriliyor...');
+        else if (this.removeItem('sucuk', 1)) this.startCookingJob(this.activeStove, 'meat', 'cooked_sucuk', '🔥 Sucuk pişiriliyor...');
+        else if (this.removeItem('canned_soup', 1)) this.startCookingJob(this.activeStove, 'pot', 'cooked_soup', '🍲 Çorba ısıtılıyor...');
+        else this.toast('Pişirilecek çiğ et, kebap, sucuk veya konserve yok.');
       });
 
       // Ultra-fast cached instant Hotbar selection (<0.1ms, zero audio/DOM stall!)
@@ -4522,6 +4870,44 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.saveSettings();
     }
 
+    startCookingJob(stove, kind, outItemId, labelText) {
+      const grp = new THREE.Group();
+      const sy = stove.id.startsWith('stove_') ? stove.worldPos.y + 0.34 : stove.worldPos.y + 0.16;
+      grp.position.set(stove.worldPos.x, sy, stove.worldPos.z);
+      if (kind === 'tea' || kind === 'coffee' || kind === 'pot') {
+        const potMat = new THREE.MeshStandardMaterial({ color: kind === 'coffee' ? 0xb45309 : 0xcbd5e1, roughness: 0.25, metalness: 0.85 });
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), potMat);
+        body.scale.set(1, 0.78, 1); grp.add(body);
+        const topPot = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), potMat);
+        topPot.position.set(0, 0.18, 0); topPot.scale.set(1, 0.82, 1); grp.add(topPot);
+        const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.04, 0.05, 8), this.mats.iron);
+        lid.position.set(0, 0.28, 0); grp.add(lid);
+        const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.032, 0.16, 8), potMat);
+        spout.position.set(0.17, 0.06, 0); spout.rotation.z = -0.95; grp.add(spout);
+        const handle = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.015, 6, 12, Math.PI * 1.15), this.mats.iron);
+        handle.position.set(-0.15, 0.05, 0); handle.rotation.z = Math.PI * 0.45; grp.add(handle);
+      } else {
+        const spit = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.92, 6), this.mats.iron);
+        spit.rotation.z = Math.PI / 2; grp.add(spit);
+        const meatMat = new THREE.MeshStandardMaterial({ color: kind === 'kebab' ? 0x8b3a1e : 0x7c2d12, roughness: 0.65 });
+        for (let i = -2; i <= 2; i++) {
+          const piece = new THREE.Mesh(new THREE.DodecahedronGeometry(kind === 'kebab' ? 0.07 : 0.085, 0), meatMat);
+          piece.position.set(i * 0.12, 0, 0);
+          grp.add(piece);
+        }
+      }
+      this.scene.add(grp);
+      this.cookingJob = { mesh: grp, kind, outItemId, labelText, elapsed: 0, duration: 10.0, sfxTimer: 0 };
+      const bw = document.getElementById('cook-bar-wrap');
+      const bl = document.getElementById('cook-bar-label');
+      const bf = document.getElementById('cook-bar-fill');
+      if (bl) bl.textContent = labelText;
+      if (bf) bf.style.width = '0%';
+      if (bw) bw.classList.remove('hidden');
+      this.closeAllModals();
+      if (kind === 'tea' || kind === 'coffee' || kind === 'pot') this.audio.playBoil(); else this.audio.playSizzle();
+    }
+
     updateStoveModal() {
       if (!this.activeStove) return;
       document.getElementById('stove-modal-title').textContent = '🔥 ' + this.activeStove.name.toUpperCase();
@@ -4532,12 +4918,15 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     renderInventory() {
       const grid = document.getElementById('inv-grid');
       grid.innerHTML = '';
+      const nearLit = this.getNearbyLitStove(8.5);
+      const cookMap = { raw_meat:'🔥 Pişir', kebab_raw:'🔥 Pişir', sucuk:'🔥 Pişir', canned_soup:'🔥 Isıt', water:'🫖 Demle', tea_cup:'🫖 Demle', turkish_coffee:'☕ Demle' };
       const list = this.player.inventory.filter(it => this.activeInvCat === 'all' || ITEMS[it.id]?.cat === this.activeInvCat);
       for (const it of list) {
         const def = ITEMS[it.id]; if (!def) continue;
         const card = document.createElement('div');
         card.className = 'item-card' + (this.selectedInvId === it.id ? ' selected' : '');
-        card.innerHTML = `<div class="item-icon">${def.icon}</div><div class="item-name">${def.name}</div><div class="item-sub"><span>x${it.qty}</span><span>${(def.weight*it.qty).toFixed(1)}kg</span></div>`;
+        const tag = (nearLit && cookMap[it.id]) ? `<div style="font-size:9px;font-weight:800;color:#fdba74;margin-top:2px;">${cookMap[it.id]}</div>` : '';
+        card.innerHTML = `<div class="item-icon">${def.icon}</div><div class="item-name">${def.name}</div><div class="item-sub"><span>x${it.qty}</span><span>${(def.weight*it.qty).toFixed(1)}kg</span></div>${tag}`;
         card.addEventListener('click', () => { this.selectedInvId = it.id; this.renderInventory(); });
         grid.appendChild(card);
       }
@@ -4565,6 +4954,15 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         if (def.warmth) st.push(`Yalıtım +${def.warmth}°C`);
         if (def.health) st.push(`Can +${def.health}`);
         document.getElementById('det-stats').textContent = st.join(' · ') || `Ağırlık: ${def.weight} kg`;
+        const cBtn = document.getElementById('btn-item-cook');
+        if (cBtn) {
+          if (nearLit && cookMap[this.selectedInvId]) {
+            cBtn.classList.remove('hidden');
+            cBtn.textContent = cookMap[this.selectedInvId] + ' (Ateşte)';
+          } else {
+            cBtn.classList.add('hidden');
+          }
+        }
       } else {
         empty.classList.remove('hidden'); box.classList.add('hidden');
       }
@@ -4933,6 +5331,9 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
       let closestFire = 99;
       const nowT = performance.now() * 0.014;
+      if (this._yakupTorso) {
+        this._yakupTorso.position.y = 0.36 + Math.sin(nowT * 0.65) * 0.012;
+      }
       if (this._fountainStream) {
         const wPulse = 0.88 + Math.sin(nowT * 3.1) * 0.16;
         this._fountainStream.scale.set(wPulse, 1, wPulse);
@@ -5000,6 +5401,31 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           }
         }
       }
+      if (this.cookingJob) {
+        const cj = this.cookingJob;
+        cj.elapsed += dt;
+        if (cj.kind === 'meat' || cj.kind === 'kebab') cj.mesh.rotation.x += dt * 3.8;
+        else cj.mesh.position.y += Math.sin(nowT * 2.2) * 0.0005;
+        cj.sfxTimer -= dt;
+        if (cj.sfxTimer <= 0) {
+          cj.sfxTimer = 1.1;
+          if (cj.kind === 'tea' || cj.kind === 'coffee' || cj.kind === 'pot') this.audio.playBoil();
+          else this.audio.playSizzle();
+        }
+        const pct = Math.min(100, (cj.elapsed / cj.duration) * 100);
+        const bf = document.getElementById('cook-bar-fill');
+        if (bf) bf.style.width = pct.toFixed(1) + '%';
+        if (cj.elapsed >= cj.duration) {
+          this.scene.remove(cj.mesh);
+          this.addItem(cj.outItemId, 1);
+          const itemName = ITEMS[cj.outItemId] ? ITEMS[cj.outItemId].name : 'Hazır ürün';
+          const bw = document.getElementById('cook-bar-wrap');
+          if (bw) bw.classList.add('hidden');
+          this.audio.playPickup();
+          this.toast(`✅ ${itemName} hazır ve çantaya eklendi!`);
+          this.cookingJob = null;
+        }
+      }
       // Animate rising chimney smoke
       for (let i = this.smokeParticles.length - 1; i >= 0; i--) {
         const p = this.smokeParticles[i];
@@ -5046,6 +5472,17 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         const lx = dx * cos + dz * sin, lz = -dx * sin + dz * cos;
         if (Math.abs(lx) < b.w/2 - 0.2 && Math.abs(lz) < b.d/2 - 0.2 && this.player.pos.y < b.y + b.h + 0.6) {
           indoorName = b.name; indoorObj = b; break;
+        }
+      }
+      if (!indoorName && this.playerTents && this.playerTents.length > 0) {
+        for (let ti = 0; ti < this.playerTents.length; ti++) {
+          const tn = this.playerTents[ti];
+          const dx = this.player.pos.x - tn.x, dz = this.player.pos.z - tn.z;
+          const cos = Math.cos(-tn.rot), sin = Math.sin(-tn.rot);
+          const lx = dx * cos + dz * sin, lz = -dx * sin + dz * cos;
+          if (Math.abs(lx) < tn.w / 2 && Math.abs(lz) < tn.d / 2 && this.player.pos.y < tn.y + tn.h + 0.5) {
+            indoorName = tn.name; indoorObj = tn; break;
+          }
         }
       }
       this.player.indoor = !!indoorName;
@@ -5346,7 +5783,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this._domChopBtn.classList.toggle('hidden', !show);
       }
       if (show) {
-        const lbl = `Kes (${this.nearestTree.hits}/12)`;
+        const lbl = `${this.nearestTree.hits}/12`;
         if (this._lastChopLbl !== lbl) {
           this._lastChopLbl = lbl;
           this._domChopLbl.textContent = lbl;
@@ -5526,10 +5963,11 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     if (window.game) return;
     window.game = new PalandokenGame();
   };
+  const deferBoot = () => requestAnimationFrame(() => setTimeout(bootPalandoken, 0));
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(bootPalandoken));
+    document.addEventListener('DOMContentLoaded', deferBoot);
   } else {
-    requestAnimationFrame(bootPalandoken);
+    deferBoot();
   }
   window.addEventListener('load', bootPalandoken);
 })();
