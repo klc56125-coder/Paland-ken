@@ -878,7 +878,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     <div class="parchment-body" style="font-size:13px;">
       Tebrikler! 15 bölümlük zorlu Palandöken yolculuğunu başarıyla tamamladın.<br>
       Tipiyi yendin, göktaşlarının sırrını çözdün ve zirvedeki işaret ateşin vadiden görüldü.<br><br>
-      <strong id="finale-stats">Gün 1 · 10.0 km · 10/10 Göktaşı</strong>
+      <strong id="finale-stats">Gün 1 · 32.0 km · 25/25 Göktaşı</strong>
     </div>
     <button id="btn-finale-continue" class="parchment-btn" style="background:#b45309;border-color:#fde68a;">Serbest Hayatta Kalmaya Devam Et</button>
   </div>
@@ -1450,164 +1450,166 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     { ch:1, cabin:'Köy Evi', nextCabin:'Göl Kulübesi', title:'Öğretmenin Emaneti',
       letter:"Sevgili dostum,<br><br>Bu kış Palandöken hiç görmediğimiz kadar sert bastırdı. Tipi bastırmadan önce öğrencileri aşağı indirdim. Senden ricam: önce <strong>Köy Evi'nin sobasını yak</strong>, çevredeki <strong>ilk göktaşını</strong> topla ve <strong>Göl Kulübesi</strong>'ne ulaş.<br><br>İkinci notum göl kenarındaki çekmecede seni bekliyor.",
       sig:'Murat Hoca · Köy Evi',
-      reward:{ thermos:1, canned_beans:2, firewood:2 },
+      reward:{ thermos:1, canned_beans:3, firewood:4, matches:2 },
       checks:[
         { key:'stove', label:"Köy Evi'nin sobasını yak", stove:'Köy Evi' },
-        { key:'met', label:'Göktaşı topla (1/10)', target:1 },
+        { key:'met', label:'Göktaşı topla (1/25)', target:1 },
         { key:'reach', label:"Göl Kulübesi'ne ulaş", cabin:'Göl Kulübesi' }
       ]
     },
     { ch:2, cabin:'Göl Kulübesi', nextCabin:'Dağ Kulübesi', title:'Donmuş Gölün Sırrı',
       letter:"Buraya kadar geldin, iyi!<br><br>Gölün buzları bu yıl erkenden tuttu. Önce <strong>Göl Kulübesi sobasını yak</strong>, susuz kalmamak için <strong>Köy Çeşmesi'nden 2 kez su al</strong> ve toplam <strong>2 göktaşına</strong> ulaş. Ardından batıdaki <strong>Dağ Kulübesi</strong>'ne geç.",
       sig:'Murat Hoca · Göl Kulübesi',
-      reward:{ water:2, crackers:2, cloth:1 },
+      reward:{ water:3, crackers:3, cloth:2, firewood:3 },
       checks:[
         { key:'stove', label:"Göl Kulübesi sobasını yak", stove:'Göl Kulübesi' },
-        { key:'water', label:'Çeşmeden su al (2 kez)', target:2 },
-        { key:'met', label:'Göktaşı topla (2/10)', target:2 },
+        { key:'water', label:'Çeşmeden su al (4 kez)', target:4 },
+        { key:'met', label:'Göktaşı topla (2/25)', target:2 },
         { key:'reach', label:"Dağ Kulübesi'ne ulaş", cabin:'Dağ Kulübesi' }
       ]
     },
     { ch:3, cabin:'Dağ Kulübesi', nextCabin:'Eski Yayla Kulübesi', title:'İlk Uzun Gece',
       letter:"Vadi rüzgârı gece iyice sertleşecek.<br><br><strong>Dağ Kulübesi'nin sobasını yak</strong>, vücudunu toparlamak için <strong>en az 1 kez 6 saat uyu</strong> ve kuzeybatıdaki <strong>Eski Yayla Kulübesi</strong>'ne yürü. Yolda kurtulmuş erzak bulabilirsin.",
       sig:'Murat Hoca · Dağ Kulübesi',
-      reward:{ canned_tuna:2, chocolate:2, matches:2 },
+      reward:{ canned_tuna:3, chocolate:3, matches:3, firewood:3 },
       checks:[
         { key:'stove', label:"Dağ Kulübesi sobasını yak", stove:'Dağ Kulübesi' },
-        { key:'sleep', label:'6 saat uyu (1 kez)', target:1 },
+        { key:'sleep', label:'Toplam uyku (2 kez)', target:2 },
+        { key:'met', label:'Göktaşı topla (4/25)', target:4 },
         { key:'reach', label:"Eski Yayla Kulübesi'ne ulaş", cabin:'Eski Yayla Kulübesi' }
       ]
     },
     { ch:4, cabin:'Eski Yayla Kulübesi', nextCabin:'Çamlık Kulübesi', title:'Rüzgârın Yönü',
       letter:"Eski yayla izleri tipide silinmek üzere.<br><br><strong>Bu kulübenin sobasını yak</strong>, dışarıda hayatta kalabileceğini kanıtlamak için <strong>1 kamp ateşi yak</strong>, toplam <strong>3 göktaşı</strong> topla ve <strong>Çamlık Kulübesi</strong>'ne ilerle.",
       sig:'Murat Hoca · Eski Yayla',
-      reward:{ firewood:3, lighter:1, turkish_coffee:2 },
+      reward:{ firewood:5, lighter:1, turkish_coffee:3, canned_beans:2 },
       checks:[
         { key:'stove', label:"Eski Yayla sobasını yak", stove:'Eski Yayla Kulübesi' },
-        { key:'camp', label:'Kamp ateşi kur & yak (1)', target:1 },
-        { key:'met', label:'Göktaşı topla (3/10)', target:3 },
+        { key:'camp', label:'Toplam kamp ateşi (2)', target:2 },
+        { key:'met', label:'Göktaşı topla (6/25)', target:6 },
         { key:'reach', label:"Çamlık Kulübesi'ne ulaş", cabin:'Çamlık Kulübesi' }
       ]
     },
     { ch:5, cabin:'Çamlık Kulübesi', nextCabin:'Doğu Kulübesi', title:'Karanlık Orman',
       letter:"Çamlık sırtından doğuya baktığında sönük bir duman izi göreceksin.<br><br><strong>Çamlık Kulübesi sobasını yak</strong>, kurtarma ekibinin duyması için tüfekle havaya <strong>2 işaret atışı</strong> yap ve <strong>Doğu Kulübesi</strong>'ne geç.",
       sig:'Murat Hoca · Çamlık',
-      reward:{ cloth:2, bandage:2, honey_jar:1 },
+      reward:{ cloth:3, bandage:2, honey_jar:2, firewood:3 },
       checks:[
         { key:'stove', label:"Çamlık Kulübesi sobasını yak", stove:'Çamlık Kulübesi' },
-        { key:'shot', label:'İşaret atışı yap (2)', target:2 },
+        { key:'shot', label:'Toplam işaret atışı (4)', target:4 },
+        { key:'met', label:'Göktaşı topla (8/25)', target:8 },
         { key:'reach', label:"Doğu Kulübesi'ne ulaş", cabin:'Doğu Kulübesi' }
       ]
     },
     { ch:6, cabin:'Doğu Kulübesi', nextCabin:'Vadi Kulübesi', title:'Doğudan Gelen Ses',
       letter:"Doğu sırtında telsizden cızırtılı bir sinyal aldım ama tam çözemedim.<br><br><strong>Doğu Kulübesi sobasını yak</strong>, açık havada dinlenebilmek için <strong>1 kamp çadırı kur</strong>, toplam <strong>4 göktaşı</strong> topla ve güneydeki <strong>Vadi Kulübesi</strong>'ne in.",
       sig:'Murat Hoca · Doğu Kulübesi',
-      reward:{ firewood:4, cloth:2, canned_beans:2 },
+      reward:{ firewood:6, cloth:4, canned_beans:3, matches:2 },
       checks:[
         { key:'stove', label:"Doğu Kulübesi sobasını yak", stove:'Doğu Kulübesi' },
-        { key:'tent', label:'Kamp çadırı kur (1)', target:1 },
-        { key:'met', label:'Göktaşı topla (4/10)', target:4 },
+        { key:'tent', label:'Toplam kamp çadırı (2)', target:2 },
+        { key:'met', label:'Göktaşı topla (10/25)', target:10 },
         { key:'reach', label:"Vadi Kulübesi'ne ulaş", cabin:'Vadi Kulübesi' }
       ]
     },
     { ch:7, cabin:'Vadi Kulübesi', nextCabin:'Taş Kulübe', title:'Vadi Soğuğu',
       letter:"Vadi tabanı ayazı bıçağı aratmaz.<br><br><strong>Vadi Kulübesi sobasını yak</strong>, toplam <strong>2 kez uykuya yat</strong>, vadide en az <strong>2.500 m</strong> yol kat et ve batıdaki <strong>Taş Kulübe</strong>'ye ulaş.",
       sig:'Murat Hoca · Vadi Kulübesi',
-      reward:{ thermos:2, milk:2, crackers:2 },
+      reward:{ thermos:2, milk:3, crackers:3, firewood:4 },
       checks:[
         { key:'stove', label:"Vadi Kulübesi sobasını yak", stove:'Vadi Kulübesi' },
-        { key:'sleep', label:'Toplam uyku (2 kez)', target:2 },
-        { key:'dist', label:'Toplam mesafe (2500 m)', target:2500 },
+        { key:'sleep', label:'Toplam uyku (4 kez)', target:4 },
+        { key:'dist', label:'Toplam mesafe (6000 m)', target:6000 },
         { key:'reach', label:"Taş Kulübe'ye ulaş", cabin:'Taş Kulübe' }
       ]
     },
     { ch:8, cabin:'Taş Kulübe', nextCabin:'Güney Kulübesi', title:'Taş Duvarlar Arasında',
       letter:"Bu taş duvarlar fırtınaya karşı en sağlam sığınaklardan biri.<br><br><strong>Taş Kulübe sobasını yak</strong>, dışarıda toplam <strong>2 kamp ateşi</strong> kurmuş ol, <strong>5 göktaşına</strong> ulaş ve <strong>Güney Kulübesi</strong>'ne yürü.",
       sig:'Murat Hoca · Taş Kulübe',
-      reward:{ firewood:3, canned_tuna:2, battery:2 },
+      reward:{ firewood:6, canned_tuna:3, battery:2, cloth:2 },
       checks:[
         { key:'stove', label:"Taş Kulübe sobasını yak", stove:'Taş Kulübe' },
-        { key:'camp', label:'Toplam kamp ateşi (2)', target:2 },
-        { key:'met', label:'Göktaşı topla (5/10)', target:5 },
+        { key:'camp', label:'Toplam kamp ateşi (4)', target:4 },
+        { key:'met', label:'Göktaşı topla (12/25)', target:12 },
         { key:'reach', label:"Güney Kulübesi'ne ulaş", cabin:'Güney Kulübesi' }
       ]
     },
     { ch:9, cabin:'Güney Kulübesi', nextCabin:'Kuzey Kulübesi', title:'Güney Hattı',
       letter:"Artık yarı yolu geçtin! Şimdi haritanın en sert hattı olan kuzey sırtına dönme vakti.<br><br><strong>Güney Kulübesi sobasını yak</strong>, toplam <strong>3 kez uyu</strong>, <strong>4.500 m</strong> mesafeyi tamamla ve <strong>Kuzey Kulübesi</strong>'ne tırman.",
       sig:'Murat Hoca · Güney Kulübesi',
-      reward:{ cloth:2, honey_jar:2, lighter:1 },
+      reward:{ cloth:3, honey_jar:3, lighter:1, firewood:5 },
       checks:[
         { key:'stove', label:"Güney Kulübesi sobasını yak", stove:'Güney Kulübesi' },
-        { key:'sleep', label:'Toplam uyku (3 kez)', target:3 },
-        { key:'dist', label:'Toplam mesafe (4500 m)', target:4500 },
+        { key:'sleep', label:'Toplam uyku (6 kez)', target:6 },
+        { key:'dist', label:'Toplam mesafe (11500 m)', target:11500 },
         { key:'reach', label:"Kuzey Kulübesi'ne ulaş", cabin:'Kuzey Kulübesi' }
       ]
     },
     { ch:10, cabin:'Kuzey Kulübesi', nextCabin:'Batı Yayla Kulübesi', title:'Kuzey Rüzgârı',
       letter:"Kuzey rüzgârı kulübelerin çatısını sarsıyor ama pes etme.<br><br><strong>Kuzey Kulübesi sobasını yak</strong>, toplam <strong>6 göktaşı</strong> topla, tüfekle toplam <strong>5 işaret atışı</strong> yap ve <strong>Batı Yayla Kulübesi</strong>'ne ulaş.",
       sig:'Murat Hoca · Kuzey Kulübesi',
-      reward:{ chocolate:3, turkish_coffee:2, firewood:3 },
+      reward:{ chocolate:4, turkish_coffee:3, firewood:5, matches:2 },
       checks:[
         { key:'stove', label:"Kuzey Kulübesi sobasını yak", stove:'Kuzey Kulübesi' },
-        { key:'met', label:'Göktaşı topla (6/10)', target:6 },
-        { key:'shot', label:'Toplam işaret atışı (5)', target:5 },
+        { key:'met', label:'Göktaşı topla (14/25)', target:14 },
+        { key:'shot', label:'Toplam işaret atışı (10)', target:10 },
         { key:'reach', label:"Batı Yayla Kulübesi'ne ulaş", cabin:'Batı Yayla Kulübesi' }
       ]
     },
     { ch:11, cabin:'Batı Yayla Kulübesi', nextCabin:'Orman Kulübesi', title:'Kayıp İşaretler',
       letter:"Batı yaylasındaki izler hâlâ taze görünüyor.<br><br><strong>Batı Yayla sobasını yak</strong>, toplam <strong>2 kamp çadırı</strong> kur, <strong>6.500 m</strong> yol kat et ve sık ağaçların ardındaki <strong>Orman Kulübesi</strong>'ne geç.",
       sig:'Murat Hoca · Batı Yayla',
-      reward:{ thermos:2, bandage:2, cloth:2 },
+      reward:{ thermos:2, bandage:3, cloth:4, firewood:5 },
       checks:[
         { key:'stove', label:"Batı Yayla sobasını yak", stove:'Batı Yayla Kulübesi' },
-        { key:'tent', label:'Toplam kamp çadırı (2)', target:2 },
-        { key:'dist', label:'Toplam mesafe (6500 m)', target:6500 },
+        { key:'tent', label:'Toplam kamp çadırı (4)', target:4 },
+        { key:'dist', label:'Toplam mesafe (18000 m)', target:18000 },
         { key:'reach', label:"Orman Kulübesi'ne ulaş", cabin:'Orman Kulübesi' }
       ]
     },
     { ch:12, cabin:'Orman Kulübesi', nextCabin:'Çoban Kulübesi', title:'Tipinin Kalbi',
       letter:"Çok yaklaştık. Bu bölgede tipi hiç uyutmaz ama ateşin yanarsa seni korur.<br><br><strong>Orman Kulübesi sobasını yak</strong>, toplam <strong>7 göktaşı</strong> topla, <strong>4. kez uyu</strong> ve doğudaki <strong>Çoban Kulübesi</strong>'ne doğru yola çık.",
       sig:'Murat Hoca · Orman Kulübesi',
-      reward:{ canned_beans:3, firewood:4, matches:2 },
+      reward:{ canned_beans:4, firewood:6, matches:3, honey_jar:2 },
       checks:[
         { key:'stove', label:"Orman Kulübesi sobasını yak", stove:'Orman Kulübesi' },
-        { key:'met', label:'Göktaşı topla (7/10)', target:7 },
-        { key:'sleep', label:'Toplam uyku (4 kez)', target:4 },
+        { key:'met', label:'Göktaşı topla (17/25)', target:17 },
+        { key:'sleep', label:'Toplam uyku (8 kez)', target:8 },
         { key:'reach', label:"Çoban Kulübesi'ne ulaş", cabin:'Çoban Kulübesi' }
       ]
     },
     { ch:13, cabin:'Çoban Kulübesi', nextCabin:'Kuzey Geçit Kulübesi', title:'Eski Çoban Yolu',
       letter:"Bu yoldan yıllar önce dedelerimiz geçerdi. Şimdi sıra sende.<br><br><strong>Çoban Kulübesi sobasını yak</strong>, toplam <strong>8 göktaşı</strong> topla, <strong>8.500 m</strong> mesafeye ulaş ve yüksek geçitteki <strong>Kuzey Geçit Kulübesi</strong>'ne çık.",
       sig:'Murat Hoca · Çoban Kulübesi',
-      reward:{ canned_tuna:3, honey_jar:2, thermos:2 },
+      reward:{ canned_tuna:4, honey_jar:3, thermos:2, firewood:6 },
       checks:[
         { key:'stove', label:"Çoban Kulübesi sobasını yak", stove:'Çoban Kulübesi' },
-        { key:'met', label:'Göktaşı topla (8/10)', target:8 },
-        { key:'dist', label:'Toplam mesafe (8500 m)', target:8500 },
+        { key:'met', label:'Göktaşı topla (20/25)', target:20 },
+        { key:'dist', label:'Toplam mesafe (25000 m)', target:25000 },
         { key:'reach', label:"Kuzey Geçit Kulübesi'ne ulaş", cabin:'Kuzey Geçit Kulübesi' }
       ]
     },
     { ch:14, cabin:'Kuzey Geçit Kulübesi', nextCabin:'KD Zirve Kulübesi', title:'Zirveye Tırmanış',
       letter:"Bir adım kaldı dostum... Vadinin en yüksek noktası tam önünde.<br><br><strong>Kuzey Geçit sobasını yak</strong>, toplam <strong>9 göktaşına</strong> ulaş, dışarıda <strong>3. kamp ateşini</strong> yak ve büyük final için <strong>KD Zirve Kulübesi</strong>'ne tırman!",
       sig:'Murat Hoca · Kuzey Geçit',
-      reward:{ firewood:4, cloth:2, lighter:1, chocolate:3 },
+      reward:{ firewood:6, cloth:3, lighter:1, chocolate:4 },
       checks:[
         { key:'stove', label:"Kuzey Geçit sobasını yak", stove:'Kuzey Geçit Kulübesi' },
-        { key:'met', label:'Göktaşı topla (9/10)', target:9 },
-        { key:'camp', label:'Toplam kamp ateşi (3)', target:3 },
+        { key:'met', label:'Göktaşı topla (22/25)', target:22 },
+        { key:'camp', label:'Toplam kamp ateşi (6)', target:6 },
         { key:'reach', label:"KD Zirve Kulübesi'ne ulaş", cabin:'KD Zirve Kulübesi' }
       ]
     },
     { ch:15, cabin:'KD Zirve Kulübesi', nextCabin:null, title:'Şafaktaki Işık (Final)',
-      letter:"Zirveye ulaştın dostum... Artık Palandöken'in fırtınası seni yenemez.<br><br>Son sınav: <strong>KD Zirve sobasını yak</strong>, kalan son göktaşını da bularak <strong>10/10 göktaşına</strong> ulaş, toplam <strong>10.000 m</strong> yolculuğu tamamla, tüfekle toplam <strong>10 işaret atışı</strong> yap ve zirvenin sıcaklığında <strong>5. kez 6 saat uyu</strong>.<br><br>Şafak söktüğünde kurtarma ışıkları vadide olacak!",
+      letter:"Zirveye ulaştın dostum... Artık Palandöken'in fırtınası seni yenemez.<br><br>Son sınav: <strong>KD Zirve sobasını yak</strong>, tüm göktaşlarını bularak <strong>25/25 göktaşına</strong> ulaş, toplam <strong>32.000 m</strong> yolculuğu tamamla, tüfekle toplam <strong>18 işaret atışı</strong> yap ve zirvenin sıcaklığında <strong>10. kez 6 saat uyu</strong>.<br><br>Şafak söktüğünde kurtarma ışıkları vadide olacak!",
       sig:'Murat Hoca · KD Zirve Kulübesi',
       reward:{ honey_jar:5, thermos:3, canned_beans:5 },
       checks:[
         { key:'stove', label:"KD Zirve sobasını yak", stove:'KD Zirve Kulübesi' },
-        { key:'met', label:'Tüm göktaşlarını topla (10/10)', target:10 },
-        { key:'dist', label:'Toplam mesafe (10000 m)', target:10000 },
-        { key:'shot', label:'Toplam işaret atışı (10)', target:10 },
-        { key:'sleep', label:'Toplam uyku (5 kez)', target:5 }
+        { key:'met', label:'Tüm göktaşlarını topla (25/25)', target:25 },
+        { key:'dist', label:'Toplam mesafe (32000 m)', target:32000 },
+        { key:'shot', label:'Toplam işaret atışı (18)', target:18 },
+        { key:'sleep', label:'Toplam uyku (10 kez)', target:10 }
       ]
     }
   ];
@@ -1944,7 +1946,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         unlockedChapter: 1,
         storyDone: false,
         meteorites: 0,
-        meteoriteTotal: 10,
+        meteoriteTotal: 25,
         totalDistM: 0,
         lastPosX: null,
         lastPosZ: null,
@@ -1956,6 +1958,9 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       };
       this.activeLetterCh = 1;
       this.meteoriteIds = {};
+      this.meteoriteMeshes = [];
+      this.fountains = [];
+      this.autoSaveAccum = 0;
 
       this.initThree();
       this.buildWorld();
@@ -1986,6 +1991,18 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.updateOrientationAndSize();
       this.camera.rotation.order = 'YXZ';
       this.scene.add(this.camera);
+
+      // Pooled dynamic PointLights (cuts WebGL active light count from ~40+ down to 4 -> huge FPS boost!)
+      this._poolInteriorLights = [
+        new THREE.PointLight(0xffcb88, 0, 16),
+        new THREE.PointLight(0xffcb88, 0, 16)
+      ];
+      this._poolStoveLights = [
+        new THREE.PointLight(0xff9d30, 0, 14),
+        new THREE.PointLight(0xff9d30, 0, 14)
+      ];
+      this._poolInteriorLights.forEach(l => this.scene.add(l));
+      this._poolStoveLights.forEach(l => this.scene.add(l));
 
       // Real Flashlight attached to camera
       this.flashLight = new THREE.SpotLight(0xfff4d6, 0, 38, Math.PI / 5.2, 0.45, 1.3);
@@ -2193,7 +2210,11 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       // EXACTLY 17 diverse buildings distributed across the 12000x12000 world — EVERY building has an UNLIT stove!
       // Spawn area: ONLY Köy Evi (+ realistic flowing Köy Çeşmesi built right beside it!)
       this.buildHouse({ x:-14, z:-12, w:9.2, d:7.6, h:3.2, rot:Math.PI/2, name:'Köy Evi', style:'stone', hasStove:true, hasBed:true, hasFridge:true });
-      this.buildVillageFountain(-14, -2.0); // Side of Köy Evi (5.4m clear of wall, well away from front door!)
+      this.buildVillageFountain(-14, -2.0, 'Köy Çeşmesi'); // Side of Köy Evi (5.4m clear of wall, well away from front door!)
+      this.buildVillageFountain(248, 222, 'Göl Çeşmesi');
+      this.buildVillageFountain(-408, 244, 'Dağ Çeşmesi');
+      this.buildVillageFountain(23, -740, 'Kuzey Çeşmesi');
+      this.buildVillageFountain(948, -418, 'Çoban Çeşmesi');
       // 16 other Kulübe/Ev spread wide across every direction of the 12000x12000 world!
       this.buildHouse({ x:480, z:-290, w:10.0, d:8.0, h:3.4, rot:-Math.PI/2, name:'Doğu Kulübesi', style:'plaster', hasStove:true, hasBed:false, hasFridge:true, hasPartition:true });
       this.buildHouse({ x:-420, z:240, w:8.4, d:6.8, h:3.1, rot:Math.PI/2, name:'Dağ Kulübesi', style:'wood', hasStove:true, hasBed:true, hasFridge:false });
@@ -2475,9 +2496,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       // Hanging Ceiling Lamp + Switch
       const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffedd5 }));
       lamp.position.set(0, h - 0.12, 0); group.add(lamp);
-      const pLight = new THREE.PointLight(0xffcb88, 0.9, 10);
-      pLight.position.set(0, h - 0.32, 0); group.add(pLight);
-      pLight.userData = { wx: cfg.x, wz: cfg.z, baseOn: true };
+      const pLight = { intensity: 0.9, color: 0xffcb88, range: 12, userData: { wx: cfg.x, wy: (cfg.y || this.terrain.getHeight(cfg.x, cfg.z)) + h - 0.32, wz: cfg.z, baseOn: true } };
       this.interiorLights.push(pLight);
       const switchMesh = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 0.06), this.mats.whiteAppliance);
       switchMesh.position.set(doorW/2 + 0.32, 1.35, d/2 - 0.22); group.add(switchMesh);
@@ -2958,9 +2977,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, h - 0.55, 8), this.mats.iron);
         pipe.position.set(0, 0.82 + (h - 0.55)/2, -0.1); sg.add(pipe);
 
-        // Warm golden-yellow interior point light in front of stove door
-        const stoveLight = new THREE.PointLight(0xffb830, 0, 12);
-        stoveLight.position.set(0, 0.85, 0.95); sg.add(stoveLight);
+        // Lightweight virtual stove light (driven by shared 2-light GPU pool)
+        const stoveLight = { intensity: 0, color: 0xffb830, range: 12 };
 
         const stoveObj = {
           id: 'stove_' + cfg.name,
@@ -3005,8 +3023,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       flame1.position.set(0, 0.44, 0); g.add(flame1);
       const flame2 = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.4, 5), this.mats.ember);
       flame2.position.set(0.08, 0.35, 0.05); g.add(flame2);
-      const fLight = new THREE.PointLight(0xff8c2a, 2.2, 14);
-      fLight.position.set(0, 0.9, 0); g.add(fLight);
+      const fLight = { intensity: 2.2, color: 0xff8c2a, range: 14 };
 
       this.stoves.push({
         id: 'pcamp_' + Date.now(), name: 'Kamp Ateşi', mesh: logs,
@@ -3060,8 +3077,9 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.toast('⛺ Kamp çadırı kuruldu! İçinde uyuyabilirsin.');
     }
 
-    buildVillageFountain(x, z) {
+    buildVillageFountain(x, z, name = 'Köy Çeşmesi') {
       const y = this.terrain.getMeshHeight(x, z);
+      this.fountains.push({ x, z, name });
       const fg = new THREE.Group();
       fg.position.set(x, y, z);
       fg.rotation.y = Math.PI * 0.22; // angled cleanly toward player spawn
@@ -3115,13 +3133,13 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.interactables.push({
         mesh: waterSurf,
         type: 'fountain',
-        data: { name: 'Köy Çeşmesi' },
+        data: { name },
         label: 'Çeşmeden Su Al'
       });
       this.interactables.push({
         mesh: back,
         type: 'fountain',
-        data: { name: 'Köy Çeşmesi' },
+        data: { name },
         label: 'Çeşmeden Su Al'
       });
     }
@@ -3134,9 +3152,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       arm.position.set(x > 0 ? x - 0.35 : x + 0.35, y + 5.1, z); this.scene.add(arm);
       const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
       bulb.position.set(x > 0 ? x - 0.72 : x + 0.72, y + 4.95, z); this.scene.add(bulb);
-      const pl = new THREE.PointLight(0xffd28a, 0.85, 16);
-      pl.position.copy(bulb.position); this.scene.add(pl);
-      pl.userData = { wx: x, wz: z, baseOn: true };
+      const pl = { intensity: 0.85, color: 0xffd28a, range: 16, userData: { wx: bulb.position.x, wy: bulb.position.y, wz: bulb.position.z, baseOn: true } };
       this.interiorLights.push(pl);
     }
 
@@ -3150,8 +3166,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
       const logs = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.25, 6), this.mats.bark);
       logs.position.y = 0.14; group.add(logs);
-      const fLight = new THREE.PointLight(0xff7722, 1.5, 12);
-      fLight.position.y = 0.9; group.add(fLight);
+      const fLight = { intensity: 1.5, color: 0xff7722, range: 12 };
       const stoveObj = {
         id: 'campfire_main', name: 'Kamp Ateşi', mesh: logs, light: fLight,
         worldPos: new THREE.Vector3(x, y + 0.5, z), lit: false, fuelMins: 0
@@ -3161,7 +3176,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     }
 
     buildForest(count) {
-      const snowBoughMat = new THREE.MeshStandardMaterial({ color: 0xe6ecf2, roughness: 0.94 });
+      const snowBoughMat = new THREE.MeshLambertMaterial({ color: 0xe6ecf2 });
       const darkNeedleMat = new THREE.MeshLambertMaterial({ color: 0x26342b });
       const wireMat = new THREE.LineBasicMaterial({ color: 0x2f343a });
 
@@ -3342,7 +3357,22 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         { id: 'met_7', x: 65, z: -560, name: 'Göktaşı VII' },
         { id: 'met_8', x: -680, z: -190, name: 'Göktaşı VIII' },
         { id: 'met_9', x: 740, z: -690, name: 'Göktaşı IX' },
-        { id: 'met_10', x: 1210, z: -1080, name: 'Göktaşı X' }
+        { id: 'met_10', x: 1210, z: -1080, name: 'Göktaşı X' },
+        { id: 'met_11', x: -920, z: 640, name: 'Göktaşı XI' },
+        { id: 'met_12', x: 960, z: 780, name: 'Göktaşı XII' },
+        { id: 'met_13', x: -1150, z: -720, name: 'Göktaşı XIII' },
+        { id: 'met_14', x: 1380, z: -320, name: 'Göktaşı XIV' },
+        { id: 'met_15', x: -1480, z: 180, name: 'Göktaşı XV' },
+        { id: 'met_16', x: 420, z: 1320, name: 'Göktaşı XVI' },
+        { id: 'met_17', x: -580, z: -1450, name: 'Göktaşı XVII' },
+        { id: 'met_18', x: 1620, z: 680, name: 'Göktaşı XVIII' },
+        { id: 'met_19', x: -1720, z: -980, name: 'Göktaşı XIX' },
+        { id: 'met_20', x: 1880, z: -1420, name: 'Göktaşı XX' },
+        { id: 'met_21', x: -1240, z: 1580, name: 'Göktaşı XXI' },
+        { id: 'met_22', x: 1120, z: 1740, name: 'Göktaşı XXII' },
+        { id: 'met_23', x: -2080, z: 420, name: 'Göktaşı XXIII' },
+        { id: 'met_24', x: 2240, z: -560, name: 'Göktaşı XXIV' },
+        { id: 'met_25', x: 1960, z: -2140, name: 'Göktaşı XXV' }
       ];
       const mMat = new THREE.MeshStandardMaterial({
         color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.95,
@@ -3355,6 +3385,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         rock.position.set(m.x, y + 0.36, m.z);
         rock.rotation.set(0.4, 0.8, 0.2);
         this.scene.add(rock);
+        this.meteoriteMeshes.push({ id: m.id, mesh: rock });
         this.interactables.push({
           mesh: rock,
           type: 'meteorite',
@@ -3404,7 +3435,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       const row = (done, text) => `<div class="quest-row ${done ? 'done' : ''}"><span>${done ? '✅' : '⬜'}</span><span>${text}</span></div>`;
       if (q.storyDone) {
         if (title) title.textContent = '🏆 15/15 Hikaye Modu Tamamlandı';
-        box.innerHTML = `<div style="padding:12px;border-radius:8px;background:rgba(180,83,9,0.28);border:1px solid rgba(253,230,138,0.45);color:#fef3c7;font-size:13px;text-align:center;font-weight:700;">🌅 Palandöken Efsanesi Tamamlandı!<br><small style="color:#fde68a;font-weight:400;">Toplam ${(q.totalDistM/1000).toFixed(2)} km · ${q.meteorites}/10 Göktaşı · Gün ${this.dayCount}</small></div>`;
+        box.innerHTML = `<div style="padding:12px;border-radius:8px;background:rgba(180,83,9,0.28);border:1px solid rgba(253,230,138,0.45);color:#fef3c7;font-size:13px;text-align:center;font-weight:700;">🌅 Palandöken Efsanesi Tamamlandı!<br><small style="color:#fde68a;font-weight:400;">Toplam ${(q.totalDistM/1000).toFixed(2)} km · ${q.meteorites}/${q.meteoriteTotal} Göktaşı · Gün ${this.dayCount}</small></div>`;
         return;
       }
       const ch = STORY_CHAPTERS.find(c => c.ch === q.chapter) || STORY_CHAPTERS[0];
@@ -3439,7 +3470,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         if (ch.ch === 15) {
           q.storyDone = true;
           const fs = document.getElementById('finale-stats');
-          if (fs) fs.textContent = `Gün ${this.dayCount} · ${(q.totalDistM/1000).toFixed(2)} km yürüyüş · ${q.meteorites}/10 Göktaşı · ${q.campsBuilt} Kamp Ateşi`;
+          if (fs) fs.textContent = `Gün ${this.dayCount} · ${(q.totalDistM/1000).toFixed(2)} km yürüyüş · ${q.meteorites}/${q.meteoriteTotal} Göktaşı · ${q.campsBuilt} Kamp Ateşi`;
           this.openModal('modal-finale');
         } else {
           q.chapter = ch.ch + 1;
@@ -3716,7 +3747,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     }
 
     /* ---------------- Save / Load ---------------- */
-    saveGame() {
+    saveGame(silent = false) {
       try {
         const data = {
           pos: { x: this.player.pos.x, y: this.player.pos.y, z: this.player.pos.z },
@@ -3731,13 +3762,16 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           timeHours: this.timeHours, dayCount: this.dayCount, weatherIndex: this.weatherIndex,
           openedContainers: this.openedContainers,
           collectedPickupIds: this.collectedPickupIds,
-          stoves: this.stoves.map(s => ({ id: s.id, lit: s.lit, fuelMins: s.fuelMins }))
+          quest: this.quest,
+          meteoriteIds: this.meteoriteIds,
+          stoves: this.stoves.map(s => ({ id: s.id, lit: s.lit, fuelMins: s.fuelMins })),
+          savedAt: Date.now()
         };
         localStorage.setItem('palandoken_save_v1', JSON.stringify(data));
         this.checkSaveBadge();
-        this.toast('Oyun başarıyla kaydedildi 💾');
+        if (!silent) this.toast('Oyun başarıyla kaydedildi 💾');
       } catch (e) {
-        this.toast('Kayıt yapılamadı (depolama kısıtlı)');
+        if (!silent) this.toast('Kayıt yapılamadı (depolama kısıtlı)');
       }
     }
 
@@ -3756,6 +3790,18 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.weatherIndex = d.weatherIndex ?? 2;
         this.openedContainers = d.openedContainers || {};
         this.collectedPickupIds = d.collectedPickupIds || {};
+        if (d.quest) Object.assign(this.quest, d.quest);
+        this.meteoriteIds = d.meteoriteIds || {};
+        if (this.meteoriteMeshes) {
+          for (const mm of this.meteoriteMeshes) {
+            if (this.meteoriteIds[mm.id]) {
+              this.scene.remove(mm.mesh);
+              this.interactables = this.interactables.filter(it => !(it.type === 'meteorite' && it.data.id === mm.id));
+            }
+          }
+        }
+        const qBtn = document.getElementById('btn-hud-quests');
+        if (qBtn) qBtn.classList.toggle('hidden', !this.quest.accepted);
         if (d.stoves) {
           for (const sv of d.stoves) {
             const target = this.stoves.find(s => s.id === sv.id);
@@ -4019,6 +4065,26 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
       // Persistent GPU-positioned pins locked to exact floating-point world coordinates (NEVER drift or disappear!)
 
+      // Clear water-droplet markers for all fountains on both minimap & fullscreen world map
+      if (this.fountains && this.fountains.length > 0) {
+        for (let fi = 0; fi < this.fountains.length; fi++) {
+          const fn = this.fountains[fi];
+          const fx = sx(fn.x), fy = sy(fn.z);
+          if (fx < -12 || fx > w + 12 || fy < -12 || fy > h + 12) continue;
+          ctx.fillStyle = 'rgba(14, 165, 233, 0.28)';
+          ctx.beginPath(); ctx.arc(fx, fy, isMini ? 6.5 : 8.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#0ea5e9';
+          ctx.beginPath(); ctx.arc(fx, fy, isMini ? 3.8 : 4.8, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.4; ctx.stroke();
+          if (!isMini) {
+            ctx.font = 'bold 10px sans-serif';
+            ctx.fillStyle = '#bae6fd';
+            ctx.textAlign = 'center';
+            ctx.fillText('💧 ' + fn.name, fx, fy + 14);
+          }
+        }
+      }
+
       // Crisp player direction cone + glowing marker
       const plx = sx(this.player.pos.x), ply = sy(this.player.pos.z);
       const ang = -this.player.yaw - Math.PI / 2;
@@ -4141,6 +4207,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       document.getElementById('btn-load-game').addEventListener('click', () => { if (!this.loadGame()) this.toast('Kayıt bulunamadı'); });
       document.getElementById('btn-pause-settings').addEventListener('click', () => { this.returnToPause = true; this.openModal('modal-settings'); });
       document.getElementById('btn-exit-menu').addEventListener('click', () => {
+        this.saveGame(true);
         this.closeAllModals();
         this.mouseDragging = false;
         this.joyId = null;
@@ -4481,6 +4548,10 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         }
       });
       window.addEventListener('keyup', (e) => { this.keys[e.code] = false; });
+      const autoSaveNow = () => { if (this.mode === 'playing' || this.mode === 'paused') this.saveGame(true); };
+      document.addEventListener('visibilitychange', () => { if (document.hidden) autoSaveNow(); });
+      window.addEventListener('pagehide', autoSaveNow);
+      window.addEventListener('beforeunload', autoSaveNow);
 
       // Mouse look on canvas
       this.canvas.addEventListener('mousedown', () => {
@@ -4651,23 +4722,42 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.hemiLight.intensity = 0.28 + dayF * 0.58;
       this.starMat.opacity = Math.max(0, 1 - dayF * 1.8) * (1 - w.snow * 0.8);
 
-      // Zero-stutter PointLight distance attenuation: NEVER toggle .visible (which forces Three.js GLSL shader recompile freezes!)
+      // Pooled 2-light interior/street lamp update (zero WebGL shader bloat!)
       const nightOn = dayF < 0.35 ? 1.15 : 0.45;
       const camX = this.camera.position.x, camZ = this.camera.position.z;
-      for (let i = 0; i < this.interiorLights.length; i++) {
-        const l = this.interiorLights[i];
-        const ud = l.userData;
-        if (!ud || !ud.baseOn) continue;
-        const dSq = (ud.wx - camX) * (ud.wx - camX) + (ud.wz - camZ) * (ud.wz - camZ);
-        const targetInt = dSq < 676 ? nightOn : 0;
-        if (l.intensity !== targetInt) l.intensity = targetInt;
+      if (this._poolInteriorLights && this.interiorLights.length > 0) {
+        let best1 = null, d1 = 900, best2 = null, d2 = 900;
+        for (let i = 0; i < this.interiorLights.length; i++) {
+          const l = this.interiorLights[i];
+          const ud = l.userData;
+          if (!ud || !ud.baseOn) { l.intensity = 0; continue; }
+          const dx = ud.wx - camX, dz = ud.wz - camZ;
+          const dSq = dx * dx + dz * dz;
+          l.intensity = dSq < 900 ? nightOn : 0;
+          if (dSq < d1) { best2 = best1; d2 = d1; best1 = l; d1 = dSq; }
+          else if (dSq < d2) { best2 = l; d2 = dSq; }
+        }
+        const picks = [best1, best2];
+        for (let k = 0; k < 2; k++) {
+          const pl = this._poolInteriorLights[k];
+          const src = picks[k];
+          if (src) {
+            pl.position.set(src.userData.wx, src.userData.wy, src.userData.wz);
+            pl.color.setHex(src.color || 0xffcb88);
+            pl.distance = src.range || 16;
+            pl.intensity = nightOn;
+          } else {
+            pl.intensity = 0;
+          }
+        }
       }
 
-      // Distance-cull far trees beyond 340m (fog hides them!) every 0.25s -> cuts WebGL draw calls by ~75%!
+      // Dynamic distance-cull for trees matched to view distance (every 0.25s)
       this._treeCullAccum = (this._treeCullAccum || 0) + dt;
       if (this._treeCullAccum >= 0.25 && this.trees && this.trees.length > 0) {
         this._treeCullAccum = 0;
-        const maxD2 = 340 * 340;
+        const viewR = Math.min(240, Math.max(115, (this.settings.viewDist || 180) + 25));
+        const maxD2 = viewR * viewR;
         for (let i = 0; i < this.trees.length; i++) {
           const tr = this.trees[i];
           if (!tr.alive) continue;
@@ -4677,23 +4767,27 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         }
       }
 
-      // Snow Particles reacting to wind
-      const sp = this.snowPoints.geometry.attributes.position.array;
-      const speedY = 2.6 + w.snow * 7.0;
-      const windX = (0.8 + w.wind * 11.5);
-      const cx = this.camera.position.x, cz = this.camera.position.z;
-      this.snowMat.opacity = w.snow * 0.85;
-      for (let i = 0; i < sp.length; i += 3) {
-        sp[i] += windX * dt;
-        sp[i+1] -= speedY * dt;
-        if (sp[i+1] < -2) {
-          sp[i] = cx + (Math.random() - 0.5) * 90;
-          sp[i+1] = 28 + Math.random() * 8;
-          sp[i+2] = cz + (Math.random() - 0.5) * 90;
+      // Snow Particles reacting to wind (skip GPU buffer upload when sky is clear!)
+      if (w.snow > 0.01) {
+        this.snowPoints.visible = true;
+        const sp = this.snowPoints.geometry.attributes.position.array;
+        const speedY = 2.6 + w.snow * 7.0;
+        const windX = (0.8 + w.wind * 11.5);
+        this.snowMat.opacity = w.snow * 0.85;
+        for (let i = 0; i < sp.length; i += 3) {
+          sp[i] += windX * dt;
+          sp[i+1] -= speedY * dt;
+          if (sp[i+1] < -2) {
+            sp[i] = camX + (Math.random() - 0.5) * 90;
+            sp[i+1] = 28 + Math.random() * 8;
+            sp[i+2] = camZ + (Math.random() - 0.5) * 90;
+          }
+          if (sp[i] > camX + 45) sp[i] -= 90;
         }
-        if (sp[i] > cx + 45) sp[i] -= 90;
+        this.snowPoints.geometry.attributes.position.needsUpdate = true;
+      } else if (this.snowPoints.visible) {
+        this.snowPoints.visible = false;
       }
-      this.snowPoints.geometry.attributes.position.needsUpdate = true;
     }
 
     updateDoorsAndStoves(dt) {
@@ -4715,7 +4809,10 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           this._fountainSplash.scale.set(sPulse, 1, sPulse);
         }
       }
-      for (const s of this.stoves) {
+      let sBest1 = null, sD1 = 1024, sBest2 = null, sD2 = 1024;
+      const ppx = this.player.pos.x, ppz = this.player.pos.z;
+      for (let si = 0; si < this.stoves.length; si++) {
+        const s = this.stoves[si];
         if (s.lit) {
           if (this.mode === 'playing') s.fuelMins = Math.max(0, s.fuelMins - dt * 0.25);
           if (s.fuelMins <= 0) s.lit = false;
@@ -4723,30 +4820,52 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           s.light.intensity = 2.1 + flick;
           if (s.ember) s.ember.visible = true;
           if (s.flames) {
-            s.flames.forEach((fl, idx) => {
+            for (let fi = 0; fi < s.flames.length; fi++) {
+              const fl = s.flames[fi];
               fl.visible = true;
-              const sc = 0.85 + Math.sin(nowT * (1.8 + idx) + idx) * 0.3;
-              fl.scale.set(1, sc, 1);
-            });
+              fl.scale.set(1, 0.85 + Math.sin(nowT * (1.8 + fi) + fi) * 0.3, 1);
+            }
           }
-          // Spawn chimney smoke puff
-          if (s.chimTop) {
+          const sdx = s.worldPos.x - ppx, sdz = s.worldPos.z - ppz;
+          const sdSq = sdx * sdx + sdz * sdz;
+          if (sdSq < sD1) { sBest2 = sBest1; sD2 = sD1; sBest1 = s; sD1 = sdSq; }
+          else if (sdSq < sD2) { sBest2 = s; sD2 = sdSq; }
+          if (s.chimTop && sdSq < 14400) {
             s.smokeTimer = (s.smokeTimer || 0) - dt;
-            if (s.smokeTimer <= 0 && this.smokeParticles.length < 48) {
-              s.smokeTimer = 0.32;
-              if (!this._smokeGeo) this._smokeGeo = new THREE.SphereGeometry(0.28, 6, 5);
+            if (s.smokeTimer <= 0 && this.smokeParticles.length < 36) {
+              s.smokeTimer = 0.36;
+              if (!this._smokeGeo) this._smokeGeo = new THREE.SphereGeometry(0.28, 5, 4);
               const puff = new THREE.Mesh(this._smokeGeo, this.mats.smoke);
               puff.position.copy(s.chimTop);
               this.smokeGroup.add(puff);
               this.smokeParticles.push({ mesh: puff, life: 0, maxLife: 4.5, driftX: 0.6 + Math.random()*0.5 });
             }
           }
-          const dist = this.player.pos.distanceTo(s.worldPos);
+          const dist = Math.sqrt(sdSq);
           if (dist < closestFire) closestFire = dist;
         } else {
           s.light.intensity = 0;
-          if (s.ember) s.ember.visible = false;
-          if (s.flames) s.flames.forEach(fl => fl.visible = false);
+          if (s.ember && s.ember.visible) s.ember.visible = false;
+          if (s.flames) {
+            for (let fi = 0; fi < s.flames.length; fi++) {
+              if (s.flames[fi].visible) s.flames[fi].visible = false;
+            }
+          }
+        }
+      }
+      if (this._poolStoveLights) {
+        const sPicks = [sBest1, sBest2];
+        for (let k = 0; k < 2; k++) {
+          const pl = this._poolStoveLights[k];
+          const src = sPicks[k];
+          if (src) {
+            pl.position.set(src.worldPos.x, src.worldPos.y + 0.5, src.worldPos.z);
+            pl.color.setHex(src.light.color || 0xff9d30);
+            pl.distance = src.light.range || 14;
+            pl.intensity = src.light.intensity;
+          } else {
+            pl.intensity = 0;
+          }
         }
       }
       // Animate rising chimney smoke
@@ -4787,17 +4906,19 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
     updatePlayer(dt) {
       // Check indoor status
-      let indoorName = '';
-      for (const b of this.buildings) {
+      let indoorName = '', indoorObj = null;
+      for (let bi = 0; bi < this.buildings.length; bi++) {
+        const b = this.buildings[bi];
         const dx = this.player.pos.x - b.x, dz = this.player.pos.z - b.z;
         const cos = Math.cos(-b.rot), sin = Math.sin(-b.rot);
         const lx = dx * cos + dz * sin, lz = -dx * sin + dz * cos;
         if (Math.abs(lx) < b.w/2 - 0.2 && Math.abs(lz) < b.d/2 - 0.2 && this.player.pos.y < b.y + b.h + 0.6) {
-          indoorName = b.name; break;
+          indoorName = b.name; indoorObj = b; break;
         }
       }
       this.player.indoor = !!indoorName;
       this.player.buildingName = indoorName;
+      this._indoorBuilding = indoorObj;
 
       // Movement vector
       let inX = this.joyVec.x, inZ = this.joyVec.y;
@@ -4855,13 +4976,16 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       const targetH = this.player.crouch ? 1.15 : 1.72;
       this.player.height = THREE.MathUtils.lerp(this.player.height, targetH, dt * 10);
       const px = this.player.pos.x, pz = this.player.pos.z;
-      let groundY = Math.max(
-        this.terrain.getMeshHeight(px, pz),
-        this.terrain.getMeshHeight(px + 0.28, pz),
-        this.terrain.getMeshHeight(px - 0.28, pz),
-        this.terrain.getMeshHeight(px, pz + 0.28),
-        this.terrain.getMeshHeight(px, pz - 0.28)
-      );
+      let groundY = this.terrain.getMeshHeight(px, pz);
+      if (moveDist > 0.002) {
+        groundY = Math.max(
+          groundY,
+          this.terrain.getMeshHeight(px + 0.28, pz),
+          this.terrain.getMeshHeight(px - 0.28, pz),
+          this.terrain.getMeshHeight(px, pz + 0.28),
+          this.terrain.getMeshHeight(px, pz - 0.28)
+        );
+      }
       // Seamless walkable stone staircase & landing platform support
       for (let i = 0; i < this.stairRamps.length; i++) {
         const r = this.stairRamps[i];
@@ -4875,9 +4999,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           if (rampY > groundY) groundY = rampY;
         }
       }
-      if (this.player.indoor) {
-        const b = this.buildings.find(x => x.name === this.player.buildingName);
-        if (b) groundY = Math.max(groundY, b.y + 0.36);
+      if (this._indoorBuilding) {
+        groundY = Math.max(groundY, this._indoorBuilding.y + 0.36);
       }
       this.player.pos.y += this.player.vel.y * dt;
       const minY = groundY + this.player.height;
@@ -4936,7 +5059,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
     updateSurvival(dt) {
       const w = this.weatherStates[this.weatherIndex];
-      const nightDip = this.timeHours < 6 || this.timeHours > 20 ? -5.5 : 0;
+      const nightDip = this.timeHours < 6 || this.timeHours > 20 ? -7.5 : 0;
       const elevDip = Math.max(0, (this.player.pos.y - 4) * 0.16);
       let temp = -4 + w.tempMod + nightDip - elevDip;
 
@@ -4959,8 +5082,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
       // Weather-scaled outdoor cooling: slow in calm cold, faster in snowfall, noticeably harsher in blizzard (Tipi)!
       if (!this.player.indoor && !nearFire) {
-        const weatherMult = w.id === 'blizzard' ? 2.4 : (w.snow >= 0.7 ? 1.75 : (w.snow >= 0.2 ? 1.4 : 1.0));
-        const baseCool = feelsLike < 0 ? Math.max(0.012, Math.min(0.036, Math.abs(feelsLike) * 0.0018)) : 0.008;
+        const weatherMult = w.id === 'blizzard' ? 3.0 : (w.snow >= 0.7 ? 2.0 : (w.snow >= 0.2 ? 1.55 : 1.0));
+        const baseCool = feelsLike < 0 ? Math.max(0.015, Math.min(0.046, Math.abs(feelsLike) * 0.0022)) : 0.01;
         this.player.bodyTemp -= dt * baseCool * weatherMult;
         this.player.coldExposure = Math.min(100, this.player.coldExposure + dt * 1.8 * weatherMult);
       } else if (nearFire || feelsLike >= 0) {
@@ -4973,13 +5096,13 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.player.bodyTemp = THREE.MathUtils.clamp(this.player.bodyTemp, 29, 37.2);
 
       // Wetness in snow vs drying near fire
-      if (!this.player.indoor && w.snow > 0.3) this.player.wetness = Math.min(100, this.player.wetness + dt * 0.7);
-      else if (nearFire) this.player.wetness = Math.max(0, this.player.wetness - dt * 4.5);
-      else if (this.player.indoor) this.player.wetness = Math.max(0, this.player.wetness - dt * 0.8);
+      if (!this.player.indoor && w.snow > 0.3) this.player.wetness = Math.min(100, this.player.wetness + dt * 0.95);
+      else if (nearFire) this.player.wetness = Math.max(0, this.player.wetness - dt * 4.8);
+      else if (this.player.indoor) this.player.wetness = Math.max(0, this.player.wetness - dt * 0.9);
 
       // Hunger, Thirst, Energy
-      this.player.hunger = Math.max(0, this.player.hunger - dt * 0.16);
-      this.player.thirst = Math.max(0, this.player.thirst - dt * 0.24);
+      this.player.hunger = Math.max(0, this.player.hunger - dt * 0.21);
+      this.player.thirst = Math.max(0, this.player.thirst - dt * 0.30);
       const _hSpd = Math.hypot(this.player.vel.x, this.player.vel.z);
       const _isSprinting = (this.keys['ShiftLeft'] || this.keys['ShiftRight'] || this.touchSprint) && _hSpd > 2.2 && !this.player.crouch;
       if (_isSprinting) this.player.energy = Math.max(0, this.player.energy - dt * 5.2);
@@ -4994,9 +5117,13 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       if (this.player.thirst <= 0) { dmg += 1.3; reason = 'Susuzluktan hayatta kalamadın.'; }
       if (dmg > 0) this.player.health = Math.max(0, this.player.health - dmg * dt);
 
-      // Screen vignettes
-      document.getElementById('vignette-cold').style.opacity = String(THREE.MathUtils.clamp((36.2 - this.player.bodyTemp) / 4.2, 0, 0.95));
-      document.getElementById('vignette-damage').style.opacity = dmg > 0 ? String(0.3 + Math.sin(performance.now() * 0.008) * 0.2) : '0';
+      // Screen vignettes (cached + dirty-checked -> zero per-frame style thrash!)
+      if (!this._domColdVig) this._domColdVig = document.getElementById('vignette-cold');
+      if (!this._domDmgVig) this._domDmgVig = document.getElementById('vignette-damage');
+      const coldOp = THREE.MathUtils.clamp((36.2 - this.player.bodyTemp) / 4.2, 0, 0.95).toFixed(2);
+      if (this._lastColdOp !== coldOp && this._domColdVig) { this._lastColdOp = coldOp; this._domColdVig.style.opacity = coldOp; }
+      const dmgOp = dmg > 0 ? (0.3 + Math.sin(performance.now() * 0.008) * 0.2).toFixed(2) : '0';
+      if (this._lastDmgOp !== dmgOp && this._domDmgVig) { this._lastDmgOp = dmgOp; this._domDmgVig.style.opacity = dmgOp; }
 
       if (this.player.health <= 0) {
         this.mode = 'gameover';
@@ -5005,6 +5132,11 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.openModal('modal-gameover');
       }
 
+      this.autoSaveAccum = (this.autoSaveAccum || 0) + dt;
+      if (this.autoSaveAccum >= 20) {
+        this.autoSaveAccum = 0;
+        this.saveGame(true);
+      }
       this.hudAccum += dt;
       if (this.hudAccum >= 0.16) {
         this.hudAccum = 0;
@@ -5070,12 +5202,19 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     }
 
     updateChopUI() {
-      const btn = document.getElementById('btn-chop-tree');
-      if (this.activeHand === 'axe' && this.nearestTree && this.nearestTree.alive) {
-        btn.classList.remove('hidden');
-        document.getElementById('chop-label').textContent = `Kes (${this.nearestTree.hits}/12)`;
-      } else {
-        btn.classList.add('hidden');
+      if (!this._domChopBtn) this._domChopBtn = document.getElementById('btn-chop-tree');
+      if (!this._domChopLbl) this._domChopLbl = document.getElementById('chop-label');
+      const show = (this.activeHand === 'axe' && this.nearestTree && this.nearestTree.alive);
+      if (this._lastChopShow !== show) {
+        this._lastChopShow = show;
+        this._domChopBtn.classList.toggle('hidden', !show);
+      }
+      if (show) {
+        const lbl = `Kes (${this.nearestTree.hits}/12)`;
+        if (this._lastChopLbl !== lbl) {
+          this._lastChopLbl = lbl;
+          this._domChopLbl.textContent = lbl;
+        }
       }
     }
 
@@ -5102,10 +5241,11 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
 
 
-      this._rayTick = (this._rayTick + 1) % 3;
-      if (this._rayTick !== 0 && this.focusedInteract) return;
+      this._rayTick = ((this._rayTick || 0) + 1) % 6;
+      if (this._rayTick !== 0) return;
       this.raycaster.setFromCamera(this._rayCenter, this.camera);
-      const nearMeshes = [];
+      const nearMeshes = this._nearMeshes || (this._nearMeshes = []);
+      nearMeshes.length = 0;
       const px = this.player.pos.x, pz = this.player.pos.z;
       const wp = this._tmpFwd;
       for (let i = 0; i < this.interactables.length; i++) {
@@ -5120,20 +5260,26 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         const hitObj = hits[0].object;
         found = this.interactables.find(it => it.mesh === hitObj || it.mesh.children?.includes(hitObj) || (hitObj.parent && it.mesh === hitObj.parent)) || null;
       }
-      this.focusedInteract = found;
-      const ret = document.getElementById('reticle');
-      const pr = document.getElementById('interact-prompt');
-      const ctxBtn = document.getElementById('btn-ctx-interact');
-      if (found) {
-        ret.classList.add('active');
-        pr.classList.remove('hidden');
-        document.getElementById('interact-label').textContent = found.label;
-        ctxBtn.classList.remove('hidden');
-        document.getElementById('ctx-btn-text').textContent = found.label.split(' ')[0];
-      } else {
-        ret.classList.remove('active');
-        pr.classList.add('hidden');
-        ctxBtn.classList.add('hidden');
+      if (found !== this.focusedInteract) {
+        this.focusedInteract = found;
+        if (!this._domRet) {
+          this._domRet = document.getElementById('reticle');
+          this._domPr = document.getElementById('interact-prompt');
+          this._domPrLbl = document.getElementById('interact-label');
+          this._domCtx = document.getElementById('btn-ctx-interact');
+          this._domCtxTxt = document.getElementById('ctx-btn-text');
+        }
+        if (found) {
+          this._domRet.classList.add('active');
+          this._domPr.classList.remove('hidden');
+          this._domPrLbl.textContent = found.label;
+          this._domCtx.classList.remove('hidden');
+          this._domCtxTxt.textContent = found.label.split(' ')[0];
+        } else {
+          this._domRet.classList.remove('active');
+          this._domPr.classList.add('hidden');
+          this._domCtx.classList.add('hidden');
+        }
       }
     }
 
