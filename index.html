@@ -70,11 +70,14 @@
   .hidden { display: none !important; }
 
   #main-menu {
-    background: linear-gradient(90deg, rgba(6, 11, 19, 0.88) 0%, rgba(6, 11, 19, 0.45) 52%, rgba(6, 11, 19, 0.15) 100%);
-    justify-content: flex-start;
+    background: radial-gradient(circle at center, rgba(6, 11, 19, 0.38) 0%, rgba(6, 11, 19, 0.78) 100%);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
   }
   .menu-panel {
-    width: min(380px, 92%); max-height: 92%; overflow-y: auto;
+    width: min(400px, 92%); max-height: 92%; overflow-y: auto;
+    margin: 0 auto;
     padding: 20px 24px; border-radius: 16px;
     background: rgba(9, 15, 25, 0.90);
     border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
@@ -103,7 +106,7 @@
   .menu-btn.primary:hover:not(:disabled) { background: linear-gradient(135deg, #0ea5e9, #0284c7); }
   .menu-btn:disabled { opacity: 0.42; cursor: not-allowed; }
   .menu-meta {
-    display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 10.5px; color: var(--muted);
+    display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; font-size: 10.5px; color: var(--muted);
   }
   .pill-tag {
     padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
@@ -754,11 +757,11 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       </div>
       <div class="setting-row">
         <span>🎯 Kamera Hassasiyeti</span>
-        <div class="range-wrap"><input id="set-sens" type="range" min="0.2" max="3.5" step="0.1" value="1.2" /><span class="range-val" id="val-set-sens">1.2x</span></div>
+        <div class="range-wrap"><input id="set-sens" type="range" min="0.2" max="6.0" step="0.1" value="2.5" /><span class="range-val" id="val-set-sens">2.5x</span></div>
       </div>
       <div class="setting-row">
         <span>🕹️ Joystick Hassasiyeti</span>
-        <div class="range-wrap"><input id="set-joysens" type="range" min="0.5" max="2.0" step="0.1" value="1.0" /><span class="range-val" id="val-set-joysens">1.0x</span></div>
+        <div class="range-wrap"><input id="set-joysens" type="range" min="0.5" max="3.0" step="0.1" value="1.2" /><span class="range-val" id="val-set-joysens">1.2x</span></div>
       </div>
       <div class="setting-row">
         <span>Arayüz Ölçeği</span>
@@ -769,8 +772,10 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         <select id="set-fps">
           <option value="30">30 FPS (Tasarruf)</option>
           <option value="45">45 FPS</option>
-          <option value="60" selected>60 FPS</option>
-          <option value="0">Sınırsız</option>
+          <option value="60">60 FPS</option>
+          <option value="90">90 FPS</option>
+          <option value="120">120 FPS</option>
+          <option value="0" selected>Sınırsız (En Yüksek FPS)</option>
         </select>
       </div>
       <div class="setting-row">
@@ -1925,7 +1930,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.lookLast = { x: 0, y: 0 };
       this.mouseDragging = false;
       this.touchSprint = false;
-      this.settings = { quality:'medium', viewDist:180, sens:1.2, joySens:1.0, uiScale:1.0, fps:60 };
+      this.settings = { quality:'medium', viewDist:180, sens:2.5, joySens:1.2, uiScale:1.0, fps:0 };
       this.raycaster = new THREE.Raycaster();
       this.focusedInteract = null;
       this.selectedInvId = null;
@@ -4137,7 +4142,12 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       document.getElementById('btn-pause-settings').addEventListener('click', () => { this.returnToPause = true; this.openModal('modal-settings'); });
       document.getElementById('btn-exit-menu').addEventListener('click', () => {
         this.closeAllModals();
+        this.mouseDragging = false;
+        this.joyId = null;
+        this.lookId = null;
         this.mode = 'menu';
+        this.lastTime = performance.now();
+        this.frameAccum = 0;
         document.getElementById('hud').classList.add('hidden');
         document.getElementById('main-menu').classList.remove('hidden');
         this.checkSaveBadge();
@@ -4268,7 +4278,12 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       document.getElementById('btn-restart').addEventListener('click', () => this.newGame());
       document.getElementById('btn-go-menu').addEventListener('click', () => {
         this.closeAllModals();
+        this.mouseDragging = false;
+        this.joyId = null;
+        this.lookId = null;
         this.mode = 'menu';
+        this.lastTime = performance.now();
+        this.frameAccum = 0;
         document.getElementById('hud').classList.add('hidden');
         document.getElementById('main-menu').classList.remove('hidden');
       });
@@ -4279,6 +4294,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         const raw = localStorage.getItem('palandoken_settings_v1');
         if (raw) Object.assign(this.settings, JSON.parse(raw));
       } catch (e) {}
+      this.settings.sens = Math.min(6.0, Math.max(0.2, Number(this.settings.sens) || 2.5));
+      this.settings.joySens = Math.min(3.0, Math.max(0.5, Number(this.settings.joySens) || 1.2));
       document.getElementById('set-quality').value = this.settings.quality;
       document.getElementById('set-viewdist').value = this.settings.viewDist;
       document.getElementById('set-sens').value = this.settings.sens;
@@ -4476,7 +4493,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       window.addEventListener('mousemove', (e) => {
         if (this.mode !== 'playing' || this.activeModal) return;
         if (this.mouseDragging || document.pointerLockElement === this.canvas) {
-          const s = 0.0042 * this.settings.sens;
+          const s = 0.0052 * this.settings.sens;
           this.player.yaw -= e.movementX * s;
           this.player.pitch = THREE.MathUtils.clamp(this.player.pitch - e.movementY * s, -1.25, 1.25);
         }
@@ -4530,7 +4547,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
             const pt = this.toLogicalPoint(t.clientX, t.clientY);
             const dx = pt.x - this.lookLast.x, dy = pt.y - this.lookLast.y;
             this.lookLast = pt;
-            const s = 0.0088 * this.settings.sens;
+            const s = 0.0105 * this.settings.sens;
             this.player.yaw -= dx * s;
             this.player.pitch = THREE.MathUtils.clamp(this.player.pitch - dy * s, -1.25, 1.25);
           }
@@ -4557,17 +4574,17 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     /* ---------------- Main Simulation Loop ---------------- */
     loop(now) {
       requestAnimationFrame(this.loop.bind(this));
-      const rawDt = (now - this.lastTime) / 1000;
+      const rawDt = Math.max(0.0001, (now - this.lastTime) / 1000);
       if (this.currentFPSLimit > 0) {
         const minStep = 1 / this.currentFPSLimit;
         this.frameAccum += rawDt;
-        if (this.frameAccum < minStep * 0.95) return;
         this.lastTime = now;
+        if (this.frameAccum < minStep * 0.90) return;
         var dt = Math.min(0.05, this.frameAccum);
         this.frameAccum = 0;
       } else {
         this.lastTime = now;
-        var dt = Math.min(0.05, Math.max(0.001, rawDt));
+        var dt = Math.min(0.05, rawDt);
       }
 
       this.updateEnvironment(dt);
@@ -5170,9 +5187,16 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     }
   }
 
-  window.addEventListener('load', () => {
+  const bootPalandoken = () => {
+    if (window.game) return;
     window.game = new PalandokenGame();
-  });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(bootPalandoken));
+  } else {
+    requestAnimationFrame(bootPalandoken);
+  }
+  window.addEventListener('load', bootPalandoken);
 })();
 </script>
 </body>
