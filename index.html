@@ -259,9 +259,16 @@
   }
   .touch-btn.active { background: rgba(56,189,248,0.42); border-color: var(--accent); transform: scale(0.94); }
   .touch-btn.ctx-btn {
-    grid-column: span 2; width: 116px; height: 44px; border-radius: 999px;
-    background: rgba(234, 88, 12, 0.72); border-color: rgba(253, 186, 116, 0.85);
-    flex-direction: row; gap: 6px; font-size: 12px;
+    position: fixed;
+    right: max(22px, calc(var(--safe-r) + 10px));
+    bottom: max(124px, calc(var(--safe-b) + 114px));
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(234, 88, 12, 0.84);
+    border: 2px solid rgba(253, 186, 116, 0.95);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    font-size: 24px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 26;
   }
   #hotbar {
     position: absolute; bottom: max(14px, calc(var(--safe-b) + 4px)); left: 50%; transform: translateX(-50%);
@@ -454,7 +461,7 @@
     #joystick-knob { width: 54px; height: 54px; }
     .action-pad { right: max(20px, calc(var(--safe-r) + 8px)); bottom: max(16px, calc(var(--safe-b) + 6px)); grid-template-columns: repeat(2, 46px); gap: 6px; }
     .touch-btn { width: 46px; height: 46px; font-size: 10px; }
-    .touch-btn.ctx-btn { width: 98px; height: 38px; font-size: 11px; }
+    .touch-btn.ctx-btn { width: 52px; height: 52px; font-size: 22px; right: max(20px, calc(var(--safe-r) + 8px)); bottom: max(92px, calc(var(--safe-b) + 82px)); }
   }
   body.force-landscape .hud-top { top: max(18px, calc(var(--safe-t) + 10px)); left: max(18px, calc(var(--safe-l) + 10px)); right: max(18px, calc(var(--safe-r) + 10px)); }
   body.force-landscape .hud-card { padding: 4px 7px; }
@@ -680,14 +687,14 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
   <div id="toast"></div>
   <div id="scope-overlay" class="hidden"></div>
   <div id="reticle"></div>
-  <div id="interact-prompt" class="hidden"><span class="key-cap">E</span><span id="interact-label">Etkileşim</span></div>
+  <div id="interact-prompt" class="hidden" style="display:none !important;"><span class="key-cap">E</span><span id="interact-label">Etkileşim</span></div>
 
   <!-- Touch controls -->
   <div id="touch-controls">
     <div id="look-zone"></div>
     <div id="joystick-zone"><div id="joystick-knob"></div></div>
     <div class="action-pad">
-      <button id="btn-ctx-interact" class="touch-btn ctx-btn hidden">✋ <span id="ctx-btn-text">Etkileşim</span></button>
+      <button id="btn-ctx-interact" class="touch-btn ctx-btn hidden" title="Etkileşim" aria-label="Etkileşim">✋</button>
       <button id="btn-gun-scope" class="touch-btn scope-btn hidden" title="Dürbün">🔭</button>
       <button id="btn-gun-fire" class="touch-btn gun-btn hidden" title="Ateş Et">💥</button>
       <button id="btn-touch-sprint" class="touch-btn" style="font-size:21px;" title="Koş">🏃</button>
@@ -947,8 +954,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       </div>
     </div>
     <div class="intro-actions">
-      <button id="btn-intro-skip" class="intro-skip-btn" type="button">Atla</button>
-      <button id="btn-intro-start" class="intro-start-btn" type="button">Yolculuğa Başla</button>
+      <button id="btn-intro-start" class="intro-start-btn" type="button">Oyuna Başla</button>
     </div>
   </div>
 </div>
@@ -2464,6 +2470,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         pillowNavy: new THREE.MeshStandardMaterial({ map: this.tex.pillowNavyTex, roughness: 0.94 }),
         pillowBurgundy: new THREE.MeshStandardMaterial({ map: this.tex.pillowBurgundyTex, roughness: 0.94 }),
         glass: new THREE.MeshStandardMaterial({ color: 0x5c7c99, roughness: 0.25, metalness: 0.35, emissive: 0x1a2838, emissiveIntensity: 0.35 }),
+        glassInner: new THREE.MeshBasicMaterial({ color: 0xe6f4ff, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.FrontSide }),
+        glassOuterFrost: new THREE.MeshStandardMaterial({ color: 0xcbe0ef, transparent: true, opacity: 0.74, roughness: 0.62, metalness: 0.08, emissive: 0x3b5870, emissiveIntensity: 0.24, depthWrite: false, side: THREE.FrontSide }),
         iron: new THREE.MeshStandardMaterial({ color: 0x26292e, roughness: 0.55, metalness: 0.72 }),
         fabricRed: new THREE.MeshStandardMaterial({ color: 0x7c2d2d, roughness: 0.9 }),
         fabricBlue: new THREE.MeshStandardMaterial({ color: 0x28435e, roughness: 0.9 }),
@@ -2688,15 +2696,50 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         return addLocalCollider(lx, lz, sw, sd, sy + 0.8);
       };
 
-      // Back, Left, Right solid walls
-      addWall(0, h/2 + 0.25, -d/2, w, h, t);
-      addWall(-w/2, h/2 + 0.25, 0, t, h, d);
-      addWall(w/2, h/2 + 0.25, 0, t, h, d);
+      // Window opening dimensions (real see-through holes; colliders remain solid!)
+      const winW = 1.04, winH = 0.88, winY = 1.85;
+      const wallBotY = 0.25, wallTopY = 0.25 + h;
+      const winBotY = winY - winH / 2, winTopY = winY + winH / 2;
+      const sillH = Math.max(0.1, winBotY - wallBotY);
+      const topH = Math.max(0.1, wallTopY - winTopY);
+      const addWallPart = (lx, ly, lz, sw, sy, sd) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(sw, sy, sd), wallMat);
+        m.position.set(lx, ly, lz); m.receiveShadow = true;
+        group.add(m);
+      };
+      const addWallWithWinX = (centerX, wallZ, spanW) => {
+        addLocalCollider(centerX, wallZ, spanW, t, h + 0.8);
+        if (spanW <= winW + 0.36) {
+          addWallPart(centerX, h/2 + 0.25, wallZ, spanW, h, t);
+          return false;
+        }
+        const side = (spanW - winW) / 2;
+        addWallPart(centerX - (winW/2 + side/2), h/2 + 0.25, wallZ, side, h, t);
+        addWallPart(centerX + (winW/2 + side/2), h/2 + 0.25, wallZ, side, h, t);
+        addWallPart(centerX, wallBotY + sillH/2, wallZ, winW, sillH, t);
+        addWallPart(centerX, winTopY + topH/2, wallZ, winW, topH, t);
+        return true;
+      };
+      const addWallWithWinZ = (wallX, spanD) => {
+        addLocalCollider(wallX, 0, t, spanD, h + 0.8);
+        const side = (spanD - winW) / 2;
+        addWallPart(wallX, h/2 + 0.25, -(winW/2 + side/2), t, h, side);
+        addWallPart(wallX, h/2 + 0.25, (winW/2 + side/2), t, h, side);
+        addWallPart(wallX, wallBotY + sillH/2, 0, t, sillH, winW);
+        addWallPart(wallX, winTopY + topH/2, 0, t, topH, winW);
+      };
 
-      // Front wall with doorway opening
+      // Back solid wall, Left & Right walls with real window openings
+      addWall(0, h/2 + 0.25, -d/2, w, h, t);
+      addWallWithWinZ(-w/2, d);
+      addWallWithWinZ(w/2, d);
+
+      // Front wall with doorway opening + window openings on left/right wings
       const sideW = (w - doorW) / 2;
-      addWall(-(doorW/2 + sideW/2), h/2 + 0.25, d/2, sideW, h, t);
-      addWall((doorW/2 + sideW/2), h/2 + 0.25, d/2, sideW, h, t);
+      const flCenter = -(doorW/2 + sideW/2);
+      const frCenter = (doorW/2 + sideW/2);
+      const hasFLWin = addWallWithWinX(flCenter, d/2, sideW);
+      const hasFRWin = addWallWithWinX(frCenter, d/2, sideW);
       const lintel = new THREE.Mesh(new THREE.BoxGeometry(doorW + 0.2, h - doorH + 0.1, t), wallMat);
       lintel.position.set(0, 0.25 + doorH + (h - doorH)/2, d/2); group.add(lintel);
 
@@ -2745,17 +2788,38 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.doors.push(doorObj);
       this.interactables.push({ mesh: doorMesh, type: 'door', data: doorObj, label: 'Kapıyı Aç' });
 
-      // Solid framed windows (no see-through bleeding)
-      const addWin = (lx, ly, lz, ry=0) => {
-        const frame = new THREE.Mesh(new THREE.BoxGeometry(1.24, 1.06, 0.16), this.mats.wood);
-        frame.position.set(lx, ly, lz); frame.rotation.y = ry; group.add(frame);
-        const wm = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.86, 0.19), this.mats.glass);
-        wm.position.set(lx, ly, lz); wm.rotation.y = ry; group.add(wm);
+      // One-way windows: clear glass facing INSIDE (see outside clearly), frosted glass facing OUTSIDE!
+      const addWin = (lx, ly, lz, outRy = 0) => {
+        const wg = new THREE.Group();
+        wg.position.set(lx, ly, lz);
+        wg.rotation.y = outRy; // local +Z always points OUTSIDE the house
+        // Outer wooden frame (4 bars around the open hole)
+        const fTop = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.16, 0.08, t + 0.06), this.mats.wood);
+        fTop.position.set(0, winH/2 + 0.02, 0); wg.add(fTop);
+        const fBot = new THREE.Mesh(new THREE.BoxGeometry(winW + 0.20, 0.09, t + 0.12), this.mats.wood);
+        fBot.position.set(0, -winH/2 - 0.02, 0); wg.add(fBot);
+        const fL = new THREE.Mesh(new THREE.BoxGeometry(0.08, winH + 0.08, t + 0.06), this.mats.wood);
+        fL.position.set(-winW/2 - 0.02, 0, 0); wg.add(fL);
+        const fR = new THREE.Mesh(new THREE.BoxGeometry(0.08, winH + 0.08, t + 0.06), this.mats.wood);
+        fR.position.set(winW/2 + 0.02, 0, 0); wg.add(fR);
+        // Subtle wooden cross mullions
+        const mV = new THREE.Mesh(new THREE.BoxGeometry(0.035, winH, 0.04), this.mats.wood);
+        wg.add(mV);
+        const mH = new THREE.Mesh(new THREE.BoxGeometry(winW, 0.035, 0.04), this.mats.wood);
+        wg.add(mH);
+        // Outer frosted pane (normal points +Z = outside)
+        const pOut = new THREE.Mesh(new THREE.PlaneGeometry(winW, winH), this.mats.glassOuterFrost);
+        pOut.position.set(0, 0, 0.045); wg.add(pOut);
+        // Inner crystal-clear pane (normal points -Z = inside)
+        const pIn = new THREE.Mesh(new THREE.PlaneGeometry(winW, winH), this.mats.glassInner);
+        pIn.rotation.y = Math.PI;
+        pIn.position.set(0, 0, -0.045); wg.add(pIn);
+        group.add(wg);
       };
-      addWin(-w/3, 1.85, d/2 + 0.12, 0);
-      addWin(w/3, 1.85, d/2 + 0.12, 0);
-      addWin(-w/2 - 0.12, 1.85, 0, Math.PI/2);
-      addWin(w/2 + 0.12, 1.85, 0, Math.PI/2);
+      if (hasFLWin) addWin(flCenter, winY, d/2, 0);
+      if (hasFRWin) addWin(frCenter, winY, d/2, 0);
+      addWin(-w/2, winY, 0, -Math.PI/2);
+      addWin(w/2, winY, 0, Math.PI/2);
 
       // Chimney (smoke emits from top when stove is lit)
       const chimLocalX = -w/2 + 1.35, chimLocalZ = -d/2 + 1.35;
@@ -2839,6 +2903,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         const fDoorObj = { pivot: fDoorPivot, mesh: fDoor, open: false, angle: 0, targetAngle: 0, openAngle: -Math.PI * 0.68, name: 'Buzdolabı', collider: null };
         this.doors.push(fDoorObj);
         this.interactables.push({ mesh: fDoor, type: 'door', data: fDoorObj, label: 'Buzdolabını Aç' });
+        this.interactables.push({ mesh: fHandle, type: 'door', data: fDoorObj, label: 'Buzdolabını Aç' });
         addLocalCollider(-0.35, -d/2 + 0.62, fw, fd, fh + 0.2, 'FURNITURE');
 
         // Unique per-house randomized fridge contents (some full, some sparse!)
@@ -2965,7 +3030,9 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         dg.add(drGroup);
         const drObj = { group: drGroup, open: false, z: 0.02, targetZ: 0.02, mesh: drFront };
         this.drawers.push(drObj);
-        this.interactables.push({ mesh: drFront, type: 'drawer', data: drObj, label: 'Çekmeceyi Aç / Kapat' });
+        for (const dm of [drFront, drBot, drHandle]) {
+          this.interactables.push({ mesh: dm, type: 'drawer', data: drObj, label: 'Çekmeceyi Aç / Kapat' });
+        }
         const itemId = dl.guaranteed || drPool[Math.floor(_dRng() * drPool.length)];
         addShelfItem(drGroup, itemId, 0, -0.03, 0.04, `dr_${cfg.name}_${idx}_${itemId}`);
       }
@@ -4076,6 +4143,54 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.openModal('modal-npc');
     }
 
+    _findInteractableForObject(hitObj) {
+      let cur = hitObj;
+      while (cur) {
+        for (let i = 0; i < this.interactables.length; i++) {
+          if (this.interactables[i].mesh === cur) return this.interactables[i];
+        }
+        cur = cur.parent;
+      }
+      return null;
+    }
+
+    tryDirectTapInteract(clientX, clientY) {
+      if (this.mode !== 'playing' || this.activeModal || this.isSleeping) return false;
+      const rect = this.canvas.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return false;
+      let ndcX, ndcY;
+      if (this.forceLandscape) {
+        const pt = this.toLogicalPoint(clientX, clientY);
+        const lw = this.canvas.clientWidth || rect.height;
+        const lh = this.canvas.clientHeight || rect.width;
+        ndcX = (pt.x / lw) * 2 - 1;
+        ndcY = -(pt.y / lh) * 2 + 1;
+      } else {
+        ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
+        ndcY = -((clientY - rect.top) / rect.height) * 2 + 1;
+      }
+      const px = this.player.pos.x, pz = this.player.pos.z;
+      const nearMeshes = [];
+      for (let i = 0; i < this.interactables.length; i++) {
+        const m = this.interactables[i].mesh;
+        const e = m.matrixWorld.elements;
+        const dx = e[12] - px, dz = e[14] - pz;
+        if (dx * dx + dz * dz < 36) nearMeshes.push(m);
+      }
+      if (nearMeshes.length === 0) return false;
+      this.raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), this.camera);
+      const hits = this.raycaster.intersectObjects(nearMeshes, true);
+      if (hits.length > 0 && hits[0].distance < 5.2) {
+        const found = this._findInteractableForObject(hits[0].object);
+        if (found) {
+          this.focusedInteract = found;
+          this.triggerInteract();
+          return true;
+        }
+      }
+      return false;
+    }
+
     triggerInteract() {
       if (!this.focusedInteract || this.mode !== 'playing' || this.activeModal) return;
       const { type, data } = this.focusedInteract;
@@ -4322,6 +4437,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
     }
 
     closeAllModals() {
+      if (this.activeModal === 'modal-intro' && !this._allowCloseIntro) return;
       document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.add('hidden'));
       this.activeModal = null;
       if (this.mode === 'paused') this.mode = 'playing';
@@ -4675,14 +4791,15 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
       document.getElementById('btn-resume').addEventListener('click', () => this.closeAllModals());
       document.getElementById('btn-resume-x').addEventListener('click', () => this.closeAllModals());
-      const closeIntro = () => {
-        if (this.activeModal !== 'modal-intro') return;
+      const closeIntro = (force = false) => {
+        if (!force || this.activeModal !== 'modal-intro') return;
         this.audio.playPaper();
+        this._allowCloseIntro = true;
         this.closeAllModals();
+        this._allowCloseIntro = false;
         this.toast('Palandöken’e hoş geldin. Soğuktan korun, sobayı yak!');
       };
-      document.getElementById('btn-intro-start').addEventListener('click', closeIntro);
-      document.getElementById('btn-intro-skip').addEventListener('click', closeIntro);
+      document.getElementById('btn-intro-start').addEventListener('click', () => closeIntro(true));
       document.getElementById('btn-save-game').addEventListener('click', () => this.saveGame());
       document.getElementById('btn-load-game').addEventListener('click', () => { if (!this.loadGame()) this.toast('Kayıt bulunamadı'); });
       document.getElementById('btn-pause-settings').addEventListener('click', () => { this.returnToPause = true; this.openModal('modal-settings'); });
@@ -5136,7 +5253,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         }
         if (e.code === 'KeyC') this.player.crouch = !this.player.crouch;
         if (e.code === 'Escape') {
-          if (this.activeModal) this.closeAllModals();
+          if (this.activeModal && this.activeModal !== 'modal-intro') this.closeAllModals();
           else if (this.mode === 'playing') { this.mode = 'paused'; this.openModal('modal-pause'); }
         }
       });
@@ -5147,13 +5264,25 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       window.addEventListener('beforeunload', autoSaveNow);
 
       // Mouse look on canvas
-      this.canvas.addEventListener('mousedown', () => {
+      let _mouseDownPos = null, _mouseDownTime = 0;
+      this.canvas.addEventListener('mousedown', (e) => {
         if (this.mode === 'playing' && !this.activeModal) {
           this.audio.init();
           this.mouseDragging = true;
+          _mouseDownPos = { x: e.clientX, y: e.clientY };
+          _mouseDownTime = performance.now();
         }
       });
-      window.addEventListener('mouseup', () => { this.mouseDragging = false; });
+      window.addEventListener('mouseup', (e) => {
+        if (this.mouseDragging && _mouseDownPos) {
+          const dist = Math.hypot(e.clientX - _mouseDownPos.x, e.clientY - _mouseDownPos.y);
+          if (dist < 10 && performance.now() - _mouseDownTime < 350) {
+            this.tryDirectTapInteract(e.clientX, e.clientY);
+          }
+        }
+        this.mouseDragging = false;
+        _mouseDownPos = null;
+      });
       window.addEventListener('mousemove', (e) => {
         if (this.mode !== 'playing' || this.activeModal) return;
         if (this.mouseDragging || document.pointerLockElement === this.canvas) {
@@ -5203,7 +5332,11 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       lookZone.addEventListener('touchstart', (e) => {
         this.audio.init();
         for (const t of e.changedTouches) {
-          if (this.lookId === null) { this.lookId = t.identifier; this.lookLast = this.toLogicalPoint(t.clientX, t.clientY); }
+          if (this.lookId === null) {
+            this.lookId = t.identifier;
+            this.lookStart = { x: t.clientX, y: t.clientY, t: performance.now() };
+            this.lookLast = this.toLogicalPoint(t.clientX, t.clientY);
+          }
         }
       }, { passive: true });
       lookZone.addEventListener('touchmove', (e) => {
@@ -5218,7 +5351,20 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           }
         }
       }, { passive: true });
-      const endLook = (e) => { for (const t of e.changedTouches) if (t.identifier === this.lookId) this.lookId = null; };
+      const endLook = (e) => {
+        for (const t of e.changedTouches) {
+          if (t.identifier === this.lookId) {
+            if (e.type === 'touchend' && this.lookStart) {
+              const dist = Math.hypot(t.clientX - this.lookStart.x, t.clientY - this.lookStart.y);
+              if (dist < 12 && performance.now() - this.lookStart.t < 350) {
+                this.tryDirectTapInteract(t.clientX, t.clientY);
+              }
+            }
+            this.lookId = null;
+            this.lookStart = null;
+          }
+        }
+      };
       lookZone.addEventListener('touchend', endLook); lookZone.addEventListener('touchcancel', endLook);
 
       // Action Touch Buttons
@@ -5967,9 +6113,8 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
       const hits = nearMeshes.length > 0 ? this.raycaster.intersectObjects(nearMeshes, true) : [];
       let found = null;
-      if (hits.length > 0 && hits[0].distance < 4.2) {
-        const hitObj = hits[0].object;
-        found = this.interactables.find(it => it.mesh === hitObj || it.mesh.children?.includes(hitObj) || (hitObj.parent && it.mesh === hitObj.parent)) || null;
+      if (hits.length > 0 && hits[0].distance < 4.6) {
+        found = this._findInteractableForObject(hits[0].object);
       }
       // Nearest-fountain proximity fallback so any fountain can easily give water for the quest
       if (!found && this.fountains && this.fountains.length > 0) {
@@ -5991,14 +6136,12 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
           this._domPr = document.getElementById('interact-prompt');
           this._domPrLbl = document.getElementById('interact-label');
           this._domCtx = document.getElementById('btn-ctx-interact');
-          this._domCtxTxt = document.getElementById('ctx-btn-text');
         }
         if (found) {
           this._domRet.classList.add('active');
-          this._domPr.classList.remove('hidden');
-          this._domPrLbl.textContent = found.label;
+          this._domPr.classList.add('hidden');
           this._domCtx.classList.remove('hidden');
-          this._domCtxTxt.textContent = found.label.split(' ')[0];
+          this._domCtx.title = found.label;
         } else {
           this._domRet.classList.remove('active');
           this._domPr.classList.add('hidden');
