@@ -1807,169 +1807,207 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
 
   const STORY_CHAPTERS = [
-    { ch:1, cabin:'Köy Evi', nextCabin:'Göl Kulübesi', title:'Öğretmenin Emaneti',
-      letter:"Sevgili dostum,<br><br>Bu kış Palandöken hiç görmediğimiz kadar sert bastırdı. Tipi bastırmadan önce öğrencileri aşağı indirdim. Senden ricam: önce <strong>Köy Evi'nin sobasını yak</strong>, çevredeki <strong>ilk göktaşını</strong> topla ve <strong>Göl Kulübesi</strong>'ne ulaş.<br><br>İkinci notum göl kenarındaki çekmecede seni bekliyor.",
+    // --- 1. PERDE: SESSİZLİK & HAZIRLIK ---
+    { ch:1, cabin:'Köy Evi', nextCabin:'Göl Kulübesi', title:'Soğuk Başlangıç',
+      letter:"Elektrikler kesildi, çocukları tipi bastırmadan aşağı köye indirdim.<br><br>Kapıyı sürgülemeden çıktım. İçerisi buz gibi olacak: önce <strong>sobayı yak</strong>, <strong>lambayı aç</strong>, <strong>çeşmeden su al</strong>, sıcak göktaşını bul ve göl kenarına ulaş.",
       sig:'Murat Hoca · Köy Evi',
-      reward:{ thermos:1, canned_beans:3, firewood:4, matches:2 },
+      reward:{ thermos:1, canned_beans:2, firewood:4, matches:3, aspirinx:1 },
       checks:[
+        { key:'prep', item:'firewood', qty:2, label:'Ön hazırlık: Odun taşı' },
         { key:'stove', label:"Köy Evi'nin sobasını yak", stove:'Köy Evi' },
-        { key:'met', label:'Göktaşı topla (1/25)', target:1 },
+        { key:'lamp', label:'Kulübe lambasını aç', target:1 },
+        { key:'water', label:'Çeşmeden su doldur', target:2 },
+        { key:'met', label:'İlk göktaşını topla', target:1 },
         { key:'reach', label:"Göl Kulübesi'ne ulaş", cabin:'Göl Kulübesi' }
       ]
     },
-    { ch:2, cabin:'Göl Kulübesi', nextCabin:'Dağ Kulübesi', title:'Donmuş Gölün Sırrı',
-      letter:"Buraya kadar geldin, iyi!<br><br>Gölün buzları bu yıl erkenden tuttu. Önce <strong>Göl Kulübesi sobasını yak</strong>, susuz kalmamak için <strong>en yakın çeşmeden 4 kez su al</strong> ve toplam <strong>2 göktaşına</strong> ulaş. Ardından batıdaki <strong>Dağ Kulübesi</strong>'ne geç.",
+    { ch:2, cabin:'Göl Kulübesi', nextCabin:'Dağ Kulübesi', title:'Donmuş Gölün Sessizliği',
+      letter:"Göl bu yıl hiç olmadığı kadar erken dondu. Sular kesildiğinde hep çeşmeye indik.<br><br><strong>Sobayı yak</strong>, <strong>çeşmeden 5 kez su al</strong>, soba yanında kurulanıp en az <strong>2 göktaşı</strong> topla ve batıdaki <strong>Dağ Kulübesi</strong>'ne geç.",
       sig:'Murat Hoca · Göl Kulübesi',
-      reward:{ water:3, crackers:3, cloth:2, firewood:3 },
+      reward:{ water:3, crackers:2, cloth:3, firewood:4, matches:2 },
       checks:[
+        { key:'prep', item:'water', qty:2, label:'Ön hazırlık: Su bulundur' },
         { key:'stove', label:"Göl Kulübesi sobasını yak", stove:'Göl Kulübesi' },
-        { key:'water', label:'Çeşmeden su al (4 kez)', target:4 },
-        { key:'met', label:'Göktaşı topla (2/25)', target:2 },
+        { key:'water', label:'Çeşmeden su doldur', target:5 },
+        { key:'dry', label:'Soba/ateş yanında kurula' },
+        { key:'met', label:'Göktaşı topla', target:2 },
         { key:'reach', label:"Dağ Kulübesi'ne ulaş", cabin:'Dağ Kulübesi' }
       ]
     },
     { ch:3, cabin:'Dağ Kulübesi', nextCabin:'Eski Yayla Kulübesi', title:'İlk Uzun Gece',
-      letter:"Vadi rüzgârı gece iyice sertleşecek.<br><br><strong>Dağ Kulübesi'nin sobasını yak</strong>, vücudunu toparlamak için <strong>en az 1 kez 6 saat uyu</strong> ve kuzeybatıdaki <strong>Eski Yayla Kulübesi</strong>'ne yürü. Yolda kurtulmuş erzak bulabilirsin.",
+      letter:"Rüzgâr pencereyi zorluyor. Gece ayazı bastırmadan dinlenmeden yola çıkılmaz.<br><br><strong>Sobayı yak</strong>, <strong>en az 1 kez 6 saat uyu</strong>, dışarıda <strong>1 kamp ateşi</strong> yakmayı dene, <strong>4 göktaşı</strong>na ulaş ve <strong>Eski Yayla Kulübesi</strong>'ne yürü.",
       sig:'Murat Hoca · Dağ Kulübesi',
-      reward:{ canned_tuna:3, chocolate:3, matches:3, firewood:3 },
+      reward:{ canned_tuna:2, chocolate:2, matches:3, firewood:4, hepol:1 },
       checks:[
+        { key:'prep', item:'matches', qty:1, label:'Ön hazırlık: Kibrit hazırla' },
         { key:'stove', label:"Dağ Kulübesi sobasını yak", stove:'Dağ Kulübesi' },
-        { key:'sleep', label:'Toplam uyku (2 kez)', target:2 },
-        { key:'met', label:'Göktaşı topla (4/25)', target:4 },
+        { key:'sleep', label:'6 saat uyu (dinlen)', target:1 },
+        { key:'camp', label:'Dışarıda kamp ateşi yak', target:1 },
+        { key:'met', label:'Göktaşı topla', target:4 },
         { key:'reach', label:"Eski Yayla Kulübesi'ne ulaş", cabin:'Eski Yayla Kulübesi' }
       ]
     },
     { ch:4, cabin:'Eski Yayla Kulübesi', nextCabin:'Çamlık Kulübesi', title:'Rüzgârın Yönü',
-      letter:"Eski yayla izleri tipide silinmek üzere.<br><br><strong>Bu kulübenin sobasını yak</strong>, dışarıda hayatta kalabileceğini kanıtlamak için <strong>1 kamp ateşi yak</strong>, toplam <strong>3 göktaşı</strong> topla ve <strong>Çamlık Kulübesi</strong>'ne ilerle.",
+      letter:"Burada odunumuz bitmek üzereydi. Dışarıda fırtına başlamadan işaret vermemiz gerekti.<br><br><strong>Sobayı yak</strong>, <strong>lambayı aç</strong>, havaya <strong>2 işaret atışı</strong> yap, toplam <strong>6 göktaşı</strong> topla ve <strong>Çamlık Kulübesi</strong>'ne ilerle.",
       sig:'Murat Hoca · Eski Yayla',
-      reward:{ firewood:5, lighter:1, turkish_coffee:3, canned_beans:2 },
+      reward:{ firewood:6, lighter:1, turkish_coffee:2, canned_beans:2, cloth:2 },
       checks:[
+        { key:'prep', item:'firewood', qty:3, label:'Ön hazırlık: Kamp odunu stokla' },
         { key:'stove', label:"Eski Yayla sobasını yak", stove:'Eski Yayla Kulübesi' },
-        { key:'camp', label:'Toplam kamp ateşi (2)', target:2 },
-        { key:'met', label:'Göktaşı topla (6/25)', target:6 },
+        { key:'lamp', label:'Kulübe lambasını aç', target:2 },
+        { key:'shot', label:'Tüfekle işaret atışı yap', target:2 },
+        { key:'met', label:'Göktaşı topla', target:6 },
         { key:'reach', label:"Çamlık Kulübesi'ne ulaş", cabin:'Çamlık Kulübesi' }
       ]
     },
-    { ch:5, cabin:'Çamlık Kulübesi', nextCabin:'Doğu Kulübesi', title:'Karanlık Orman',
-      letter:"Çamlık sırtından doğuya baktığında sönük bir duman izi göreceksin.<br><br><strong>Çamlık Kulübesi sobasını yak</strong>, kurtarma ekibinin duyması için tüfekle havaya <strong>2 işaret atışı</strong> yap ve <strong>Doğu Kulübesi</strong>'ne geç.",
+    { ch:5, cabin:'Çamlık Kulübesi', nextCabin:'Doğu Kulübesi', title:'Karanlıkta İlk Sinyal',
+      letter:"Gece çamların arasından garip sesler geliyor. Kurtlar yaklaştıysa yalnız dolaşıyorlardır.<br><br><strong>Sobayı yak</strong>, <strong>1 sağlık ilacı</strong> kullan, <strong>3 işaret atışı</strong> yap, <strong>8 göktaşı</strong>na ulaş ve <strong>Doğu Kulübesi</strong>'ne yürü.",
       sig:'Murat Hoca · Çamlık',
-      reward:{ cloth:3, bandage:2, honey_jar:2, firewood:3 },
+      reward:{ cloth:3, bandage:2, antibian:1, honey_jar:2, firewood:4 },
       checks:[
+        { key:'prep', item:'cloth', qty:2, label:'Ön hazırlık: Kumaş bulundur' },
         { key:'stove', label:"Çamlık Kulübesi sobasını yak", stove:'Çamlık Kulübesi' },
-        { key:'shot', label:'Toplam işaret atışı (4)', target:4 },
-        { key:'met', label:'Göktaşı topla (8/25)', target:8 },
+        { key:'med', label:'Sağlık ilacı kullan', target:1 },
+        { key:'shot', label:'Tüfekle işaret atışı yap', target:3 },
+        { key:'met', label:'Göktaşı topla', target:8 },
+        { key:'dist', label:'Toplam mesafe kat et', target:1200 },
         { key:'reach', label:"Doğu Kulübesi'ne ulaş", cabin:'Doğu Kulübesi' }
       ]
     },
-    { ch:6, cabin:'Doğu Kulübesi', nextCabin:'Vadi Kulübesi', title:'Doğudan Gelen Ses',
-      letter:"Doğu sırtında telsizden cızırtılı bir sinyal aldım ama tam çözemedim.<br><br><strong>Doğu Kulübesi sobasını yak</strong>, açık havada dinlenebilmek için <strong>1 kamp çadırı kur</strong>, toplam <strong>4 göktaşı</strong> topla ve güneydeki <strong>Vadi Kulübesi</strong>'ne in.",
+    // --- 2. PERDE: KRİZ & GERİLİM ---
+    { ch:6, cabin:'Doğu Kulübesi', nextCabin:'Vadi Kulübesi', title:'Cızırtılı Sessizlik',
+      letter:"Doğudaki sırt iyice koptu. İki kulübe arası çok uzun, düz bir alanda çadır kurmayı bilmeden ilerlenmez.<br><br><strong>Sobayı yak</strong>, <strong>düz bir zeminde 1 kamp çadırı kur</strong>, <strong>çeşmeden 7 kez su al</strong>, <strong>10 göktaşı</strong>na ulaş ve <strong>Vadi Kulübesi</strong>'ne in.",
       sig:'Murat Hoca · Doğu Kulübesi',
-      reward:{ firewood:6, cloth:4, canned_beans:3, matches:2 },
+      reward:{ firewood:6, cloth:3, canned_beans:3, matches:3, aspirinx:1 },
       checks:[
+        { key:'prep', item:'firewood', qty:4, label:'Ön hazırlık: Çadır için odun taşı' },
         { key:'stove', label:"Doğu Kulübesi sobasını yak", stove:'Doğu Kulübesi' },
-        { key:'tent', label:'Toplam kamp çadırı (2)', target:2 },
-        { key:'met', label:'Göktaşı topla (10/25)', target:10 },
+        { key:'tent', label:'Düz zeminde kamp çadırı kur', target:1 },
+        { key:'water', label:'Çeşmeden toplam su al', target:7 },
+        { key:'met', label:'Göktaşı topla', target:10 },
         { key:'reach', label:"Vadi Kulübesi'ne ulaş", cabin:'Vadi Kulübesi' }
       ]
     },
     { ch:7, cabin:'Vadi Kulübesi', nextCabin:'Taş Kulübe', title:'Vadi Soğuğu',
-      letter:"Vadi tabanı ayazı bıçağı aratmaz.<br><br><strong>Vadi Kulübesi sobasını yak</strong>, toplam <strong>2 kez uykuya yat</strong>, vadide en az <strong>2.500 m</strong> yol kat et ve batıdaki <strong>Taş Kulübe</strong>'ye ulaş.",
+      letter:"Bu vadide soğuk kemiğe işliyor. Önceki fırtınadan sonra ateşim çıkmıştı, çantamdaki ilaç beni ayakta tuttu.<br><br><strong>Sobayı yak</strong>, <strong>gece bir kurdu etkisiz hale getir</strong>, <strong>2 kez uyu</strong>, <strong>12 göktaşı</strong>na ulaş ve <strong>Taş Kulübe</strong>'ye geç.",
       sig:'Murat Hoca · Vadi Kulübesi',
-      reward:{ thermos:2, milk:3, crackers:3, firewood:4 },
+      reward:{ water:3, canned_soup:2, turkish_coffee:3, siringa:1, firewood:4 },
       checks:[
+        { key:'prep', item:'water', qty:3, label:'Ön hazırlık: Su stoku yap' },
         { key:'stove', label:"Vadi Kulübesi sobasını yak", stove:'Vadi Kulübesi' },
-        { key:'sleep', label:'Toplam uyku (4 kez)', target:4 },
-        { key:'dist', label:'Toplam mesafe (6000 m)', target:6000 },
+        { key:'wolf', label:'Gece kurt etkisiz hale getir', target:1 },
+        { key:'sleep', label:'Toplam uyku (6 saat)', target:2 },
+        { key:'met', label:'Göktaşı topla', target:12 },
         { key:'reach', label:"Taş Kulübe'ye ulaş", cabin:'Taş Kulübe' }
       ]
     },
     { ch:8, cabin:'Taş Kulübe', nextCabin:'Güney Kulübesi', title:'Taş Duvarlar Arasında',
-      letter:"Bu taş duvarlar fırtınaya karşı en sağlam sığınaklardan biri.<br><br><strong>Taş Kulübe sobasını yak</strong>, dışarıda toplam <strong>2 kamp ateşi</strong> kurmuş ol, <strong>5 göktaşına</strong> ulaş ve <strong>Güney Kulübesi</strong>'ne yürü.",
+      letter:"Taş duvarlar rüzgârı keser ama içerisi zifiri karanlık. Gece dışarı çıkmadan önce iyice hazırlan.<br><br><strong>Sobayı yak</strong>, <strong>lambayı aç</strong>, <strong>2 kamp ateşi</strong> yakmış ol, <strong>14 göktaşı</strong>na ulaş ve <strong>Güney Kulübesi</strong>'ne ilerle.",
       sig:'Murat Hoca · Taş Kulübe',
-      reward:{ firewood:6, canned_tuna:3, battery:2, cloth:2 },
+      reward:{ firewood:5, matches:3, sucuk:2, bread:2, hepol:1 },
       checks:[
+        { key:'prep', item:'bread', qty:1, label:'Ön hazırlık: Yolluk ekmek al' },
         { key:'stove', label:"Taş Kulübe sobasını yak", stove:'Taş Kulübe' },
-        { key:'camp', label:'Toplam kamp ateşi (4)', target:4 },
-        { key:'met', label:'Göktaşı topla (12/25)', target:12 },
+        { key:'lamp', label:'Kulübe lambalarını aç', target:3 },
+        { key:'camp', label:'Toplam kamp ateşi', target:2 },
+        { key:'met', label:'Göktaşı topla', target:14 },
+        { key:'dist', label:'Toplam mesafe kat et', target:2800 },
         { key:'reach', label:"Güney Kulübesi'ne ulaş", cabin:'Güney Kulübesi' }
       ]
     },
-    { ch:9, cabin:'Güney Kulübesi', nextCabin:'Kuzey Kulübesi', title:'Güney Hattı',
-      letter:"Artık yarı yolu geçtin! Şimdi haritanın en sert hattı olan kuzey sırtına dönme vakti.<br><br><strong>Güney Kulübesi sobasını yak</strong>, toplam <strong>3 kez uyu</strong>, <strong>4.500 m</strong> mesafeyi tamamla ve <strong>Kuzey Kulübesi</strong>'ne tırman.",
+    { ch:9, cabin:'Güney Kulübesi', nextCabin:'Kuzey Kulübesi', title:'Islak Ayaz',
+      letter:"Kıyafetin nemliyken tipide beş dakika bile yürünmez. Ateşin yanında kurulanmadan sakın dışarı çıkma.<br><br><strong>Sobayı yak</strong>, ateş yanında <strong>tamamen kurula</strong>, <strong>2 ilaç kullan</strong>, <strong>16 göktaşı</strong>na ulaş ve <strong>Kuzey Kulübesi</strong>'ne koyul.",
       sig:'Murat Hoca · Güney Kulübesi',
-      reward:{ cloth:3, honey_jar:3, lighter:1, firewood:5 },
+      reward:{ water:3, canned_tuna:2, chocolate:2, aspirinx:1, antibian:1 },
       checks:[
+        { key:'prep', item:'cloth', qty:3, label:'Ön hazırlık: Yedek kumaş taşı' },
         { key:'stove', label:"Güney Kulübesi sobasını yak", stove:'Güney Kulübesi' },
-        { key:'sleep', label:'Toplam uyku (6 kez)', target:6 },
-        { key:'dist', label:'Toplam mesafe (11500 m)', target:11500 },
+        { key:'dry', label:'Ateş/soba yanında kurula' },
+        { key:'med', label:'Toplam sağlık ilacı kullan', target:2 },
+        { key:'met', label:'Göktaşı topla', target:16 },
+        { key:'shot', label:'Toplam işaret atışı', target:4 },
         { key:'reach', label:"Kuzey Kulübesi'ne ulaş", cabin:'Kuzey Kulübesi' }
       ]
     },
     { ch:10, cabin:'Kuzey Kulübesi', nextCabin:'Batı Yayla Kulübesi', title:'Kuzey Rüzgârı',
-      letter:"Kuzey rüzgârı kulübelerin çatısını sarsıyor ama pes etme.<br><br><strong>Kuzey Kulübesi sobasını yak</strong>, toplam <strong>6 göktaşı</strong> topla, tüfekle toplam <strong>5 işaret atışı</strong> yap ve <strong>Batı Yayla Kulübesi</strong>'ne ulaş.",
+      letter:"Gece karanlığında gözleri parlayan kurtlar kulübenin etrafını turluyor. Tüfeği hazır tut.<br><br><strong>Sobayı yak</strong>, <strong>2 gece kurdunu etkisiz hale getir</strong>, <strong>çeşmeden 10 su</strong> doldur, <strong>18 göktaşı</strong> topla ve <strong>Batı Yayla Kulübesi</strong>'ne geç.",
       sig:'Murat Hoca · Kuzey Kulübesi',
-      reward:{ chocolate:4, turkish_coffee:3, firewood:5, matches:2 },
+      reward:{ firewood:6, lighter:1, canned_beans:3, antibian:1, cloth:3 },
       checks:[
+        { key:'prep', item:'matches', qty:2, label:'Ön hazırlık: Kibrit stoku yap' },
         { key:'stove', label:"Kuzey Kulübesi sobasını yak", stove:'Kuzey Kulübesi' },
-        { key:'met', label:'Göktaşı topla (14/25)', target:14 },
-        { key:'shot', label:'Toplam işaret atışı (10)', target:10 },
+        { key:'wolf', label:'Toplam kurt etkisiz hale getir', target:2 },
+        { key:'water', label:'Çeşmeden toplam su al', target:10 },
+        { key:'met', label:'Göktaşı topla', target:18 },
         { key:'reach', label:"Batı Yayla Kulübesi'ne ulaş", cabin:'Batı Yayla Kulübesi' }
       ]
     },
-    { ch:11, cabin:'Batı Yayla Kulübesi', nextCabin:'Orman Kulübesi', title:'Kayıp İşaretler',
-      letter:"Batı yaylasındaki izler hâlâ taze görünüyor.<br><br><strong>Batı Yayla sobasını yak</strong>, toplam <strong>2 kamp çadırı</strong> kur, <strong>6.500 m</strong> yol kat et ve sık ağaçların ardındaki <strong>Orman Kulübesi</strong>'ne geç.",
+    // --- 3. PERDE: ZİRVE & ÇÖZÜLME ---
+    { ch:11, cabin:'Batı Yayla Kulübesi', nextCabin:'Orman Kulübesi', title:'Kayıp İzlerin Ucunda',
+      letter:"Artık aşağı vadideki ışıklar görünmüyor. Uzaktan yanıt alabilmek için daha yüksekten işaret gerek.<br><br><strong>Sobayı yak</strong>, <strong>toplam 5 işaret atışı</strong> yap, <strong>3 kez uyu</strong>, <strong>20 göktaşı</strong>na ulaş ve <strong>Orman Kulübesi</strong>'ne ilerle.",
       sig:'Murat Hoca · Batı Yayla',
-      reward:{ thermos:2, bandage:3, cloth:4, firewood:5 },
+      reward:{ honey_jar:2, turkish_coffee:3, firewood:5, cloth:3, siringa:1 },
       checks:[
+        { key:'prep', item:'firewood', qty:5, label:'Ön hazırlık: Odun stoku yap' },
         { key:'stove', label:"Batı Yayla sobasını yak", stove:'Batı Yayla Kulübesi' },
-        { key:'tent', label:'Toplam kamp çadırı (4)', target:4 },
-        { key:'dist', label:'Toplam mesafe (18000 m)', target:18000 },
+        { key:'shot', label:'Toplam işaret atışı', target:5 },
+        { key:'sleep', label:'Toplam uyku (6 saat)', target:3 },
+        { key:'met', label:'Göktaşı topla', target:20 },
+        { key:'dist', label:'Toplam mesafe kat et', target:5000 },
         { key:'reach', label:"Orman Kulübesi'ne ulaş", cabin:'Orman Kulübesi' }
       ]
     },
     { ch:12, cabin:'Orman Kulübesi', nextCabin:'Çoban Kulübesi', title:'Tipinin Kalbi',
-      letter:"Çok yaklaştık. Bu bölgede tipi hiç uyutmaz ama ateşin yanarsa seni korur.<br><br><strong>Orman Kulübesi sobasını yak</strong>, toplam <strong>7 göktaşı</strong> topla, <strong>4. kez uyu</strong> ve doğudaki <strong>Çoban Kulübesi</strong>'ne doğru yola çık.",
+      letter:"Fırtına en sert anında. Dışarıda 3. kamp ateşini yak, 4. lambayı aç ve çadırla kendini koru.<br><br><strong>Sobayı yak</strong>, <strong>3 kamp ateşi</strong>, <strong>4 lamba</strong> ve <strong>21 göktaşı</strong>na ulaşıp <strong>Çoban Kulübesi</strong>'ne geç.",
       sig:'Murat Hoca · Orman Kulübesi',
-      reward:{ canned_beans:4, firewood:6, matches:3, honey_jar:2 },
+      reward:{ canned_tuna:3, water:3, hepol:1, matches:3, firewood:5 },
       checks:[
+        { key:'prep', item:'water', qty:3, label:'Ön hazırlık: İçme suyu taşı' },
         { key:'stove', label:"Orman Kulübesi sobasını yak", stove:'Orman Kulübesi' },
-        { key:'met', label:'Göktaşı topla (17/25)', target:17 },
-        { key:'sleep', label:'Toplam uyku (8 kez)', target:8 },
+        { key:'camp', label:'Toplam kamp ateşi', target:3 },
+        { key:'lamp', label:'Toplam lamba aç', target:4 },
+        { key:'met', label:'Göktaşı topla', target:21 },
         { key:'reach', label:"Çoban Kulübesi'ne ulaş", cabin:'Çoban Kulübesi' }
       ]
     },
     { ch:13, cabin:'Çoban Kulübesi', nextCabin:'Kuzey Geçit Kulübesi', title:'Eski Çoban Yolu',
-      letter:"Bu yoldan yıllar önce dedelerimiz geçerdi. Şimdi sıra sende.<br><br><strong>Çoban Kulübesi sobasını yak</strong>, toplam <strong>8 göktaşı</strong> topla, <strong>8.500 m</strong> mesafeye ulaş ve yüksek geçitteki <strong>Kuzey Geçit Kulübesi</strong>'ne çık.",
+      letter:"Zirveye az kaldı. Burada çadırını düz bir yere kur, 3. kurdu uzaklaştır ve son hazırlığını yap.<br><br><strong>Sobayı yak</strong>, <strong>2 kamp çadırı</strong> kur, <strong>3 kurt</strong> etkisiz hale getir, <strong>22 göktaşı</strong>na ulaşıp <strong>Kuzey Geçit Kulübesi</strong>'ne çık.",
       sig:'Murat Hoca · Çoban Kulübesi',
-      reward:{ canned_tuna:4, honey_jar:3, thermos:2, firewood:6 },
+      reward:{ firewood:6, bread:3, sucuk:2, thermos:1, aspirinx:1 },
       checks:[
+        { key:'prep', item:'cloth', qty:3, label:'Ön hazırlık: Kumaş hazırla' },
         { key:'stove', label:"Çoban Kulübesi sobasını yak", stove:'Çoban Kulübesi' },
-        { key:'met', label:'Göktaşı topla (20/25)', target:20 },
-        { key:'dist', label:'Toplam mesafe (25000 m)', target:25000 },
+        { key:'tent', label:'Toplam kamp çadırı kur', target:2 },
+        { key:'wolf', label:'Toplam kurt etkisiz hale getir', target:3 },
+        { key:'met', label:'Göktaşı topla', target:22 },
         { key:'reach', label:"Kuzey Geçit Kulübesi'ne ulaş", cabin:'Kuzey Geçit Kulübesi' }
       ]
     },
-    { ch:14, cabin:'Kuzey Geçit Kulübesi', nextCabin:'KD Zirve Kulübesi', title:'Zirveye Tırmanış',
-      letter:"Bir adım kaldı dostum... Vadinin en yüksek noktası tam önünde.<br><br><strong>Kuzey Geçit sobasını yak</strong>, toplam <strong>9 göktaşına</strong> ulaş, dışarıda <strong>3. kamp ateşini</strong> yak ve büyük final için <strong>KD Zirve Kulübesi</strong>'ne tırman!",
+    { ch:14, cabin:'Kuzey Geçit Kulübesi', nextCabin:'KD Zirve Kulübesi', title:'Zirveye Son Adım',
+      letter:"Göktaşlarının sıcaklığı artık açıkça hissediliyor. Son sırtı aştığında tüm hikâyenin cevabı seni bekliyor.<br><br><strong>Sobayı yak</strong>, <strong>6 işaret atışı</strong> yap, <strong>3 ilaç</strong> kullan, <strong>24 göktaşı</strong>na ulaş ve <strong>KD Zirve Kulübesi</strong>'ne tırman.",
       sig:'Murat Hoca · Kuzey Geçit',
-      reward:{ firewood:6, cloth:3, lighter:1, chocolate:4 },
+      reward:{ canned_beans:3, chocolate:3, siringa:1, hepol:1, firewood:6 },
       checks:[
+        { key:'prep', item:'firewood', qty:5, label:'Ön hazırlık: Zirve odunu taşı' },
         { key:'stove', label:"Kuzey Geçit sobasını yak", stove:'Kuzey Geçit Kulübesi' },
-        { key:'met', label:'Göktaşı topla (22/25)', target:22 },
-        { key:'camp', label:'Toplam kamp ateşi (6)', target:6 },
+        { key:'shot', label:'Toplam işaret atışı', target:6 },
+        { key:'med', label:'Toplam sağlık ilacı kullan', target:3 },
+        { key:'dry', label:'Ateş/soba yanında tamamen kurula' },
+        { key:'met', label:'Göktaşı topla', target:24 },
         { key:'reach', label:"KD Zirve Kulübesi'ne ulaş", cabin:'KD Zirve Kulübesi' }
       ]
     },
     { ch:15, cabin:'KD Zirve Kulübesi', nextCabin:null, title:'Şafaktaki Işık (Final)',
-      letter:"Zirveye ulaştın dostum... Artık Palandöken'in fırtınası seni yenemez.<br><br>Son sınav: <strong>KD Zirve sobasını yak</strong>, tüm göktaşlarını bularak <strong>25/25 göktaşına</strong> ulaş, toplam <strong>32.000 m</strong> yolculuğu tamamla, tüfekle toplam <strong>18 işaret atışı</strong> yap ve zirvenin sıcaklığında <strong>10. kez 6 saat uyu</strong>.<br><br>Şafak söktüğünde kurtarma ışıkları vadide olacak!",
+      letter:"Zirveye ulaştın dostum... Palandöken'in en uzun kışı burada bitiyor.<br><br>Son kez <strong>KD Zirve Kulübesi'nin sobasını yak</strong>, <strong>5. lambayı aç</strong>, <strong>7 işaret atışı</strong> yap, <strong>4 kez uyu</strong> ve <strong>25 göktaşının tamamını</strong> topla. Şafak söktüğünde kurtarma ışıkları vadide olacak!",
       sig:'Murat Hoca · KD Zirve Kulübesi',
-      reward:{ honey_jar:5, thermos:3, canned_beans:5 },
+      reward:{},
       checks:[
-        { key:'stove', label:"KD Zirve sobasını yak", stove:'KD Zirve Kulübesi' },
-        { key:'met', label:'Tüm göktaşlarını topla (25/25)', target:25 },
-        { key:'dist', label:'Toplam mesafe (32000 m)', target:32000 },
-        { key:'shot', label:'Toplam işaret atışı (18)', target:18 },
-        { key:'sleep', label:'Toplam uyku (10 kez)', target:10 }
+        { key:'prep', item:'water', qty:2, label:'Ön hazırlık: Son tırmanış suyu' },
+        { key:'stove', label:"KD Zirve Kulübesi sobasını yak", stove:'KD Zirve Kulübesi' },
+        { key:'lamp', label:'Zirve ışıklarını yak', target:5 },
+        { key:'shot', label:'Son işaret atışları', target:7 },
+        { key:'sleep', label:'Şafağa kadar dinlen (toplam uyku)', target:4 },
+        { key:'met', label:'Tüm göktaşlarını topla', target:25 }
       ]
     }
   ];
@@ -2311,6 +2349,9 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         meteorites: 0,
         meteoriteTotal: 25,
         totalDistM: 0,
+        lampsLit: 0,
+        medsUsed: 0,
+        wolvesKilled: 0,
         lastPosX: null,
         lastPosZ: null,
         waterTaken: 0,
@@ -2937,13 +2978,13 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
 
       // Hanging Ceiling Lamp + Switch
-      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffedd5 }));
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), new THREE.MeshBasicMaterial({ color: 0x334155 }));
       lamp.position.set(0, h - 0.12, 0); group.add(lamp);
-      const pLight = { intensity: 0.9, color: 0xffcb88, range: 12, userData: { wx: cfg.x, wy: (cfg.y || this.terrain.getHeight(cfg.x, cfg.z)) + h - 0.32, wz: cfg.z, baseOn: true } };
+      const pLight = { intensity: 0, color: 0xffe4a3, range: 24, userData: { wx: cfg.x, wy: (cfg.y || this.terrain.getHeight(cfg.x, cfg.z)) + h - 0.32, wz: cfg.z, baseOn: false } };
       this.interiorLights.push(pLight);
       const switchMesh = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.22, 0.06), this.mats.whiteAppliance);
       switchMesh.position.set(doorW/2 + 0.32, 1.35, d/2 - 0.22); group.add(switchMesh);
-      this.interactables.push({ mesh: switchMesh, type: 'light', data: { light: pLight, bulb: lamp, on: true }, label: 'Lambayı Aç / Kapat' });
+      this.interactables.push({ mesh: switchMesh, type: 'light', data: { light: pLight, bulb: lamp, on: false }, label: 'Lambayı Aç / Kapat' });
 
       // Table with collision
       const table = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.1, 0.9), this.mats.wood);
@@ -3508,13 +3549,30 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
 
     placePlayerTent() {
       if (this.getInvQty('firewood') < 3 || this.getInvQty('cloth') < 1) return;
-      this.removeItem('firewood', 3);
-      this.removeItem('cloth', 1);
       const dist = 4.2;
       const rot = this.player.yaw;
       const tx = this.player.pos.x - Math.sin(rot) * dist;
       const tz = this.player.pos.z - Math.cos(rot) * dist;
-      const ty = this.terrain.getMeshHeight(tx, tz);
+      // Check ground flatness across center + 4 corners BEFORE consuming materials!
+      const _gh = (x, z) => (this.terrain.getMeshHeight ? this.terrain.getMeshHeight(x, z) : this.terrain.getHeight(x, z));
+      const _cs = Math.cos(rot), _sn = Math.sin(rot);
+      const _samples = [
+        _gh(tx, tz),
+        _gh(tx + (-2.0 * _cs - -2.2 * _sn), tz + (-2.0 * _sn + -2.2 * _cs)),
+        _gh(tx + ( 2.0 * _cs - -2.2 * _sn), tz + ( 2.0 * _sn + -2.2 * _cs)),
+        _gh(tx + (-2.0 * _cs -  2.2 * _sn), tz + (-2.0 * _sn +  2.2 * _cs)),
+        _gh(tx + ( 2.0 * _cs -  2.2 * _sn), tz + ( 2.0 * _sn +  2.2 * _cs))
+      ];
+      const _minY = Math.min(..._samples);
+      const _maxY = Math.max(..._samples);
+      if ((_maxY - _minY) > 0.55) {
+        this.toast('⚠️ Burası çok eğimli/yamaç! Çadırı daha düz bir yerde kur.');
+        return;
+      }
+      this.removeItem('firewood', 3);
+      this.removeItem('cloth', 1);
+      // Ground to highest corner + slight lift so tent never sinks into snow!
+      const ty = _maxY + 0.04;
 
       const tg = new THREE.Group();
       tg.position.set(tx, ty, tz);
@@ -4151,6 +4209,25 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       } else if (chk.key === 'dist') {
         liveDone = q.totalDistM >= chk.target;
         label = `${chk.label} [${Math.min(alreadyDone ? chk.target : Math.round(q.totalDistM), chk.target)}/${chk.target} m]`;
+      } else if (chk.key === 'lamp') {
+        const cur = q.lampsLit || 0;
+        liveDone = cur >= chk.target;
+        label = `${chk.label} [${Math.min(alreadyDone ? chk.target : cur, chk.target)}/${chk.target}]`;
+      } else if (chk.key === 'med') {
+        const cur = q.medsUsed || 0;
+        liveDone = cur >= chk.target;
+        label = `${chk.label} [${Math.min(alreadyDone ? chk.target : cur, chk.target)}/${chk.target}]`;
+      } else if (chk.key === 'wolf') {
+        const cur = q.wolvesKilled || 0;
+        liveDone = cur >= chk.target;
+        label = `${chk.label} [${Math.min(alreadyDone ? chk.target : cur, chk.target)}/${chk.target}]`;
+      } else if (chk.key === 'dry') {
+        liveDone = (this.player.wetness <= 5) && (this.player.indoor || !!this.getNearbyLitStove(8.5));
+        label = alreadyDone ? chk.label : `${chk.label} (Islaklık: %${Math.round(this.player.wetness)})`;
+      } else if (chk.key === 'prep') {
+        const cur = this.getInvQty(chk.item);
+        liveDone = cur >= chk.qty;
+        label = `${chk.label} [${Math.min(alreadyDone ? chk.qty : cur, chk.qty)}/${chk.qty}]`;
       } else if (chk.key === 'reach') {
         const b = this.buildings.find(x => x.name === chk.cabin);
         const d = b ? Math.round(Math.hypot(this.player.pos.x - b.x, this.player.pos.z - b.z)) : 9999;
@@ -4378,6 +4455,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         if (def.energy) this.player.energy = THREE.MathUtils.clamp(this.player.energy + def.energy, 0, 100);
         if (def.temp) this.player.bodyTemp = THREE.MathUtils.clamp(this.player.bodyTemp + def.temp, 30, 38.2);
         this.audio.playConsume();
+        if (this.quest) { this.quest.medsUsed = (this.quest.medsUsed || 0) + 1; this.checkQuestProgress(); }
         this.toast(`${def.name} kullanıldı${def.health ? ` (+${def.health} Can)` : ''}`);
       } else {
         this.toast('Bu malzeme üretimde veya sobada kullanılır.');
@@ -4520,10 +4598,13 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         this.toast(data.open ? 'Çekmece açıldı' : 'Çekmece kapandı');
       } else if (type === 'light') {
         data.on = !data.on;
-        data.light.intensity = data.on ? 1.0 : 0;
+        data.light.intensity = data.on ? 4.4 : 0;
+        data.light.range = 24;
         if (data.light.userData) data.light.userData.baseOn = data.on;
-        data.bulb.material.color.setHex(data.on ? 0xffedd5 : 0x334155);
+        data.bulb.material.color.setHex(data.on ? 0xfff7d6 : 0x334155);
         this.audio.playSwitch(data.on);
+        if (data.on && this.quest) { this.quest.lampsLit = (this.quest.lampsLit || 0) + 1; this.checkQuestProgress(); }
+        this.toast(data.on ? '💡 Lamba açıldı — içerisi iyice aydınlandı' : 'Lamba kapatıldı');
       } else if (type === 'oillamp') {
         data.on = !data.on;
         data.glass.material.emissiveIntensity = data.on ? 0.95 : 0.0;
@@ -4841,6 +4922,9 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.quest.tentsBuilt = 0;
       this.quest.totalShots = 0;
       this.quest.totalDistM = 0;
+      this.quest.lampsLit = 0;
+      this.quest.medsUsed = 0;
+      this.quest.wolvesKilled = 0;
       this.initDefaultInventory();
       this.startPlay();
       this.openModal('modal-intro');
@@ -6691,11 +6775,11 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.wolves = [];
       // Closer, clear snowy positions around village outskirts so wolves are genuinely visible!
       const spawns = [
-        { x: 14, z: 10 },
-        { x: -10, z: -26 },
-        { x: 26, z: -18 },
-        { x: -28, z: 20 },
-        { x: 40, z: 16 }
+        { x: 18, z: 14 },
+        { x: -52, z: -34 },
+        { x: 64, z: -42 },
+        { x: -62, z: 52 },
+        { x: 78, z: 54 }
       ];
       // High-contrast dark charcoal-brown fur so wolves stand out sharply on bright snow!
       const furMat = new THREE.MeshStandardMaterial({ color: 0x262626, roughness: 0.88 });
@@ -6878,6 +6962,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       this.addItem('sucuk', 1);
       this.audio.playWolfGrowl();
       this.audio.playPickup();
+      if (this.quest) { this.quest.wolvesKilled = (this.quest.wolvesKilled || 0) + 1; this.checkQuestProgress(); }
       this.toast('🐺 Kurt vuruldu ve yere yığıldı! (+1 Çiğ Sucuk)');
     }
 
@@ -6921,6 +7006,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
       }
 
       let closestThreat = Infinity;
+      let activeAttackers = 0;
       for (const w of this.wolves) {
         if (!w.alive) continue;
         // Death tumble animation when shot dead
@@ -6965,7 +7051,9 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         } else if (w.windupTimer > 0) {
           w.state = 'windup';
           if (dPlayer < closestThreat) closestThreat = dPlayer;
-        } else if (dPlayer <= (threatActive ? 48 : 30)) {
+        } else if (dPlayer <= 36 && activeAttackers < 1) {
+          // Solo wolf encounter: at most 1 wolf stalks/attacks while others roam alone!
+          activeAttackers++;
           if (w.biteCooldown > 0) {
             w.state = 'circle';
           } else if (dPlayer < 7.5 && dPlayer > 2.2) {
@@ -7016,7 +7104,7 @@ button, .hotbar-slot, .icon-btn, .touch-btn { touch-action: manipulation; -webki
         } else {
           w.retargetTimer -= dt;
           if (w.retargetTimer <= 0 || Math.hypot(tx - wx, tz - wz) < 3.5) {
-            w.retargetTimer = 4.5 + Math.random() * 5.0;
+            w.retargetTimer = 5.0 + Math.random() * 5.5;
             // Pick a clear open patrol point around territory
             for (let attempt = 0; attempt < 6; attempt++) {
               const candX = w.homeX + (Math.random() - 0.5) * 48;
